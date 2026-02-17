@@ -1,0 +1,17 @@
+{
+  "total_buildings": 592,
+  "total_units": 1116,
+  "stacking_3plus_buildings": 81,
+  "stacking_3plus_units": 558,
+  "stacking_5plus_buildings": 43,
+  "stacking_5plus_units": 427,
+  "stacking_10plus_buildings": 15,
+  "stacking_10plus_units": 252,
+  "pseudo_hotel_count": 24,
+  "pseudo_hotel_units": 252,
+  "pseudo_hotel_unit_share_pct": 22.6,
+  "pseudo_hotel_building_share_pct": 4.1,
+  "stacking_3plus_scenic_pct": 72.8,
+  "single_unit_hotel_dist_median_m": 184,
+  "stacking_10plus_hotel_dist_median_m": 121
+}

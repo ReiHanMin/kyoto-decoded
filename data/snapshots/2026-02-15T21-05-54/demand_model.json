@@ -1,0 +1,3553 @@
+{
+  "version": "0.9",
+  "methodology": "Three-layer demand model: (1) Monthly demand index from published Kyoto tourism statistics (visitor counts, occupancy, international share, seasonality). (2) Supply pressure index from 8 supply-side components (saturation, growth, friction, risk, competition, regulatory gaps, stacking, tension). (3) Composite risk-opportunity model producing regulatory tightening probability, development hotspot probability, and strategic classification per ward.",
+  "data_sources": [
+    "Kyoto City Tourism Association (kyokanko.or.jp) — visitor counts",
+    "JNTO — international arrival statistics",
+    "MLIT Accommodation Survey (宿泊旅行統計調査) — occupancy rates",
+    "Kyoto Prefecture tourism statistics — seasonal patterns"
+  ],
+  "city_summary": {
+    "mean_demand_index": 0.644,
+    "mean_supply_pressure": 0.347,
+    "mean_regulatory_prob": 0.492,
+    "mean_development_prob": 0.424,
+    "mean_saturation_score": 29.7,
+    "strategy_distribution": {
+      "balanced": 6,
+      "contested_growth": 2,
+      "growth_opportunity": 2,
+      "saturated_hotspot": 1
+    },
+    "annual_visitors_2025_m": 53.8,
+    "peak_occupancy_pct": 83.6,
+    "intl_share_2025_pct": 30.0
+  },
+  "seasonality": {
+    "1": 0.85,
+    "2": 0.72,
+    "3": 0.98,
+    "4": 1.42,
+    "5": 1.28,
+    "6": 0.78,
+    "7": 0.92,
+    "8": 1.15,
+    "9": 0.88,
+    "10": 1.3,
+    "11": 1.38,
+    "12": 0.85
+  },
+  "monthly_occupancy": {
+    "1": 58.2,
+    "2": 52.4,
+    "3": 68.5,
+    "4": 82.3,
+    "5": 76.8,
+    "6": 55.1,
+    "7": 63.4,
+    "8": 71.2,
+    "9": 60.7,
+    "10": 78.9,
+    "11": 83.6,
+    "12": 62.5
+  },
+  "monthly_trend": [
+    {
+      "period": "2023-01",
+      "year": 2023,
+      "month": 1,
+      "month_name": "Jan",
+      "demand_index": 0.433,
+      "visitors_m": 3.45,
+      "occupancy": 58.2,
+      "intl_share": 22.0
+    },
+    {
+      "period": "2023-02",
+      "year": 2023,
+      "month": 2,
+      "month_name": "Feb",
+      "demand_index": 0.399,
+      "visitors_m": 2.92,
+      "occupancy": 52.4,
+      "intl_share": 22.0
+    },
+    {
+      "period": "2023-03",
+      "year": 2023,
+      "month": 3,
+      "month_name": "Mar",
+      "demand_index": 0.481,
+      "visitors_m": 3.98,
+      "occupancy": 68.5,
+      "intl_share": 22.0
+    },
+    {
+      "period": "2023-04",
+      "year": 2023,
+      "month": 4,
+      "month_name": "Apr",
+      "demand_index": 0.581,
+      "visitors_m": 5.76,
+      "occupancy": 82.3,
+      "intl_share": 22.0
+    },
+    {
+      "period": "2023-05",
+      "year": 2023,
+      "month": 5,
+      "month_name": "May",
+      "demand_index": 0.546,
+      "visitors_m": 5.2,
+      "occupancy": 76.8,
+      "intl_share": 22.0
+    },
+    {
+      "period": "2023-06",
+      "year": 2023,
+      "month": 6,
+      "month_name": "Jun",
+      "demand_index": 0.415,
+      "visitors_m": 3.17,
+      "occupancy": 55.1,
+      "intl_share": 22.0
+    },
+    {
+      "period": "2023-07",
+      "year": 2023,
+      "month": 7,
+      "month_name": "Jul",
+      "demand_index": 0.458,
+      "visitors_m": 3.73,
+      "occupancy": 63.4,
+      "intl_share": 22.0
+    },
+    {
+      "period": "2023-08",
+      "year": 2023,
+      "month": 8,
+      "month_name": "Aug",
+      "demand_index": 0.512,
+      "visitors_m": 4.67,
+      "occupancy": 71.2,
+      "intl_share": 22.0
+    },
+    {
+      "period": "2023-09",
+      "year": 2023,
+      "month": 9,
+      "month_name": "Sep",
+      "demand_index": 0.445,
+      "visitors_m": 3.57,
+      "occupancy": 60.7,
+      "intl_share": 22.0
+    },
+    {
+      "period": "2023-10",
+      "year": 2023,
+      "month": 10,
+      "month_name": "Oct",
+      "demand_index": 0.555,
+      "visitors_m": 5.28,
+      "occupancy": 78.9,
+      "intl_share": 22.0
+    },
+    {
+      "period": "2023-11",
+      "year": 2023,
+      "month": 11,
+      "month_name": "Nov",
+      "demand_index": 0.579,
+      "visitors_m": 5.6,
+      "occupancy": 83.6,
+      "intl_share": 22.0
+    },
+    {
+      "period": "2023-12",
+      "year": 2023,
+      "month": 12,
+      "month_name": "Dec",
+      "demand_index": 0.446,
+      "visitors_m": 3.45,
+      "occupancy": 62.5,
+      "intl_share": 22.0
+    },
+    {
+      "period": "2024-01",
+      "year": 2024,
+      "month": 1,
+      "month_name": "Jan",
+      "demand_index": 0.481,
+      "visitors_m": 3.69,
+      "occupancy": 58.2,
+      "intl_share": 28.0
+    },
+    {
+      "period": "2024-02",
+      "year": 2024,
+      "month": 2,
+      "month_name": "Feb",
+      "demand_index": 0.445,
+      "visitors_m": 3.13,
+      "occupancy": 52.4,
+      "intl_share": 28.0
+    },
+    {
+      "period": "2024-03",
+      "year": 2024,
+      "month": 3,
+      "month_name": "Mar",
+      "demand_index": 0.53,
+      "visitors_m": 4.25,
+      "occupancy": 68.5,
+      "intl_share": 28.0
+    },
+    {
+      "period": "2024-04",
+      "year": 2024,
+      "month": 4,
+      "month_name": "Apr",
+      "demand_index": 0.634,
+      "visitors_m": 6.17,
+      "occupancy": 82.3,
+      "intl_share": 28.0
+    },
+    {
+      "period": "2024-05",
+      "year": 2024,
+      "month": 5,
+      "month_name": "May",
+      "demand_index": 0.597,
+      "visitors_m": 5.56,
+      "occupancy": 76.8,
+      "intl_share": 28.0
+    },
+    {
+      "period": "2024-06",
+      "year": 2024,
+      "month": 6,
+      "month_name": "Jun",
+      "demand_index": 0.462,
+      "visitors_m": 3.39,
+      "occupancy": 55.1,
+      "intl_share": 28.0
+    },
+    {
+      "period": "2024-07",
+      "year": 2024,
+      "month": 7,
+      "month_name": "Jul",
+      "demand_index": 0.506,
+      "visitors_m": 4.0,
+      "occupancy": 63.4,
+      "intl_share": 28.0
+    },
+    {
+      "period": "2024-08",
+      "year": 2024,
+      "month": 8,
+      "month_name": "Aug",
+      "demand_index": 0.562,
+      "visitors_m": 4.99,
+      "occupancy": 71.2,
+      "intl_share": 28.0
+    },
+    {
+      "period": "2024-09",
+      "year": 2024,
+      "month": 9,
+      "month_name": "Sep",
+      "demand_index": 0.493,
+      "visitors_m": 3.82,
+      "occupancy": 60.7,
+      "intl_share": 28.0
+    },
+    {
+      "period": "2024-10",
+      "year": 2024,
+      "month": 10,
+      "month_name": "Oct",
+      "demand_index": 0.607,
+      "visitors_m": 5.64,
+      "occupancy": 78.9,
+      "intl_share": 28.0
+    },
+    {
+      "period": "2024-11",
+      "year": 2024,
+      "month": 11,
+      "month_name": "Nov",
+      "demand_index": 0.632,
+      "visitors_m": 5.99,
+      "occupancy": 83.6,
+      "intl_share": 28.0
+    },
+    {
+      "period": "2024-12",
+      "year": 2024,
+      "month": 12,
+      "month_name": "Dec",
+      "demand_index": 0.494,
+      "visitors_m": 3.69,
+      "occupancy": 62.5,
+      "intl_share": 28.0
+    },
+    {
+      "period": "2025-01",
+      "year": 2025,
+      "month": 1,
+      "month_name": "Jan",
+      "demand_index": 0.498,
+      "visitors_m": 3.81,
+      "occupancy": 58.2,
+      "intl_share": 30.0
+    },
+    {
+      "period": "2025-02",
+      "year": 2025,
+      "month": 2,
+      "month_name": "Feb",
+      "demand_index": 0.462,
+      "visitors_m": 3.23,
+      "occupancy": 52.4,
+      "intl_share": 30.0
+    },
+    {
+      "period": "2025-03",
+      "year": 2025,
+      "month": 3,
+      "month_name": "Mar",
+      "demand_index": 0.548,
+      "visitors_m": 4.39,
+      "occupancy": 68.5,
+      "intl_share": 30.0
+    },
+    {
+      "period": "2025-04",
+      "year": 2025,
+      "month": 4,
+      "month_name": "Apr",
+      "demand_index": 0.653,
+      "visitors_m": 6.37,
+      "occupancy": 82.3,
+      "intl_share": 30.0
+    },
+    {
+      "period": "2025-05",
+      "year": 2025,
+      "month": 5,
+      "month_name": "May",
+      "demand_index": 0.617,
+      "visitors_m": 5.74,
+      "occupancy": 76.8,
+      "intl_share": 30.0
+    },
+    {
+      "period": "2025-06",
+      "year": 2025,
+      "month": 6,
+      "month_name": "Jun",
+      "demand_index": 0.479,
+      "visitors_m": 3.5,
+      "occupancy": 55.1,
+      "intl_share": 30.0
+    },
+    {
+      "period": "2025-07",
+      "year": 2025,
+      "month": 7,
+      "month_name": "Jul",
+      "demand_index": 0.524,
+      "visitors_m": 4.12,
+      "occupancy": 63.4,
+      "intl_share": 30.0
+    },
+    {
+      "period": "2025-08",
+      "year": 2025,
+      "month": 8,
+      "month_name": "Aug",
+      "demand_index": 0.581,
+      "visitors_m": 5.16,
+      "occupancy": 71.2,
+      "intl_share": 30.0
+    },
+    {
+      "period": "2025-09",
+      "year": 2025,
+      "month": 9,
+      "month_name": "Sep",
+      "demand_index": 0.51,
+      "visitors_m": 3.94,
+      "occupancy": 60.7,
+      "intl_share": 30.0
+    },
+    {
+      "period": "2025-10",
+      "year": 2025,
+      "month": 10,
+      "month_name": "Oct",
+      "demand_index": 0.626,
+      "visitors_m": 5.83,
+      "occupancy": 78.9,
+      "intl_share": 30.0
+    },
+    {
+      "period": "2025-11",
+      "year": 2025,
+      "month": 11,
+      "month_name": "Nov",
+      "demand_index": 0.652,
+      "visitors_m": 6.19,
+      "occupancy": 83.6,
+      "intl_share": 30.0
+    },
+    {
+      "period": "2025-12",
+      "year": 2025,
+      "month": 12,
+      "month_name": "Dec",
+      "demand_index": 0.511,
+      "visitors_m": 3.81,
+      "occupancy": 62.5,
+      "intl_share": 30.0
+    }
+  ],
+  "by_ward": {
+    "上京区": {
+      "name_en": "Kamigyo",
+      "demand_index": 0.598,
+      "supply_pressure_index": 0.395,
+      "regulatory_tightening_prob": 0.605,
+      "development_hotspot_prob": 0.418,
+      "saturation_score": 31.6,
+      "projected_growth_pct": 29.2,
+      "strategy": "balanced",
+      "strategy_label": "Balanced — moderate demand and supply",
+      "supply_components": {
+        "saturation": 0.339,
+        "growth_momentum": 0.23,
+        "scenic_friction": 0.263,
+        "high_risk_share": 0.396,
+        "competition": 0.635,
+        "regulatory_gap": 0.668,
+        "stacking": 0.3,
+        "tension": 0.566
+      },
+      "supply_raw": {
+        "total_facilities": 372,
+        "growth_ratio": 0.46,
+        "friction_pct": 26.3,
+        "high_risk_pct": 39.6,
+        "mean_risk": 63.5,
+        "stacking_avg": 2.2,
+        "mean_tension": 0.283,
+        "cv_match_rate": 33.2
+      },
+      "demand_monthly": {
+        "2023-01": {
+          "visitors_m": 0.241,
+          "occupancy": 58.2,
+          "intl_share": 22.0,
+          "demand_index": 0.407,
+          "seasonality": 0.85
+        },
+        "2023-02": {
+          "visitors_m": 0.205,
+          "occupancy": 52.4,
+          "intl_share": 22.0,
+          "demand_index": 0.377,
+          "seasonality": 0.72
+        },
+        "2023-03": {
+          "visitors_m": 0.278,
+          "occupancy": 68.5,
+          "intl_share": 22.0,
+          "demand_index": 0.452,
+          "seasonality": 0.98
+        },
+        "2023-04": {
+          "visitors_m": 0.403,
+          "occupancy": 82.3,
+          "intl_share": 22.0,
+          "demand_index": 0.538,
+          "seasonality": 1.42
+        },
+        "2023-05": {
+          "visitors_m": 0.364,
+          "occupancy": 76.8,
+          "intl_share": 22.0,
+          "demand_index": 0.507,
+          "seasonality": 1.28
+        },
+        "2023-06": {
+          "visitors_m": 0.222,
+          "occupancy": 55.1,
+          "intl_share": 22.0,
+          "demand_index": 0.391,
+          "seasonality": 0.78
+        },
+        "2023-07": {
+          "visitors_m": 0.261,
+          "occupancy": 63.4,
+          "intl_share": 22.0,
+          "demand_index": 0.43,
+          "seasonality": 0.92
+        },
+        "2023-08": {
+          "visitors_m": 0.327,
+          "occupancy": 71.2,
+          "intl_share": 22.0,
+          "demand_index": 0.477,
+          "seasonality": 1.15
+        },
+        "2023-09": {
+          "visitors_m": 0.25,
+          "occupancy": 60.7,
+          "intl_share": 22.0,
+          "demand_index": 0.418,
+          "seasonality": 0.88
+        },
+        "2023-10": {
+          "visitors_m": 0.369,
+          "occupancy": 78.9,
+          "intl_share": 22.0,
+          "demand_index": 0.515,
+          "seasonality": 1.3
+        },
+        "2023-11": {
+          "visitors_m": 0.392,
+          "occupancy": 83.6,
+          "intl_share": 22.0,
+          "demand_index": 0.537,
+          "seasonality": 1.38
+        },
+        "2023-12": {
+          "visitors_m": 0.241,
+          "occupancy": 62.5,
+          "intl_share": 22.0,
+          "demand_index": 0.42,
+          "seasonality": 0.85
+        },
+        "2024-01": {
+          "visitors_m": 0.258,
+          "occupancy": 58.2,
+          "intl_share": 28.0,
+          "demand_index": 0.453,
+          "seasonality": 0.85
+        },
+        "2024-02": {
+          "visitors_m": 0.219,
+          "occupancy": 52.4,
+          "intl_share": 28.0,
+          "demand_index": 0.422,
+          "seasonality": 0.72
+        },
+        "2024-03": {
+          "visitors_m": 0.298,
+          "occupancy": 68.5,
+          "intl_share": 28.0,
+          "demand_index": 0.498,
+          "seasonality": 0.98
+        },
+        "2024-04": {
+          "visitors_m": 0.432,
+          "occupancy": 82.3,
+          "intl_share": 28.0,
+          "demand_index": 0.588,
+          "seasonality": 1.42
+        },
+        "2024-05": {
+          "visitors_m": 0.389,
+          "occupancy": 76.8,
+          "intl_share": 28.0,
+          "demand_index": 0.556,
+          "seasonality": 1.28
+        },
+        "2024-06": {
+          "visitors_m": 0.237,
+          "occupancy": 55.1,
+          "intl_share": 28.0,
+          "demand_index": 0.437,
+          "seasonality": 0.78
+        },
+        "2024-07": {
+          "visitors_m": 0.28,
+          "occupancy": 63.4,
+          "intl_share": 28.0,
+          "demand_index": 0.477,
+          "seasonality": 0.92
+        },
+        "2024-08": {
+          "visitors_m": 0.35,
+          "occupancy": 71.2,
+          "intl_share": 28.0,
+          "demand_index": 0.525,
+          "seasonality": 1.15
+        },
+        "2024-09": {
+          "visitors_m": 0.267,
+          "occupancy": 60.7,
+          "intl_share": 28.0,
+          "demand_index": 0.464,
+          "seasonality": 0.88
+        },
+        "2024-10": {
+          "visitors_m": 0.395,
+          "occupancy": 78.9,
+          "intl_share": 28.0,
+          "demand_index": 0.564,
+          "seasonality": 1.3
+        },
+        "2024-11": {
+          "visitors_m": 0.419,
+          "occupancy": 83.6,
+          "intl_share": 28.0,
+          "demand_index": 0.587,
+          "seasonality": 1.38
+        },
+        "2024-12": {
+          "visitors_m": 0.258,
+          "occupancy": 62.5,
+          "intl_share": 28.0,
+          "demand_index": 0.466,
+          "seasonality": 0.85
+        },
+        "2025-01": {
+          "visitors_m": 0.267,
+          "occupancy": 58.2,
+          "intl_share": 30.0,
+          "demand_index": 0.47,
+          "seasonality": 0.85
+        },
+        "2025-02": {
+          "visitors_m": 0.226,
+          "occupancy": 52.4,
+          "intl_share": 30.0,
+          "demand_index": 0.438,
+          "seasonality": 0.72
+        },
+        "2025-03": {
+          "visitors_m": 0.308,
+          "occupancy": 68.5,
+          "intl_share": 30.0,
+          "demand_index": 0.515,
+          "seasonality": 0.98
+        },
+        "2025-04": {
+          "visitors_m": 0.446,
+          "occupancy": 82.3,
+          "intl_share": 30.0,
+          "demand_index": 0.606,
+          "seasonality": 1.42
+        },
+        "2025-05": {
+          "visitors_m": 0.402,
+          "occupancy": 76.8,
+          "intl_share": 30.0,
+          "demand_index": 0.574,
+          "seasonality": 1.28
+        },
+        "2025-06": {
+          "visitors_m": 0.245,
+          "occupancy": 55.1,
+          "intl_share": 30.0,
+          "demand_index": 0.453,
+          "seasonality": 0.78
+        },
+        "2025-07": {
+          "visitors_m": 0.289,
+          "occupancy": 63.4,
+          "intl_share": 30.0,
+          "demand_index": 0.493,
+          "seasonality": 0.92
+        },
+        "2025-08": {
+          "visitors_m": 0.361,
+          "occupancy": 71.2,
+          "intl_share": 30.0,
+          "demand_index": 0.542,
+          "seasonality": 1.15
+        },
+        "2025-09": {
+          "visitors_m": 0.276,
+          "occupancy": 60.7,
+          "intl_share": 30.0,
+          "demand_index": 0.481,
+          "seasonality": 0.88
+        },
+        "2025-10": {
+          "visitors_m": 0.408,
+          "occupancy": 78.9,
+          "intl_share": 30.0,
+          "demand_index": 0.582,
+          "seasonality": 1.3
+        },
+        "2025-11": {
+          "visitors_m": 0.433,
+          "occupancy": 83.6,
+          "intl_share": 30.0,
+          "demand_index": 0.605,
+          "seasonality": 1.38
+        },
+        "2025-12": {
+          "visitors_m": 0.267,
+          "occupancy": 62.5,
+          "intl_share": 30.0,
+          "demand_index": 0.483,
+          "seasonality": 0.85
+        }
+      }
+    },
+    "下京区": {
+      "name_en": "Shimogyo",
+      "demand_index": 0.926,
+      "supply_pressure_index": 0.482,
+      "regulatory_tightening_prob": 0.53,
+      "development_hotspot_prob": 0.626,
+      "saturation_score": 38.6,
+      "projected_growth_pct": 32.9,
+      "strategy": "contested_growth",
+      "strategy_label": "Contested growth — high demand, regulatory headwinds",
+      "supply_components": {
+        "saturation": 1.0,
+        "growth_momentum": 0.36,
+        "scenic_friction": 0.093,
+        "high_risk_share": 0.288,
+        "competition": 0.603,
+        "regulatory_gap": 0.533,
+        "stacking": 0.4,
+        "tension": 0.354
+      },
+      "supply_raw": {
+        "total_facilities": 1097,
+        "growth_ratio": 0.72,
+        "friction_pct": 9.3,
+        "high_risk_pct": 28.8,
+        "mean_risk": 60.3,
+        "stacking_avg": 2.6,
+        "mean_tension": 0.177,
+        "cv_match_rate": 46.7
+      },
+      "demand_monthly": {
+        "2023-01": {
+          "visitors_m": 0.759,
+          "occupancy": 58.2,
+          "intl_share": 22.0,
+          "demand_index": 0.592,
+          "seasonality": 0.85
+        },
+        "2023-02": {
+          "visitors_m": 0.643,
+          "occupancy": 52.4,
+          "intl_share": 22.0,
+          "demand_index": 0.533,
+          "seasonality": 0.72
+        },
+        "2023-03": {
+          "visitors_m": 0.875,
+          "occupancy": 68.5,
+          "intl_share": 22.0,
+          "demand_index": 0.665,
+          "seasonality": 0.98
+        },
+        "2023-04": {
+          "visitors_m": 1.268,
+          "occupancy": 82.3,
+          "intl_share": 22.0,
+          "demand_index": 0.846,
+          "seasonality": 1.42
+        },
+        "2023-05": {
+          "visitors_m": 1.143,
+          "occupancy": 76.8,
+          "intl_share": 22.0,
+          "demand_index": 0.785,
+          "seasonality": 1.28
+        },
+        "2023-06": {
+          "visitors_m": 0.696,
+          "occupancy": 55.1,
+          "intl_share": 22.0,
+          "demand_index": 0.561,
+          "seasonality": 0.78
+        },
+        "2023-07": {
+          "visitors_m": 0.821,
+          "occupancy": 63.4,
+          "intl_share": 22.0,
+          "demand_index": 0.63,
+          "seasonality": 0.92
+        },
+        "2023-08": {
+          "visitors_m": 1.027,
+          "occupancy": 71.2,
+          "intl_share": 22.0,
+          "demand_index": 0.727,
+          "seasonality": 1.15
+        },
+        "2023-09": {
+          "visitors_m": 0.786,
+          "occupancy": 60.7,
+          "intl_share": 22.0,
+          "demand_index": 0.609,
+          "seasonality": 0.88
+        },
+        "2023-10": {
+          "visitors_m": 1.161,
+          "occupancy": 78.9,
+          "intl_share": 22.0,
+          "demand_index": 0.798,
+          "seasonality": 1.3
+        },
+        "2023-11": {
+          "visitors_m": 1.232,
+          "occupancy": 83.6,
+          "intl_share": 22.0,
+          "demand_index": 0.837,
+          "seasonality": 1.38
+        },
+        "2023-12": {
+          "visitors_m": 0.759,
+          "occupancy": 62.5,
+          "intl_share": 22.0,
+          "demand_index": 0.605,
+          "seasonality": 0.85
+        },
+        "2024-01": {
+          "visitors_m": 0.812,
+          "occupancy": 58.2,
+          "intl_share": 28.0,
+          "demand_index": 0.651,
+          "seasonality": 0.85
+        },
+        "2024-02": {
+          "visitors_m": 0.688,
+          "occupancy": 52.4,
+          "intl_share": 28.0,
+          "demand_index": 0.589,
+          "seasonality": 0.72
+        },
+        "2024-03": {
+          "visitors_m": 0.936,
+          "occupancy": 68.5,
+          "intl_share": 28.0,
+          "demand_index": 0.726,
+          "seasonality": 0.98
+        },
+        "2024-04": {
+          "visitors_m": 1.356,
+          "occupancy": 82.3,
+          "intl_share": 28.0,
+          "demand_index": 0.918,
+          "seasonality": 1.42
+        },
+        "2024-05": {
+          "visitors_m": 1.223,
+          "occupancy": 76.8,
+          "intl_share": 28.0,
+          "demand_index": 0.854,
+          "seasonality": 1.28
+        },
+        "2024-06": {
+          "visitors_m": 0.745,
+          "occupancy": 55.1,
+          "intl_share": 28.0,
+          "demand_index": 0.618,
+          "seasonality": 0.78
+        },
+        "2024-07": {
+          "visitors_m": 0.879,
+          "occupancy": 63.4,
+          "intl_share": 28.0,
+          "demand_index": 0.691,
+          "seasonality": 0.92
+        },
+        "2024-08": {
+          "visitors_m": 1.098,
+          "occupancy": 71.2,
+          "intl_share": 28.0,
+          "demand_index": 0.792,
+          "seasonality": 1.15
+        },
+        "2024-09": {
+          "visitors_m": 0.841,
+          "occupancy": 60.7,
+          "intl_share": 28.0,
+          "demand_index": 0.669,
+          "seasonality": 0.88
+        },
+        "2024-10": {
+          "visitors_m": 1.242,
+          "occupancy": 78.9,
+          "intl_share": 28.0,
+          "demand_index": 0.867,
+          "seasonality": 1.3
+        },
+        "2024-11": {
+          "visitors_m": 1.318,
+          "occupancy": 83.6,
+          "intl_share": 28.0,
+          "demand_index": 0.908,
+          "seasonality": 1.38
+        },
+        "2024-12": {
+          "visitors_m": 0.812,
+          "occupancy": 62.5,
+          "intl_share": 28.0,
+          "demand_index": 0.664,
+          "seasonality": 0.85
+        },
+        "2025-01": {
+          "visitors_m": 0.838,
+          "occupancy": 58.2,
+          "intl_share": 30.0,
+          "demand_index": 0.674,
+          "seasonality": 0.85
+        },
+        "2025-02": {
+          "visitors_m": 0.71,
+          "occupancy": 52.4,
+          "intl_share": 30.0,
+          "demand_index": 0.611,
+          "seasonality": 0.72
+        },
+        "2025-03": {
+          "visitors_m": 0.967,
+          "occupancy": 68.5,
+          "intl_share": 30.0,
+          "demand_index": 0.751,
+          "seasonality": 0.98
+        },
+        "2025-04": {
+          "visitors_m": 1.401,
+          "occupancy": 82.3,
+          "intl_share": 30.0,
+          "demand_index": 0.947,
+          "seasonality": 1.42
+        },
+        "2025-05": {
+          "visitors_m": 1.263,
+          "occupancy": 76.8,
+          "intl_share": 30.0,
+          "demand_index": 0.881,
+          "seasonality": 1.28
+        },
+        "2025-06": {
+          "visitors_m": 0.769,
+          "occupancy": 55.1,
+          "intl_share": 30.0,
+          "demand_index": 0.64,
+          "seasonality": 0.78
+        },
+        "2025-07": {
+          "visitors_m": 0.907,
+          "occupancy": 63.4,
+          "intl_share": 30.0,
+          "demand_index": 0.714,
+          "seasonality": 0.92
+        },
+        "2025-08": {
+          "visitors_m": 1.134,
+          "occupancy": 71.2,
+          "intl_share": 30.0,
+          "demand_index": 0.819,
+          "seasonality": 1.15
+        },
+        "2025-09": {
+          "visitors_m": 0.868,
+          "occupancy": 60.7,
+          "intl_share": 30.0,
+          "demand_index": 0.692,
+          "seasonality": 0.88
+        },
+        "2025-10": {
+          "visitors_m": 1.282,
+          "occupancy": 78.9,
+          "intl_share": 30.0,
+          "demand_index": 0.894,
+          "seasonality": 1.3
+        },
+        "2025-11": {
+          "visitors_m": 1.361,
+          "occupancy": 83.6,
+          "intl_share": 30.0,
+          "demand_index": 0.937,
+          "seasonality": 1.38
+        },
+        "2025-12": {
+          "visitors_m": 0.838,
+          "occupancy": 62.5,
+          "intl_share": 30.0,
+          "demand_index": 0.687,
+          "seasonality": 0.85
+        }
+      }
+    },
+    "中京区": {
+      "name_en": "Nakagyo",
+      "demand_index": 0.795,
+      "supply_pressure_index": 0.339,
+      "regulatory_tightening_prob": 0.381,
+      "development_hotspot_prob": 0.635,
+      "saturation_score": 27.1,
+      "projected_growth_pct": 29.5,
+      "strategy": "growth_opportunity",
+      "strategy_label": "Growth opportunity — high demand, room to grow",
+      "supply_components": {
+        "saturation": 0.638,
+        "growth_momentum": 0.315,
+        "scenic_friction": 0.033,
+        "high_risk_share": 0.068,
+        "competition": 0.537,
+        "regulatory_gap": 0.644,
+        "stacking": 0.125,
+        "tension": 0.304
+      },
+      "supply_raw": {
+        "total_facilities": 700,
+        "growth_ratio": 0.63,
+        "friction_pct": 3.3,
+        "high_risk_pct": 6.8,
+        "mean_risk": 53.7,
+        "stacking_avg": 1.5,
+        "mean_tension": 0.152,
+        "cv_match_rate": 35.6
+      },
+      "demand_monthly": {
+        "2023-01": {
+          "visitors_m": 0.552,
+          "occupancy": 58.2,
+          "intl_share": 22.0,
+          "demand_index": 0.518,
+          "seasonality": 0.85
+        },
+        "2023-02": {
+          "visitors_m": 0.468,
+          "occupancy": 52.4,
+          "intl_share": 22.0,
+          "demand_index": 0.471,
+          "seasonality": 0.72
+        },
+        "2023-03": {
+          "visitors_m": 0.636,
+          "occupancy": 68.5,
+          "intl_share": 22.0,
+          "demand_index": 0.579,
+          "seasonality": 0.98
+        },
+        "2023-04": {
+          "visitors_m": 0.922,
+          "occupancy": 82.3,
+          "intl_share": 22.0,
+          "demand_index": 0.723,
+          "seasonality": 1.42
+        },
+        "2023-05": {
+          "visitors_m": 0.831,
+          "occupancy": 76.8,
+          "intl_share": 22.0,
+          "demand_index": 0.674,
+          "seasonality": 1.28
+        },
+        "2023-06": {
+          "visitors_m": 0.506,
+          "occupancy": 55.1,
+          "intl_share": 22.0,
+          "demand_index": 0.493,
+          "seasonality": 0.78
+        },
+        "2023-07": {
+          "visitors_m": 0.597,
+          "occupancy": 63.4,
+          "intl_share": 22.0,
+          "demand_index": 0.55,
+          "seasonality": 0.92
+        },
+        "2023-08": {
+          "visitors_m": 0.747,
+          "occupancy": 71.2,
+          "intl_share": 22.0,
+          "demand_index": 0.627,
+          "seasonality": 1.15
+        },
+        "2023-09": {
+          "visitors_m": 0.571,
+          "occupancy": 60.7,
+          "intl_share": 22.0,
+          "demand_index": 0.533,
+          "seasonality": 0.88
+        },
+        "2023-10": {
+          "visitors_m": 0.844,
+          "occupancy": 78.9,
+          "intl_share": 22.0,
+          "demand_index": 0.685,
+          "seasonality": 1.3
+        },
+        "2023-11": {
+          "visitors_m": 0.896,
+          "occupancy": 83.6,
+          "intl_share": 22.0,
+          "demand_index": 0.717,
+          "seasonality": 1.38
+        },
+        "2023-12": {
+          "visitors_m": 0.552,
+          "occupancy": 62.5,
+          "intl_share": 22.0,
+          "demand_index": 0.531,
+          "seasonality": 0.85
+        },
+        "2024-01": {
+          "visitors_m": 0.59,
+          "occupancy": 58.2,
+          "intl_share": 28.0,
+          "demand_index": 0.572,
+          "seasonality": 0.85
+        },
+        "2024-02": {
+          "visitors_m": 0.5,
+          "occupancy": 52.4,
+          "intl_share": 28.0,
+          "demand_index": 0.522,
+          "seasonality": 0.72
+        },
+        "2024-03": {
+          "visitors_m": 0.681,
+          "occupancy": 68.5,
+          "intl_share": 28.0,
+          "demand_index": 0.635,
+          "seasonality": 0.98
+        },
+        "2024-04": {
+          "visitors_m": 0.986,
+          "occupancy": 82.3,
+          "intl_share": 28.0,
+          "demand_index": 0.786,
+          "seasonality": 1.42
+        },
+        "2024-05": {
+          "visitors_m": 0.889,
+          "occupancy": 76.8,
+          "intl_share": 28.0,
+          "demand_index": 0.734,
+          "seasonality": 1.28
+        },
+        "2024-06": {
+          "visitors_m": 0.542,
+          "occupancy": 55.1,
+          "intl_share": 28.0,
+          "demand_index": 0.545,
+          "seasonality": 0.78
+        },
+        "2024-07": {
+          "visitors_m": 0.639,
+          "occupancy": 63.4,
+          "intl_share": 28.0,
+          "demand_index": 0.605,
+          "seasonality": 0.92
+        },
+        "2024-08": {
+          "visitors_m": 0.799,
+          "occupancy": 71.2,
+          "intl_share": 28.0,
+          "demand_index": 0.685,
+          "seasonality": 1.15
+        },
+        "2024-09": {
+          "visitors_m": 0.611,
+          "occupancy": 60.7,
+          "intl_share": 28.0,
+          "demand_index": 0.587,
+          "seasonality": 0.88
+        },
+        "2024-10": {
+          "visitors_m": 0.903,
+          "occupancy": 78.9,
+          "intl_share": 28.0,
+          "demand_index": 0.746,
+          "seasonality": 1.3
+        },
+        "2024-11": {
+          "visitors_m": 0.959,
+          "occupancy": 83.6,
+          "intl_share": 28.0,
+          "demand_index": 0.78,
+          "seasonality": 1.38
+        },
+        "2024-12": {
+          "visitors_m": 0.59,
+          "occupancy": 62.5,
+          "intl_share": 28.0,
+          "demand_index": 0.585,
+          "seasonality": 0.85
+        },
+        "2025-01": {
+          "visitors_m": 0.61,
+          "occupancy": 58.2,
+          "intl_share": 30.0,
+          "demand_index": 0.592,
+          "seasonality": 0.85
+        },
+        "2025-02": {
+          "visitors_m": 0.516,
+          "occupancy": 52.4,
+          "intl_share": 30.0,
+          "demand_index": 0.542,
+          "seasonality": 0.72
+        },
+        "2025-03": {
+          "visitors_m": 0.703,
+          "occupancy": 68.5,
+          "intl_share": 30.0,
+          "demand_index": 0.656,
+          "seasonality": 0.98
+        },
+        "2025-04": {
+          "visitors_m": 1.019,
+          "occupancy": 82.3,
+          "intl_share": 30.0,
+          "demand_index": 0.811,
+          "seasonality": 1.42
+        },
+        "2025-05": {
+          "visitors_m": 0.918,
+          "occupancy": 76.8,
+          "intl_share": 30.0,
+          "demand_index": 0.758,
+          "seasonality": 1.28
+        },
+        "2025-06": {
+          "visitors_m": 0.56,
+          "occupancy": 55.1,
+          "intl_share": 30.0,
+          "demand_index": 0.565,
+          "seasonality": 0.78
+        },
+        "2025-07": {
+          "visitors_m": 0.66,
+          "occupancy": 63.4,
+          "intl_share": 30.0,
+          "demand_index": 0.626,
+          "seasonality": 0.92
+        },
+        "2025-08": {
+          "visitors_m": 0.825,
+          "occupancy": 71.2,
+          "intl_share": 30.0,
+          "demand_index": 0.708,
+          "seasonality": 1.15
+        },
+        "2025-09": {
+          "visitors_m": 0.631,
+          "occupancy": 60.7,
+          "intl_share": 30.0,
+          "demand_index": 0.607,
+          "seasonality": 0.88
+        },
+        "2025-10": {
+          "visitors_m": 0.933,
+          "occupancy": 78.9,
+          "intl_share": 30.0,
+          "demand_index": 0.77,
+          "seasonality": 1.3
+        },
+        "2025-11": {
+          "visitors_m": 0.99,
+          "occupancy": 83.6,
+          "intl_share": 30.0,
+          "demand_index": 0.804,
+          "seasonality": 1.38
+        },
+        "2025-12": {
+          "visitors_m": 0.61,
+          "occupancy": 62.5,
+          "intl_share": 30.0,
+          "demand_index": 0.605,
+          "seasonality": 0.85
+        }
+      }
+    },
+    "伏見区": {
+      "name_en": "Fushimi",
+      "demand_index": 0.554,
+      "supply_pressure_index": 0.287,
+      "regulatory_tightening_prob": 0.38,
+      "development_hotspot_prob": 0.41,
+      "saturation_score": 23.0,
+      "projected_growth_pct": 44.2,
+      "strategy": "balanced",
+      "strategy_label": "Balanced — moderate demand and supply",
+      "supply_components": {
+        "saturation": 0.237,
+        "growth_momentum": 0.37,
+        "scenic_friction": 0.012,
+        "high_risk_share": 0.149,
+        "competition": 0.527,
+        "regulatory_gap": 0.706,
+        "stacking": 0.125,
+        "tension": 0.386
+      },
+      "supply_raw": {
+        "total_facilities": 260,
+        "growth_ratio": 0.74,
+        "friction_pct": 1.2,
+        "high_risk_pct": 14.9,
+        "mean_risk": 52.7,
+        "stacking_avg": 1.5,
+        "mean_tension": 0.193,
+        "cv_match_rate": 29.4
+      },
+      "demand_monthly": {
+        "2023-01": {
+          "visitors_m": 0.172,
+          "occupancy": 58.2,
+          "intl_share": 22.0,
+          "demand_index": 0.383,
+          "seasonality": 0.85
+        },
+        "2023-02": {
+          "visitors_m": 0.146,
+          "occupancy": 52.4,
+          "intl_share": 22.0,
+          "demand_index": 0.356,
+          "seasonality": 0.72
+        },
+        "2023-03": {
+          "visitors_m": 0.199,
+          "occupancy": 68.5,
+          "intl_share": 22.0,
+          "demand_index": 0.423,
+          "seasonality": 0.98
+        },
+        "2023-04": {
+          "visitors_m": 0.288,
+          "occupancy": 82.3,
+          "intl_share": 22.0,
+          "demand_index": 0.496,
+          "seasonality": 1.42
+        },
+        "2023-05": {
+          "visitors_m": 0.26,
+          "occupancy": 76.8,
+          "intl_share": 22.0,
+          "demand_index": 0.47,
+          "seasonality": 1.28
+        },
+        "2023-06": {
+          "visitors_m": 0.158,
+          "occupancy": 55.1,
+          "intl_share": 22.0,
+          "demand_index": 0.368,
+          "seasonality": 0.78
+        },
+        "2023-07": {
+          "visitors_m": 0.187,
+          "occupancy": 63.4,
+          "intl_share": 22.0,
+          "demand_index": 0.404,
+          "seasonality": 0.92
+        },
+        "2023-08": {
+          "visitors_m": 0.233,
+          "occupancy": 71.2,
+          "intl_share": 22.0,
+          "demand_index": 0.444,
+          "seasonality": 1.15
+        },
+        "2023-09": {
+          "visitors_m": 0.179,
+          "occupancy": 60.7,
+          "intl_share": 22.0,
+          "demand_index": 0.393,
+          "seasonality": 0.88
+        },
+        "2023-10": {
+          "visitors_m": 0.264,
+          "occupancy": 78.9,
+          "intl_share": 22.0,
+          "demand_index": 0.478,
+          "seasonality": 1.3
+        },
+        "2023-11": {
+          "visitors_m": 0.28,
+          "occupancy": 83.6,
+          "intl_share": 22.0,
+          "demand_index": 0.497,
+          "seasonality": 1.38
+        },
+        "2023-12": {
+          "visitors_m": 0.172,
+          "occupancy": 62.5,
+          "intl_share": 22.0,
+          "demand_index": 0.396,
+          "seasonality": 0.85
+        },
+        "2024-01": {
+          "visitors_m": 0.185,
+          "occupancy": 58.2,
+          "intl_share": 28.0,
+          "demand_index": 0.427,
+          "seasonality": 0.85
+        },
+        "2024-02": {
+          "visitors_m": 0.156,
+          "occupancy": 52.4,
+          "intl_share": 28.0,
+          "demand_index": 0.4,
+          "seasonality": 0.72
+        },
+        "2024-03": {
+          "visitors_m": 0.213,
+          "occupancy": 68.5,
+          "intl_share": 28.0,
+          "demand_index": 0.468,
+          "seasonality": 0.98
+        },
+        "2024-04": {
+          "visitors_m": 0.308,
+          "occupancy": 82.3,
+          "intl_share": 28.0,
+          "demand_index": 0.544,
+          "seasonality": 1.42
+        },
+        "2024-05": {
+          "visitors_m": 0.278,
+          "occupancy": 76.8,
+          "intl_share": 28.0,
+          "demand_index": 0.516,
+          "seasonality": 1.28
+        },
+        "2024-06": {
+          "visitors_m": 0.169,
+          "occupancy": 55.1,
+          "intl_share": 28.0,
+          "demand_index": 0.412,
+          "seasonality": 0.78
+        },
+        "2024-07": {
+          "visitors_m": 0.2,
+          "occupancy": 63.4,
+          "intl_share": 28.0,
+          "demand_index": 0.448,
+          "seasonality": 0.92
+        },
+        "2024-08": {
+          "visitors_m": 0.25,
+          "occupancy": 71.2,
+          "intl_share": 28.0,
+          "demand_index": 0.489,
+          "seasonality": 1.15
+        },
+        "2024-09": {
+          "visitors_m": 0.191,
+          "occupancy": 60.7,
+          "intl_share": 28.0,
+          "demand_index": 0.437,
+          "seasonality": 0.88
+        },
+        "2024-10": {
+          "visitors_m": 0.282,
+          "occupancy": 78.9,
+          "intl_share": 28.0,
+          "demand_index": 0.524,
+          "seasonality": 1.3
+        },
+        "2024-11": {
+          "visitors_m": 0.3,
+          "occupancy": 83.6,
+          "intl_share": 28.0,
+          "demand_index": 0.544,
+          "seasonality": 1.38
+        },
+        "2024-12": {
+          "visitors_m": 0.185,
+          "occupancy": 62.5,
+          "intl_share": 28.0,
+          "demand_index": 0.44,
+          "seasonality": 0.85
+        },
+        "2025-01": {
+          "visitors_m": 0.191,
+          "occupancy": 58.2,
+          "intl_share": 30.0,
+          "demand_index": 0.443,
+          "seasonality": 0.85
+        },
+        "2025-02": {
+          "visitors_m": 0.161,
+          "occupancy": 52.4,
+          "intl_share": 30.0,
+          "demand_index": 0.415,
+          "seasonality": 0.72
+        },
+        "2025-03": {
+          "visitors_m": 0.22,
+          "occupancy": 68.5,
+          "intl_share": 30.0,
+          "demand_index": 0.484,
+          "seasonality": 0.98
+        },
+        "2025-04": {
+          "visitors_m": 0.318,
+          "occupancy": 82.3,
+          "intl_share": 30.0,
+          "demand_index": 0.561,
+          "seasonality": 1.42
+        },
+        "2025-05": {
+          "visitors_m": 0.287,
+          "occupancy": 76.8,
+          "intl_share": 30.0,
+          "demand_index": 0.533,
+          "seasonality": 1.28
+        },
+        "2025-06": {
+          "visitors_m": 0.175,
+          "occupancy": 55.1,
+          "intl_share": 30.0,
+          "demand_index": 0.428,
+          "seasonality": 0.78
+        },
+        "2025-07": {
+          "visitors_m": 0.206,
+          "occupancy": 63.4,
+          "intl_share": 30.0,
+          "demand_index": 0.464,
+          "seasonality": 0.92
+        },
+        "2025-08": {
+          "visitors_m": 0.258,
+          "occupancy": 71.2,
+          "intl_share": 30.0,
+          "demand_index": 0.506,
+          "seasonality": 1.15
+        },
+        "2025-09": {
+          "visitors_m": 0.197,
+          "occupancy": 60.7,
+          "intl_share": 30.0,
+          "demand_index": 0.453,
+          "seasonality": 0.88
+        },
+        "2025-10": {
+          "visitors_m": 0.291,
+          "occupancy": 78.9,
+          "intl_share": 30.0,
+          "demand_index": 0.541,
+          "seasonality": 1.3
+        },
+        "2025-11": {
+          "visitors_m": 0.309,
+          "occupancy": 83.6,
+          "intl_share": 30.0,
+          "demand_index": 0.561,
+          "seasonality": 1.38
+        },
+        "2025-12": {
+          "visitors_m": 0.191,
+          "occupancy": 62.5,
+          "intl_share": 30.0,
+          "demand_index": 0.456,
+          "seasonality": 0.85
+        }
+      }
+    },
+    "北区": {
+      "name_en": "Kita",
+      "demand_index": 0.576,
+      "supply_pressure_index": 0.348,
+      "regulatory_tightening_prob": 0.62,
+      "development_hotspot_prob": 0.289,
+      "saturation_score": 27.8,
+      "projected_growth_pct": 23.2,
+      "strategy": "balanced",
+      "strategy_label": "Balanced — moderate demand and supply",
+      "supply_components": {
+        "saturation": 0.152,
+        "growth_momentum": 0.15,
+        "scenic_friction": 0.275,
+        "high_risk_share": 0.367,
+        "competition": 0.591,
+        "regulatory_gap": 0.879,
+        "stacking": 0.175,
+        "tension": 0.538
+      },
+      "supply_raw": {
+        "total_facilities": 167,
+        "growth_ratio": 0.3,
+        "friction_pct": 27.5,
+        "high_risk_pct": 36.7,
+        "mean_risk": 59.1,
+        "stacking_avg": 1.7,
+        "mean_tension": 0.269,
+        "cv_match_rate": 12.1
+      },
+      "demand_monthly": {
+        "2023-01": {
+          "visitors_m": 0.207,
+          "occupancy": 58.2,
+          "intl_share": 22.0,
+          "demand_index": 0.395,
+          "seasonality": 0.85
+        },
+        "2023-02": {
+          "visitors_m": 0.175,
+          "occupancy": 52.4,
+          "intl_share": 22.0,
+          "demand_index": 0.366,
+          "seasonality": 0.72
+        },
+        "2023-03": {
+          "visitors_m": 0.239,
+          "occupancy": 68.5,
+          "intl_share": 22.0,
+          "demand_index": 0.437,
+          "seasonality": 0.98
+        },
+        "2023-04": {
+          "visitors_m": 0.346,
+          "occupancy": 82.3,
+          "intl_share": 22.0,
+          "demand_index": 0.517,
+          "seasonality": 1.42
+        },
+        "2023-05": {
+          "visitors_m": 0.312,
+          "occupancy": 76.8,
+          "intl_share": 22.0,
+          "demand_index": 0.488,
+          "seasonality": 1.28
+        },
+        "2023-06": {
+          "visitors_m": 0.19,
+          "occupancy": 55.1,
+          "intl_share": 22.0,
+          "demand_index": 0.38,
+          "seasonality": 0.78
+        },
+        "2023-07": {
+          "visitors_m": 0.224,
+          "occupancy": 63.4,
+          "intl_share": 22.0,
+          "demand_index": 0.417,
+          "seasonality": 0.92
+        },
+        "2023-08": {
+          "visitors_m": 0.28,
+          "occupancy": 71.2,
+          "intl_share": 22.0,
+          "demand_index": 0.46,
+          "seasonality": 1.15
+        },
+        "2023-09": {
+          "visitors_m": 0.214,
+          "occupancy": 60.7,
+          "intl_share": 22.0,
+          "demand_index": 0.405,
+          "seasonality": 0.88
+        },
+        "2023-10": {
+          "visitors_m": 0.317,
+          "occupancy": 78.9,
+          "intl_share": 22.0,
+          "demand_index": 0.496,
+          "seasonality": 1.3
+        },
+        "2023-11": {
+          "visitors_m": 0.336,
+          "occupancy": 83.6,
+          "intl_share": 22.0,
+          "demand_index": 0.517,
+          "seasonality": 1.38
+        },
+        "2023-12": {
+          "visitors_m": 0.207,
+          "occupancy": 62.5,
+          "intl_share": 22.0,
+          "demand_index": 0.408,
+          "seasonality": 0.85
+        },
+        "2024-01": {
+          "visitors_m": 0.221,
+          "occupancy": 58.2,
+          "intl_share": 28.0,
+          "demand_index": 0.44,
+          "seasonality": 0.85
+        },
+        "2024-02": {
+          "visitors_m": 0.188,
+          "occupancy": 52.4,
+          "intl_share": 28.0,
+          "demand_index": 0.411,
+          "seasonality": 0.72
+        },
+        "2024-03": {
+          "visitors_m": 0.255,
+          "occupancy": 68.5,
+          "intl_share": 28.0,
+          "demand_index": 0.483,
+          "seasonality": 0.98
+        },
+        "2024-04": {
+          "visitors_m": 0.37,
+          "occupancy": 82.3,
+          "intl_share": 28.0,
+          "demand_index": 0.566,
+          "seasonality": 1.42
+        },
+        "2024-05": {
+          "visitors_m": 0.333,
+          "occupancy": 76.8,
+          "intl_share": 28.0,
+          "demand_index": 0.536,
+          "seasonality": 1.28
+        },
+        "2024-06": {
+          "visitors_m": 0.203,
+          "occupancy": 55.1,
+          "intl_share": 28.0,
+          "demand_index": 0.425,
+          "seasonality": 0.78
+        },
+        "2024-07": {
+          "visitors_m": 0.24,
+          "occupancy": 63.4,
+          "intl_share": 28.0,
+          "demand_index": 0.462,
+          "seasonality": 0.92
+        },
+        "2024-08": {
+          "visitors_m": 0.3,
+          "occupancy": 71.2,
+          "intl_share": 28.0,
+          "demand_index": 0.507,
+          "seasonality": 1.15
+        },
+        "2024-09": {
+          "visitors_m": 0.229,
+          "occupancy": 60.7,
+          "intl_share": 28.0,
+          "demand_index": 0.451,
+          "seasonality": 0.88
+        },
+        "2024-10": {
+          "visitors_m": 0.339,
+          "occupancy": 78.9,
+          "intl_share": 28.0,
+          "demand_index": 0.544,
+          "seasonality": 1.3
+        },
+        "2024-11": {
+          "visitors_m": 0.359,
+          "occupancy": 83.6,
+          "intl_share": 28.0,
+          "demand_index": 0.566,
+          "seasonality": 1.38
+        },
+        "2024-12": {
+          "visitors_m": 0.221,
+          "occupancy": 62.5,
+          "intl_share": 28.0,
+          "demand_index": 0.453,
+          "seasonality": 0.85
+        },
+        "2025-01": {
+          "visitors_m": 0.229,
+          "occupancy": 58.2,
+          "intl_share": 30.0,
+          "demand_index": 0.456,
+          "seasonality": 0.85
+        },
+        "2025-02": {
+          "visitors_m": 0.194,
+          "occupancy": 52.4,
+          "intl_share": 30.0,
+          "demand_index": 0.426,
+          "seasonality": 0.72
+        },
+        "2025-03": {
+          "visitors_m": 0.264,
+          "occupancy": 68.5,
+          "intl_share": 30.0,
+          "demand_index": 0.5,
+          "seasonality": 0.98
+        },
+        "2025-04": {
+          "visitors_m": 0.382,
+          "occupancy": 82.3,
+          "intl_share": 30.0,
+          "demand_index": 0.583,
+          "seasonality": 1.42
+        },
+        "2025-05": {
+          "visitors_m": 0.344,
+          "occupancy": 76.8,
+          "intl_share": 30.0,
+          "demand_index": 0.553,
+          "seasonality": 1.28
+        },
+        "2025-06": {
+          "visitors_m": 0.21,
+          "occupancy": 55.1,
+          "intl_share": 30.0,
+          "demand_index": 0.44,
+          "seasonality": 0.78
+        },
+        "2025-07": {
+          "visitors_m": 0.247,
+          "occupancy": 63.4,
+          "intl_share": 30.0,
+          "demand_index": 0.479,
+          "seasonality": 0.92
+        },
+        "2025-08": {
+          "visitors_m": 0.309,
+          "occupancy": 71.2,
+          "intl_share": 30.0,
+          "demand_index": 0.524,
+          "seasonality": 1.15
+        },
+        "2025-09": {
+          "visitors_m": 0.237,
+          "occupancy": 60.7,
+          "intl_share": 30.0,
+          "demand_index": 0.467,
+          "seasonality": 0.88
+        },
+        "2025-10": {
+          "visitors_m": 0.35,
+          "occupancy": 78.9,
+          "intl_share": 30.0,
+          "demand_index": 0.562,
+          "seasonality": 1.3
+        },
+        "2025-11": {
+          "visitors_m": 0.371,
+          "occupancy": 83.6,
+          "intl_share": 30.0,
+          "demand_index": 0.583,
+          "seasonality": 1.38
+        },
+        "2025-12": {
+          "visitors_m": 0.229,
+          "occupancy": 62.5,
+          "intl_share": 30.0,
+          "demand_index": 0.469,
+          "seasonality": 0.85
+        }
+      }
+    },
+    "南区": {
+      "name_en": "Minami",
+      "demand_index": 0.51,
+      "supply_pressure_index": 0.482,
+      "regulatory_tightening_prob": 0.707,
+      "development_hotspot_prob": 0.31,
+      "saturation_score": 48.2,
+      "projected_growth_pct": 41.1,
+      "strategy": "balanced",
+      "strategy_label": "Balanced — moderate demand and supply",
+      "supply_components": {
+        "saturation": 0.627,
+        "growth_momentum": 0.43,
+        "scenic_friction": 0.266,
+        "high_risk_share": 0.552,
+        "competition": 0.677,
+        "regulatory_gap": 0.676,
+        "stacking": 0.125,
+        "tension": 0.348
+      },
+      "supply_raw": {
+        "total_facilities": 688,
+        "growth_ratio": 0.86,
+        "friction_pct": 26.6,
+        "high_risk_pct": 55.2,
+        "mean_risk": 67.7,
+        "stacking_avg": 1.5,
+        "mean_tension": 0.174,
+        "cv_match_rate": 32.4
+      },
+      "demand_monthly": {
+        "2023-01": {
+          "visitors_m": 0.103,
+          "occupancy": 58.2,
+          "intl_share": 22.0,
+          "demand_index": 0.358,
+          "seasonality": 0.85
+        },
+        "2023-02": {
+          "visitors_m": 0.088,
+          "occupancy": 52.4,
+          "intl_share": 22.0,
+          "demand_index": 0.335,
+          "seasonality": 0.72
+        },
+        "2023-03": {
+          "visitors_m": 0.119,
+          "occupancy": 68.5,
+          "intl_share": 22.0,
+          "demand_index": 0.395,
+          "seasonality": 0.98
+        },
+        "2023-04": {
+          "visitors_m": 0.173,
+          "occupancy": 82.3,
+          "intl_share": 22.0,
+          "demand_index": 0.455,
+          "seasonality": 1.42
+        },
+        "2023-05": {
+          "visitors_m": 0.156,
+          "occupancy": 76.8,
+          "intl_share": 22.0,
+          "demand_index": 0.433,
+          "seasonality": 1.28
+        },
+        "2023-06": {
+          "visitors_m": 0.095,
+          "occupancy": 55.1,
+          "intl_share": 22.0,
+          "demand_index": 0.346,
+          "seasonality": 0.78
+        },
+        "2023-07": {
+          "visitors_m": 0.112,
+          "occupancy": 63.4,
+          "intl_share": 22.0,
+          "demand_index": 0.377,
+          "seasonality": 0.92
+        },
+        "2023-08": {
+          "visitors_m": 0.14,
+          "occupancy": 71.2,
+          "intl_share": 22.0,
+          "demand_index": 0.41,
+          "seasonality": 1.15
+        },
+        "2023-09": {
+          "visitors_m": 0.107,
+          "occupancy": 60.7,
+          "intl_share": 22.0,
+          "demand_index": 0.367,
+          "seasonality": 0.88
+        },
+        "2023-10": {
+          "visitors_m": 0.158,
+          "occupancy": 78.9,
+          "intl_share": 22.0,
+          "demand_index": 0.44,
+          "seasonality": 1.3
+        },
+        "2023-11": {
+          "visitors_m": 0.168,
+          "occupancy": 83.6,
+          "intl_share": 22.0,
+          "demand_index": 0.457,
+          "seasonality": 1.38
+        },
+        "2023-12": {
+          "visitors_m": 0.103,
+          "occupancy": 62.5,
+          "intl_share": 22.0,
+          "demand_index": 0.371,
+          "seasonality": 0.85
+        },
+        "2024-01": {
+          "visitors_m": 0.111,
+          "occupancy": 58.2,
+          "intl_share": 28.0,
+          "demand_index": 0.401,
+          "seasonality": 0.85
+        },
+        "2024-02": {
+          "visitors_m": 0.094,
+          "occupancy": 52.4,
+          "intl_share": 28.0,
+          "demand_index": 0.377,
+          "seasonality": 0.72
+        },
+        "2024-03": {
+          "visitors_m": 0.128,
+          "occupancy": 68.5,
+          "intl_share": 28.0,
+          "demand_index": 0.438,
+          "seasonality": 0.98
+        },
+        "2024-04": {
+          "visitors_m": 0.185,
+          "occupancy": 82.3,
+          "intl_share": 28.0,
+          "demand_index": 0.5,
+          "seasonality": 1.42
+        },
+        "2024-05": {
+          "visitors_m": 0.167,
+          "occupancy": 76.8,
+          "intl_share": 28.0,
+          "demand_index": 0.477,
+          "seasonality": 1.28
+        },
+        "2024-06": {
+          "visitors_m": 0.102,
+          "occupancy": 55.1,
+          "intl_share": 28.0,
+          "demand_index": 0.388,
+          "seasonality": 0.78
+        },
+        "2024-07": {
+          "visitors_m": 0.12,
+          "occupancy": 63.4,
+          "intl_share": 28.0,
+          "demand_index": 0.42,
+          "seasonality": 0.92
+        },
+        "2024-08": {
+          "visitors_m": 0.15,
+          "occupancy": 71.2,
+          "intl_share": 28.0,
+          "demand_index": 0.454,
+          "seasonality": 1.15
+        },
+        "2024-09": {
+          "visitors_m": 0.115,
+          "occupancy": 60.7,
+          "intl_share": 28.0,
+          "demand_index": 0.41,
+          "seasonality": 0.88
+        },
+        "2024-10": {
+          "visitors_m": 0.169,
+          "occupancy": 78.9,
+          "intl_share": 28.0,
+          "demand_index": 0.484,
+          "seasonality": 1.3
+        },
+        "2024-11": {
+          "visitors_m": 0.18,
+          "occupancy": 83.6,
+          "intl_share": 28.0,
+          "demand_index": 0.502,
+          "seasonality": 1.38
+        },
+        "2024-12": {
+          "visitors_m": 0.111,
+          "occupancy": 62.5,
+          "intl_share": 28.0,
+          "demand_index": 0.414,
+          "seasonality": 0.85
+        },
+        "2025-01": {
+          "visitors_m": 0.114,
+          "occupancy": 58.2,
+          "intl_share": 30.0,
+          "demand_index": 0.415,
+          "seasonality": 0.85
+        },
+        "2025-02": {
+          "visitors_m": 0.097,
+          "occupancy": 52.4,
+          "intl_share": 30.0,
+          "demand_index": 0.392,
+          "seasonality": 0.72
+        },
+        "2025-03": {
+          "visitors_m": 0.132,
+          "occupancy": 68.5,
+          "intl_share": 30.0,
+          "demand_index": 0.453,
+          "seasonality": 0.98
+        },
+        "2025-04": {
+          "visitors_m": 0.191,
+          "occupancy": 82.3,
+          "intl_share": 30.0,
+          "demand_index": 0.515,
+          "seasonality": 1.42
+        },
+        "2025-05": {
+          "visitors_m": 0.172,
+          "occupancy": 76.8,
+          "intl_share": 30.0,
+          "demand_index": 0.492,
+          "seasonality": 1.28
+        },
+        "2025-06": {
+          "visitors_m": 0.105,
+          "occupancy": 55.1,
+          "intl_share": 30.0,
+          "demand_index": 0.403,
+          "seasonality": 0.78
+        },
+        "2025-07": {
+          "visitors_m": 0.124,
+          "occupancy": 63.4,
+          "intl_share": 30.0,
+          "demand_index": 0.434,
+          "seasonality": 0.92
+        },
+        "2025-08": {
+          "visitors_m": 0.155,
+          "occupancy": 71.2,
+          "intl_share": 30.0,
+          "demand_index": 0.469,
+          "seasonality": 1.15
+        },
+        "2025-09": {
+          "visitors_m": 0.118,
+          "occupancy": 60.7,
+          "intl_share": 30.0,
+          "demand_index": 0.424,
+          "seasonality": 0.88
+        },
+        "2025-10": {
+          "visitors_m": 0.175,
+          "occupancy": 78.9,
+          "intl_share": 30.0,
+          "demand_index": 0.499,
+          "seasonality": 1.3
+        },
+        "2025-11": {
+          "visitors_m": 0.186,
+          "occupancy": 83.6,
+          "intl_share": 30.0,
+          "demand_index": 0.517,
+          "seasonality": 1.38
+        },
+        "2025-12": {
+          "visitors_m": 0.114,
+          "occupancy": 62.5,
+          "intl_share": 30.0,
+          "demand_index": 0.428,
+          "seasonality": 0.85
+        }
+      }
+    },
+    "右京区": {
+      "name_en": "Ukyo",
+      "demand_index": 0.642,
+      "supply_pressure_index": 0.224,
+      "regulatory_tightening_prob": 0.32,
+      "development_hotspot_prob": 0.416,
+      "saturation_score": 17.9,
+      "projected_growth_pct": 28.8,
+      "strategy": "growth_opportunity",
+      "strategy_label": "Growth opportunity — high demand, room to grow",
+      "supply_components": {
+        "saturation": 0.19,
+        "growth_momentum": 0.21,
+        "scenic_friction": 0.0,
+        "high_risk_share": 0.0,
+        "competition": 0.427,
+        "regulatory_gap": 0.823,
+        "stacking": 0.2,
+        "tension": 0.198
+      },
+      "supply_raw": {
+        "total_facilities": 208,
+        "growth_ratio": 0.42,
+        "friction_pct": 0.0,
+        "high_risk_pct": 0.0,
+        "mean_risk": 42.7,
+        "stacking_avg": 1.8,
+        "mean_tension": 0.099,
+        "cv_match_rate": 17.7
+      },
+      "demand_monthly": {
+        "2023-01": {
+          "visitors_m": 0.31,
+          "occupancy": 58.2,
+          "intl_share": 22.0,
+          "demand_index": 0.432,
+          "seasonality": 0.85
+        },
+        "2023-02": {
+          "visitors_m": 0.263,
+          "occupancy": 52.4,
+          "intl_share": 22.0,
+          "demand_index": 0.398,
+          "seasonality": 0.72
+        },
+        "2023-03": {
+          "visitors_m": 0.358,
+          "occupancy": 68.5,
+          "intl_share": 22.0,
+          "demand_index": 0.48,
+          "seasonality": 0.98
+        },
+        "2023-04": {
+          "visitors_m": 0.519,
+          "occupancy": 82.3,
+          "intl_share": 22.0,
+          "demand_index": 0.579,
+          "seasonality": 1.42
+        },
+        "2023-05": {
+          "visitors_m": 0.468,
+          "occupancy": 76.8,
+          "intl_share": 22.0,
+          "demand_index": 0.544,
+          "seasonality": 1.28
+        },
+        "2023-06": {
+          "visitors_m": 0.285,
+          "occupancy": 55.1,
+          "intl_share": 22.0,
+          "demand_index": 0.414,
+          "seasonality": 0.78
+        },
+        "2023-07": {
+          "visitors_m": 0.336,
+          "occupancy": 63.4,
+          "intl_share": 22.0,
+          "demand_index": 0.457,
+          "seasonality": 0.92
+        },
+        "2023-08": {
+          "visitors_m": 0.42,
+          "occupancy": 71.2,
+          "intl_share": 22.0,
+          "demand_index": 0.51,
+          "seasonality": 1.15
+        },
+        "2023-09": {
+          "visitors_m": 0.321,
+          "occupancy": 60.7,
+          "intl_share": 22.0,
+          "demand_index": 0.444,
+          "seasonality": 0.88
+        },
+        "2023-10": {
+          "visitors_m": 0.475,
+          "occupancy": 78.9,
+          "intl_share": 22.0,
+          "demand_index": 0.553,
+          "seasonality": 1.3
+        },
+        "2023-11": {
+          "visitors_m": 0.504,
+          "occupancy": 83.6,
+          "intl_share": 22.0,
+          "demand_index": 0.577,
+          "seasonality": 1.38
+        },
+        "2023-12": {
+          "visitors_m": 0.31,
+          "occupancy": 62.5,
+          "intl_share": 22.0,
+          "demand_index": 0.445,
+          "seasonality": 0.85
+        },
+        "2024-01": {
+          "visitors_m": 0.332,
+          "occupancy": 58.2,
+          "intl_share": 28.0,
+          "demand_index": 0.48,
+          "seasonality": 0.85
+        },
+        "2024-02": {
+          "visitors_m": 0.281,
+          "occupancy": 52.4,
+          "intl_share": 28.0,
+          "demand_index": 0.444,
+          "seasonality": 0.72
+        },
+        "2024-03": {
+          "visitors_m": 0.383,
+          "occupancy": 68.5,
+          "intl_share": 28.0,
+          "demand_index": 0.529,
+          "seasonality": 0.98
+        },
+        "2024-04": {
+          "visitors_m": 0.555,
+          "occupancy": 82.3,
+          "intl_share": 28.0,
+          "demand_index": 0.632,
+          "seasonality": 1.42
+        },
+        "2024-05": {
+          "visitors_m": 0.5,
+          "occupancy": 76.8,
+          "intl_share": 28.0,
+          "demand_index": 0.596,
+          "seasonality": 1.28
+        },
+        "2024-06": {
+          "visitors_m": 0.305,
+          "occupancy": 55.1,
+          "intl_share": 28.0,
+          "demand_index": 0.461,
+          "seasonality": 0.78
+        },
+        "2024-07": {
+          "visitors_m": 0.359,
+          "occupancy": 63.4,
+          "intl_share": 28.0,
+          "demand_index": 0.505,
+          "seasonality": 0.92
+        },
+        "2024-08": {
+          "visitors_m": 0.449,
+          "occupancy": 71.2,
+          "intl_share": 28.0,
+          "demand_index": 0.561,
+          "seasonality": 1.15
+        },
+        "2024-09": {
+          "visitors_m": 0.344,
+          "occupancy": 60.7,
+          "intl_share": 28.0,
+          "demand_index": 0.492,
+          "seasonality": 0.88
+        },
+        "2024-10": {
+          "visitors_m": 0.508,
+          "occupancy": 78.9,
+          "intl_share": 28.0,
+          "demand_index": 0.605,
+          "seasonality": 1.3
+        },
+        "2024-11": {
+          "visitors_m": 0.539,
+          "occupancy": 83.6,
+          "intl_share": 28.0,
+          "demand_index": 0.63,
+          "seasonality": 1.38
+        },
+        "2024-12": {
+          "visitors_m": 0.332,
+          "occupancy": 62.5,
+          "intl_share": 28.0,
+          "demand_index": 0.493,
+          "seasonality": 0.85
+        },
+        "2025-01": {
+          "visitors_m": 0.343,
+          "occupancy": 58.2,
+          "intl_share": 30.0,
+          "demand_index": 0.497,
+          "seasonality": 0.85
+        },
+        "2025-02": {
+          "visitors_m": 0.291,
+          "occupancy": 52.4,
+          "intl_share": 30.0,
+          "demand_index": 0.461,
+          "seasonality": 0.72
+        },
+        "2025-03": {
+          "visitors_m": 0.395,
+          "occupancy": 68.5,
+          "intl_share": 30.0,
+          "demand_index": 0.547,
+          "seasonality": 0.98
+        },
+        "2025-04": {
+          "visitors_m": 0.573,
+          "occupancy": 82.3,
+          "intl_share": 30.0,
+          "demand_index": 0.651,
+          "seasonality": 1.42
+        },
+        "2025-05": {
+          "visitors_m": 0.516,
+          "occupancy": 76.8,
+          "intl_share": 30.0,
+          "demand_index": 0.615,
+          "seasonality": 1.28
+        },
+        "2025-06": {
+          "visitors_m": 0.315,
+          "occupancy": 55.1,
+          "intl_share": 30.0,
+          "demand_index": 0.478,
+          "seasonality": 0.78
+        },
+        "2025-07": {
+          "visitors_m": 0.371,
+          "occupancy": 63.4,
+          "intl_share": 30.0,
+          "demand_index": 0.523,
+          "seasonality": 0.92
+        },
+        "2025-08": {
+          "visitors_m": 0.464,
+          "occupancy": 71.2,
+          "intl_share": 30.0,
+          "demand_index": 0.579,
+          "seasonality": 1.15
+        },
+        "2025-09": {
+          "visitors_m": 0.355,
+          "occupancy": 60.7,
+          "intl_share": 30.0,
+          "demand_index": 0.509,
+          "seasonality": 0.88
+        },
+        "2025-10": {
+          "visitors_m": 0.525,
+          "occupancy": 78.9,
+          "intl_share": 30.0,
+          "demand_index": 0.624,
+          "seasonality": 1.3
+        },
+        "2025-11": {
+          "visitors_m": 0.557,
+          "occupancy": 83.6,
+          "intl_share": 30.0,
+          "demand_index": 0.65,
+          "seasonality": 1.38
+        },
+        "2025-12": {
+          "visitors_m": 0.343,
+          "occupancy": 62.5,
+          "intl_share": 30.0,
+          "demand_index": 0.51,
+          "seasonality": 0.85
+        }
+      }
+    },
+    "山科区": {
+      "name_en": "Yamashina",
+      "demand_index": 0.488,
+      "supply_pressure_index": 0.171,
+      "regulatory_tightening_prob": 0.306,
+      "development_hotspot_prob": 0.345,
+      "saturation_score": 13.7,
+      "projected_growth_pct": 18.8,
+      "strategy": "balanced",
+      "strategy_label": "Balanced — moderate demand and supply",
+      "supply_components": {
+        "saturation": 0.036,
+        "growth_momentum": 0.09,
+        "scenic_friction": 0.0,
+        "high_risk_share": 0.0,
+        "competition": 0.401,
+        "regulatory_gap": 0.902,
+        "stacking": 0.0,
+        "tension": 0.282
+      },
+      "supply_raw": {
+        "total_facilities": 40,
+        "growth_ratio": 0.18,
+        "friction_pct": 0.0,
+        "high_risk_pct": 0.0,
+        "mean_risk": 40.1,
+        "stacking_avg": 1.0,
+        "mean_tension": 0.141,
+        "cv_match_rate": 9.8
+      },
+      "demand_monthly": {
+        "2023-01": {
+          "visitors_m": 0.069,
+          "occupancy": 58.2,
+          "intl_share": 22.0,
+          "demand_index": 0.346,
+          "seasonality": 0.85
+        },
+        "2023-02": {
+          "visitors_m": 0.058,
+          "occupancy": 52.4,
+          "intl_share": 22.0,
+          "demand_index": 0.325,
+          "seasonality": 0.72
+        },
+        "2023-03": {
+          "visitors_m": 0.08,
+          "occupancy": 68.5,
+          "intl_share": 22.0,
+          "demand_index": 0.381,
+          "seasonality": 0.98
+        },
+        "2023-04": {
+          "visitors_m": 0.115,
+          "occupancy": 82.3,
+          "intl_share": 22.0,
+          "demand_index": 0.435,
+          "seasonality": 1.42
+        },
+        "2023-05": {
+          "visitors_m": 0.104,
+          "occupancy": 76.8,
+          "intl_share": 22.0,
+          "demand_index": 0.414,
+          "seasonality": 1.28
+        },
+        "2023-06": {
+          "visitors_m": 0.063,
+          "occupancy": 55.1,
+          "intl_share": 22.0,
+          "demand_index": 0.335,
+          "seasonality": 0.78
+        },
+        "2023-07": {
+          "visitors_m": 0.075,
+          "occupancy": 63.4,
+          "intl_share": 22.0,
+          "demand_index": 0.364,
+          "seasonality": 0.92
+        },
+        "2023-08": {
+          "visitors_m": 0.093,
+          "occupancy": 71.2,
+          "intl_share": 22.0,
+          "demand_index": 0.394,
+          "seasonality": 1.15
+        },
+        "2023-09": {
+          "visitors_m": 0.071,
+          "occupancy": 60.7,
+          "intl_share": 22.0,
+          "demand_index": 0.354,
+          "seasonality": 0.88
+        },
+        "2023-10": {
+          "visitors_m": 0.106,
+          "occupancy": 78.9,
+          "intl_share": 22.0,
+          "demand_index": 0.421,
+          "seasonality": 1.3
+        },
+        "2023-11": {
+          "visitors_m": 0.112,
+          "occupancy": 83.6,
+          "intl_share": 22.0,
+          "demand_index": 0.437,
+          "seasonality": 1.38
+        },
+        "2023-12": {
+          "visitors_m": 0.069,
+          "occupancy": 62.5,
+          "intl_share": 22.0,
+          "demand_index": 0.359,
+          "seasonality": 0.85
+        },
+        "2024-01": {
+          "visitors_m": 0.074,
+          "occupancy": 58.2,
+          "intl_share": 28.0,
+          "demand_index": 0.388,
+          "seasonality": 0.85
+        },
+        "2024-02": {
+          "visitors_m": 0.063,
+          "occupancy": 52.4,
+          "intl_share": 28.0,
+          "demand_index": 0.366,
+          "seasonality": 0.72
+        },
+        "2024-03": {
+          "visitors_m": 0.085,
+          "occupancy": 68.5,
+          "intl_share": 28.0,
+          "demand_index": 0.423,
+          "seasonality": 0.98
+        },
+        "2024-04": {
+          "visitors_m": 0.123,
+          "occupancy": 82.3,
+          "intl_share": 28.0,
+          "demand_index": 0.478,
+          "seasonality": 1.42
+        },
+        "2024-05": {
+          "visitors_m": 0.111,
+          "occupancy": 76.8,
+          "intl_share": 28.0,
+          "demand_index": 0.457,
+          "seasonality": 1.28
+        },
+        "2024-06": {
+          "visitors_m": 0.068,
+          "occupancy": 55.1,
+          "intl_share": 28.0,
+          "demand_index": 0.376,
+          "seasonality": 0.78
+        },
+        "2024-07": {
+          "visitors_m": 0.08,
+          "occupancy": 63.4,
+          "intl_share": 28.0,
+          "demand_index": 0.405,
+          "seasonality": 0.92
+        },
+        "2024-08": {
+          "visitors_m": 0.1,
+          "occupancy": 71.2,
+          "intl_share": 28.0,
+          "demand_index": 0.436,
+          "seasonality": 1.15
+        },
+        "2024-09": {
+          "visitors_m": 0.076,
+          "occupancy": 60.7,
+          "intl_share": 28.0,
+          "demand_index": 0.396,
+          "seasonality": 0.88
+        },
+        "2024-10": {
+          "visitors_m": 0.113,
+          "occupancy": 78.9,
+          "intl_share": 28.0,
+          "demand_index": 0.464,
+          "seasonality": 1.3
+        },
+        "2024-11": {
+          "visitors_m": 0.12,
+          "occupancy": 83.6,
+          "intl_share": 28.0,
+          "demand_index": 0.48,
+          "seasonality": 1.38
+        },
+        "2024-12": {
+          "visitors_m": 0.074,
+          "occupancy": 62.5,
+          "intl_share": 28.0,
+          "demand_index": 0.401,
+          "seasonality": 0.85
+        },
+        "2025-01": {
+          "visitors_m": 0.076,
+          "occupancy": 58.2,
+          "intl_share": 30.0,
+          "demand_index": 0.402,
+          "seasonality": 0.85
+        },
+        "2025-02": {
+          "visitors_m": 0.065,
+          "occupancy": 52.4,
+          "intl_share": 30.0,
+          "demand_index": 0.38,
+          "seasonality": 0.72
+        },
+        "2025-03": {
+          "visitors_m": 0.088,
+          "occupancy": 68.5,
+          "intl_share": 30.0,
+          "demand_index": 0.437,
+          "seasonality": 0.98
+        },
+        "2025-04": {
+          "visitors_m": 0.127,
+          "occupancy": 82.3,
+          "intl_share": 30.0,
+          "demand_index": 0.492,
+          "seasonality": 1.42
+        },
+        "2025-05": {
+          "visitors_m": 0.115,
+          "occupancy": 76.8,
+          "intl_share": 30.0,
+          "demand_index": 0.471,
+          "seasonality": 1.28
+        },
+        "2025-06": {
+          "visitors_m": 0.07,
+          "occupancy": 55.1,
+          "intl_share": 30.0,
+          "demand_index": 0.39,
+          "seasonality": 0.78
+        },
+        "2025-07": {
+          "visitors_m": 0.082,
+          "occupancy": 63.4,
+          "intl_share": 30.0,
+          "demand_index": 0.42,
+          "seasonality": 0.92
+        },
+        "2025-08": {
+          "visitors_m": 0.103,
+          "occupancy": 71.2,
+          "intl_share": 30.0,
+          "demand_index": 0.45,
+          "seasonality": 1.15
+        },
+        "2025-09": {
+          "visitors_m": 0.079,
+          "occupancy": 60.7,
+          "intl_share": 30.0,
+          "demand_index": 0.41,
+          "seasonality": 0.88
+        },
+        "2025-10": {
+          "visitors_m": 0.117,
+          "occupancy": 78.9,
+          "intl_share": 30.0,
+          "demand_index": 0.478,
+          "seasonality": 1.3
+        },
+        "2025-11": {
+          "visitors_m": 0.124,
+          "occupancy": 83.6,
+          "intl_share": 30.0,
+          "demand_index": 0.495,
+          "seasonality": 1.38
+        },
+        "2025-12": {
+          "visitors_m": 0.076,
+          "occupancy": 62.5,
+          "intl_share": 30.0,
+          "demand_index": 0.415,
+          "seasonality": 0.85
+        }
+      }
+    },
+    "左京区": {
+      "name_en": "Sakyo",
+      "demand_index": 0.664,
+      "supply_pressure_index": 0.356,
+      "regulatory_tightening_prob": 0.579,
+      "development_hotspot_prob": 0.377,
+      "saturation_score": 28.5,
+      "projected_growth_pct": 22.0,
+      "strategy": "contested_growth",
+      "strategy_label": "Contested growth — high demand, regulatory headwinds",
+      "supply_components": {
+        "saturation": 0.243,
+        "growth_momentum": 0.21,
+        "scenic_friction": 0.345,
+        "high_risk_share": 0.22,
+        "competition": 0.547,
+        "regulatory_gap": 0.756,
+        "stacking": 0.125,
+        "tension": 0.72
+      },
+      "supply_raw": {
+        "total_facilities": 267,
+        "growth_ratio": 0.42,
+        "friction_pct": 34.5,
+        "high_risk_pct": 22.0,
+        "mean_risk": 54.7,
+        "stacking_avg": 1.5,
+        "mean_tension": 0.36,
+        "cv_match_rate": 24.4
+      },
+      "demand_monthly": {
+        "2023-01": {
+          "visitors_m": 0.345,
+          "occupancy": 58.2,
+          "intl_share": 22.0,
+          "demand_index": 0.444,
+          "seasonality": 0.85
+        },
+        "2023-02": {
+          "visitors_m": 0.292,
+          "occupancy": 52.4,
+          "intl_share": 22.0,
+          "demand_index": 0.408,
+          "seasonality": 0.72
+        },
+        "2023-03": {
+          "visitors_m": 0.398,
+          "occupancy": 68.5,
+          "intl_share": 22.0,
+          "demand_index": 0.494,
+          "seasonality": 0.98
+        },
+        "2023-04": {
+          "visitors_m": 0.576,
+          "occupancy": 82.3,
+          "intl_share": 22.0,
+          "demand_index": 0.599,
+          "seasonality": 1.42
+        },
+        "2023-05": {
+          "visitors_m": 0.519,
+          "occupancy": 76.8,
+          "intl_share": 22.0,
+          "demand_index": 0.563,
+          "seasonality": 1.28
+        },
+        "2023-06": {
+          "visitors_m": 0.317,
+          "occupancy": 55.1,
+          "intl_share": 22.0,
+          "demand_index": 0.425,
+          "seasonality": 0.78
+        },
+        "2023-07": {
+          "visitors_m": 0.373,
+          "occupancy": 63.4,
+          "intl_share": 22.0,
+          "demand_index": 0.47,
+          "seasonality": 0.92
+        },
+        "2023-08": {
+          "visitors_m": 0.467,
+          "occupancy": 71.2,
+          "intl_share": 22.0,
+          "demand_index": 0.527,
+          "seasonality": 1.15
+        },
+        "2023-09": {
+          "visitors_m": 0.357,
+          "occupancy": 60.7,
+          "intl_share": 22.0,
+          "demand_index": 0.456,
+          "seasonality": 0.88
+        },
+        "2023-10": {
+          "visitors_m": 0.528,
+          "occupancy": 78.9,
+          "intl_share": 22.0,
+          "demand_index": 0.572,
+          "seasonality": 1.3
+        },
+        "2023-11": {
+          "visitors_m": 0.56,
+          "occupancy": 83.6,
+          "intl_share": 22.0,
+          "demand_index": 0.597,
+          "seasonality": 1.38
+        },
+        "2023-12": {
+          "visitors_m": 0.345,
+          "occupancy": 62.5,
+          "intl_share": 22.0,
+          "demand_index": 0.457,
+          "seasonality": 0.85
+        },
+        "2024-01": {
+          "visitors_m": 0.369,
+          "occupancy": 58.2,
+          "intl_share": 28.0,
+          "demand_index": 0.493,
+          "seasonality": 0.85
+        },
+        "2024-02": {
+          "visitors_m": 0.313,
+          "occupancy": 52.4,
+          "intl_share": 28.0,
+          "demand_index": 0.455,
+          "seasonality": 0.72
+        },
+        "2024-03": {
+          "visitors_m": 0.425,
+          "occupancy": 68.5,
+          "intl_share": 28.0,
+          "demand_index": 0.544,
+          "seasonality": 0.98
+        },
+        "2024-04": {
+          "visitors_m": 0.617,
+          "occupancy": 82.3,
+          "intl_share": 28.0,
+          "demand_index": 0.654,
+          "seasonality": 1.42
+        },
+        "2024-05": {
+          "visitors_m": 0.556,
+          "occupancy": 76.8,
+          "intl_share": 28.0,
+          "demand_index": 0.615,
+          "seasonality": 1.28
+        },
+        "2024-06": {
+          "visitors_m": 0.339,
+          "occupancy": 55.1,
+          "intl_share": 28.0,
+          "demand_index": 0.473,
+          "seasonality": 0.78
+        },
+        "2024-07": {
+          "visitors_m": 0.399,
+          "occupancy": 63.4,
+          "intl_share": 28.0,
+          "demand_index": 0.519,
+          "seasonality": 0.92
+        },
+        "2024-08": {
+          "visitors_m": 0.499,
+          "occupancy": 71.2,
+          "intl_share": 28.0,
+          "demand_index": 0.579,
+          "seasonality": 1.15
+        },
+        "2024-09": {
+          "visitors_m": 0.382,
+          "occupancy": 60.7,
+          "intl_share": 28.0,
+          "demand_index": 0.505,
+          "seasonality": 0.88
+        },
+        "2024-10": {
+          "visitors_m": 0.564,
+          "occupancy": 78.9,
+          "intl_share": 28.0,
+          "demand_index": 0.625,
+          "seasonality": 1.3
+        },
+        "2024-11": {
+          "visitors_m": 0.599,
+          "occupancy": 83.6,
+          "intl_share": 28.0,
+          "demand_index": 0.651,
+          "seasonality": 1.38
+        },
+        "2024-12": {
+          "visitors_m": 0.369,
+          "occupancy": 62.5,
+          "intl_share": 28.0,
+          "demand_index": 0.506,
+          "seasonality": 0.85
+        },
+        "2025-01": {
+          "visitors_m": 0.381,
+          "occupancy": 58.2,
+          "intl_share": 30.0,
+          "demand_index": 0.511,
+          "seasonality": 0.85
+        },
+        "2025-02": {
+          "visitors_m": 0.323,
+          "occupancy": 52.4,
+          "intl_share": 30.0,
+          "demand_index": 0.472,
+          "seasonality": 0.72
+        },
+        "2025-03": {
+          "visitors_m": 0.439,
+          "occupancy": 68.5,
+          "intl_share": 30.0,
+          "demand_index": 0.562,
+          "seasonality": 0.98
+        },
+        "2025-04": {
+          "visitors_m": 0.637,
+          "occupancy": 82.3,
+          "intl_share": 30.0,
+          "demand_index": 0.674,
+          "seasonality": 1.42
+        },
+        "2025-05": {
+          "visitors_m": 0.574,
+          "occupancy": 76.8,
+          "intl_share": 30.0,
+          "demand_index": 0.635,
+          "seasonality": 1.28
+        },
+        "2025-06": {
+          "visitors_m": 0.35,
+          "occupancy": 55.1,
+          "intl_share": 30.0,
+          "demand_index": 0.49,
+          "seasonality": 0.78
+        },
+        "2025-07": {
+          "visitors_m": 0.412,
+          "occupancy": 63.4,
+          "intl_share": 30.0,
+          "demand_index": 0.537,
+          "seasonality": 0.92
+        },
+        "2025-08": {
+          "visitors_m": 0.516,
+          "occupancy": 71.2,
+          "intl_share": 30.0,
+          "demand_index": 0.598,
+          "seasonality": 1.15
+        },
+        "2025-09": {
+          "visitors_m": 0.395,
+          "occupancy": 60.7,
+          "intl_share": 30.0,
+          "demand_index": 0.523,
+          "seasonality": 0.88
+        },
+        "2025-10": {
+          "visitors_m": 0.583,
+          "occupancy": 78.9,
+          "intl_share": 30.0,
+          "demand_index": 0.645,
+          "seasonality": 1.3
+        },
+        "2025-11": {
+          "visitors_m": 0.619,
+          "occupancy": 83.6,
+          "intl_share": 30.0,
+          "demand_index": 0.672,
+          "seasonality": 1.38
+        },
+        "2025-12": {
+          "visitors_m": 0.381,
+          "occupancy": 62.5,
+          "intl_share": 30.0,
+          "demand_index": 0.524,
+          "seasonality": 0.85
+        }
+      }
+    },
+    "東山区": {
+      "name_en": "Higashiyama",
+      "demand_index": 0.838,
+      "supply_pressure_index": 0.588,
+      "regulatory_tightening_prob": 0.751,
+      "development_hotspot_prob": 0.485,
+      "saturation_score": 58.8,
+      "projected_growth_pct": 40.7,
+      "strategy": "saturated_hotspot",
+      "strategy_label": "Saturated hotspot — high demand, high pressure",
+      "supply_components": {
+        "saturation": 0.926,
+        "growth_momentum": 0.435,
+        "scenic_friction": 0.259,
+        "high_risk_share": 0.549,
+        "competition": 0.688,
+        "regulatory_gap": 0.605,
+        "stacking": 0.425,
+        "tension": 0.764
+      },
+      "supply_raw": {
+        "total_facilities": 1016,
+        "growth_ratio": 0.87,
+        "friction_pct": 25.9,
+        "high_risk_pct": 54.9,
+        "mean_risk": 68.8,
+        "stacking_avg": 2.7,
+        "mean_tension": 0.382,
+        "cv_match_rate": 39.5
+      },
+      "demand_monthly": {
+        "2023-01": {
+          "visitors_m": 0.621,
+          "occupancy": 58.2,
+          "intl_share": 22.0,
+          "demand_index": 0.543,
+          "seasonality": 0.85
+        },
+        "2023-02": {
+          "visitors_m": 0.526,
+          "occupancy": 52.4,
+          "intl_share": 22.0,
+          "demand_index": 0.492,
+          "seasonality": 0.72
+        },
+        "2023-03": {
+          "visitors_m": 0.716,
+          "occupancy": 68.5,
+          "intl_share": 22.0,
+          "demand_index": 0.608,
+          "seasonality": 0.98
+        },
+        "2023-04": {
+          "visitors_m": 1.037,
+          "occupancy": 82.3,
+          "intl_share": 22.0,
+          "demand_index": 0.764,
+          "seasonality": 1.42
+        },
+        "2023-05": {
+          "visitors_m": 0.935,
+          "occupancy": 76.8,
+          "intl_share": 22.0,
+          "demand_index": 0.711,
+          "seasonality": 1.28
+        },
+        "2023-06": {
+          "visitors_m": 0.57,
+          "occupancy": 55.1,
+          "intl_share": 22.0,
+          "demand_index": 0.515,
+          "seasonality": 0.78
+        },
+        "2023-07": {
+          "visitors_m": 0.672,
+          "occupancy": 63.4,
+          "intl_share": 22.0,
+          "demand_index": 0.577,
+          "seasonality": 0.92
+        },
+        "2023-08": {
+          "visitors_m": 0.84,
+          "occupancy": 71.2,
+          "intl_share": 22.0,
+          "demand_index": 0.66,
+          "seasonality": 1.15
+        },
+        "2023-09": {
+          "visitors_m": 0.643,
+          "occupancy": 60.7,
+          "intl_share": 22.0,
+          "demand_index": 0.558,
+          "seasonality": 0.88
+        },
+        "2023-10": {
+          "visitors_m": 0.95,
+          "occupancy": 78.9,
+          "intl_share": 22.0,
+          "demand_index": 0.722,
+          "seasonality": 1.3
+        },
+        "2023-11": {
+          "visitors_m": 1.008,
+          "occupancy": 83.6,
+          "intl_share": 22.0,
+          "demand_index": 0.757,
+          "seasonality": 1.38
+        },
+        "2023-12": {
+          "visitors_m": 0.621,
+          "occupancy": 62.5,
+          "intl_share": 22.0,
+          "demand_index": 0.556,
+          "seasonality": 0.85
+        },
+        "2024-01": {
+          "visitors_m": 0.664,
+          "occupancy": 58.2,
+          "intl_share": 28.0,
+          "demand_index": 0.598,
+          "seasonality": 0.85
+        },
+        "2024-02": {
+          "visitors_m": 0.563,
+          "occupancy": 52.4,
+          "intl_share": 28.0,
+          "demand_index": 0.545,
+          "seasonality": 0.72
+        },
+        "2024-03": {
+          "visitors_m": 0.766,
+          "occupancy": 68.5,
+          "intl_share": 28.0,
+          "demand_index": 0.666,
+          "seasonality": 0.98
+        },
+        "2024-04": {
+          "visitors_m": 1.11,
+          "occupancy": 82.3,
+          "intl_share": 28.0,
+          "demand_index": 0.83,
+          "seasonality": 1.42
+        },
+        "2024-05": {
+          "visitors_m": 1.0,
+          "occupancy": 76.8,
+          "intl_share": 28.0,
+          "demand_index": 0.774,
+          "seasonality": 1.28
+        },
+        "2024-06": {
+          "visitors_m": 0.61,
+          "occupancy": 55.1,
+          "intl_share": 28.0,
+          "demand_index": 0.57,
+          "seasonality": 0.78
+        },
+        "2024-07": {
+          "visitors_m": 0.719,
+          "occupancy": 63.4,
+          "intl_share": 28.0,
+          "demand_index": 0.634,
+          "seasonality": 0.92
+        },
+        "2024-08": {
+          "visitors_m": 0.899,
+          "occupancy": 71.2,
+          "intl_share": 28.0,
+          "demand_index": 0.721,
+          "seasonality": 1.15
+        },
+        "2024-09": {
+          "visitors_m": 0.688,
+          "occupancy": 60.7,
+          "intl_share": 28.0,
+          "demand_index": 0.614,
+          "seasonality": 0.88
+        },
+        "2024-10": {
+          "visitors_m": 1.016,
+          "occupancy": 78.9,
+          "intl_share": 28.0,
+          "demand_index": 0.786,
+          "seasonality": 1.3
+        },
+        "2024-11": {
+          "visitors_m": 1.078,
+          "occupancy": 83.6,
+          "intl_share": 28.0,
+          "demand_index": 0.822,
+          "seasonality": 1.38
+        },
+        "2024-12": {
+          "visitors_m": 0.664,
+          "occupancy": 62.5,
+          "intl_share": 28.0,
+          "demand_index": 0.611,
+          "seasonality": 0.85
+        },
+        "2025-01": {
+          "visitors_m": 0.686,
+          "occupancy": 58.2,
+          "intl_share": 30.0,
+          "demand_index": 0.619,
+          "seasonality": 0.85
+        },
+        "2025-02": {
+          "visitors_m": 0.581,
+          "occupancy": 52.4,
+          "intl_share": 30.0,
+          "demand_index": 0.565,
+          "seasonality": 0.72
+        },
+        "2025-03": {
+          "visitors_m": 0.791,
+          "occupancy": 68.5,
+          "intl_share": 30.0,
+          "demand_index": 0.688,
+          "seasonality": 0.98
+        },
+        "2025-04": {
+          "visitors_m": 1.146,
+          "occupancy": 82.3,
+          "intl_share": 30.0,
+          "demand_index": 0.856,
+          "seasonality": 1.42
+        },
+        "2025-05": {
+          "visitors_m": 1.033,
+          "occupancy": 76.8,
+          "intl_share": 30.0,
+          "demand_index": 0.799,
+          "seasonality": 1.28
+        },
+        "2025-06": {
+          "visitors_m": 0.629,
+          "occupancy": 55.1,
+          "intl_share": 30.0,
+          "demand_index": 0.59,
+          "seasonality": 0.78
+        },
+        "2025-07": {
+          "visitors_m": 0.742,
+          "occupancy": 63.4,
+          "intl_share": 30.0,
+          "demand_index": 0.655,
+          "seasonality": 0.92
+        },
+        "2025-08": {
+          "visitors_m": 0.928,
+          "occupancy": 71.2,
+          "intl_share": 30.0,
+          "demand_index": 0.745,
+          "seasonality": 1.15
+        },
+        "2025-09": {
+          "visitors_m": 0.71,
+          "occupancy": 60.7,
+          "intl_share": 30.0,
+          "demand_index": 0.636,
+          "seasonality": 0.88
+        },
+        "2025-10": {
+          "visitors_m": 1.049,
+          "occupancy": 78.9,
+          "intl_share": 30.0,
+          "demand_index": 0.811,
+          "seasonality": 1.3
+        },
+        "2025-11": {
+          "visitors_m": 1.114,
+          "occupancy": 83.6,
+          "intl_share": 30.0,
+          "demand_index": 0.848,
+          "seasonality": 1.38
+        },
+        "2025-12": {
+          "visitors_m": 0.686,
+          "occupancy": 62.5,
+          "intl_share": 30.0,
+          "demand_index": 0.632,
+          "seasonality": 0.85
+        }
+      }
+    },
+    "西京区": {
+      "name_en": "Nishikyo",
+      "demand_index": 0.488,
+      "supply_pressure_index": 0.144,
+      "regulatory_tightening_prob": 0.237,
+      "development_hotspot_prob": 0.352,
+      "saturation_score": 11.5,
+      "projected_growth_pct": 15.6,
+      "strategy": "balanced",
+      "strategy_label": "Balanced — moderate demand and supply",
+      "supply_components": {
+        "saturation": 0.036,
+        "growth_momentum": 0.07,
+        "scenic_friction": 0.0,
+        "high_risk_share": 0.048,
+        "competition": 0.419,
+        "regulatory_gap": 0.604,
+        "stacking": 0.025,
+        "tension": 0.216
+      },
+      "supply_raw": {
+        "total_facilities": 40,
+        "growth_ratio": 0.14,
+        "friction_pct": 0.0,
+        "high_risk_pct": 4.8,
+        "mean_risk": 41.9,
+        "stacking_avg": 1.1,
+        "mean_tension": 0.108,
+        "cv_match_rate": 39.6
+      },
+      "demand_monthly": {
+        "2023-01": {
+          "visitors_m": 0.069,
+          "occupancy": 58.2,
+          "intl_share": 22.0,
+          "demand_index": 0.346,
+          "seasonality": 0.85
+        },
+        "2023-02": {
+          "visitors_m": 0.058,
+          "occupancy": 52.4,
+          "intl_share": 22.0,
+          "demand_index": 0.325,
+          "seasonality": 0.72
+        },
+        "2023-03": {
+          "visitors_m": 0.08,
+          "occupancy": 68.5,
+          "intl_share": 22.0,
+          "demand_index": 0.381,
+          "seasonality": 0.98
+        },
+        "2023-04": {
+          "visitors_m": 0.115,
+          "occupancy": 82.3,
+          "intl_share": 22.0,
+          "demand_index": 0.435,
+          "seasonality": 1.42
+        },
+        "2023-05": {
+          "visitors_m": 0.104,
+          "occupancy": 76.8,
+          "intl_share": 22.0,
+          "demand_index": 0.414,
+          "seasonality": 1.28
+        },
+        "2023-06": {
+          "visitors_m": 0.063,
+          "occupancy": 55.1,
+          "intl_share": 22.0,
+          "demand_index": 0.335,
+          "seasonality": 0.78
+        },
+        "2023-07": {
+          "visitors_m": 0.075,
+          "occupancy": 63.4,
+          "intl_share": 22.0,
+          "demand_index": 0.364,
+          "seasonality": 0.92
+        },
+        "2023-08": {
+          "visitors_m": 0.093,
+          "occupancy": 71.2,
+          "intl_share": 22.0,
+          "demand_index": 0.394,
+          "seasonality": 1.15
+        },
+        "2023-09": {
+          "visitors_m": 0.071,
+          "occupancy": 60.7,
+          "intl_share": 22.0,
+          "demand_index": 0.354,
+          "seasonality": 0.88
+        },
+        "2023-10": {
+          "visitors_m": 0.106,
+          "occupancy": 78.9,
+          "intl_share": 22.0,
+          "demand_index": 0.421,
+          "seasonality": 1.3
+        },
+        "2023-11": {
+          "visitors_m": 0.112,
+          "occupancy": 83.6,
+          "intl_share": 22.0,
+          "demand_index": 0.437,
+          "seasonality": 1.38
+        },
+        "2023-12": {
+          "visitors_m": 0.069,
+          "occupancy": 62.5,
+          "intl_share": 22.0,
+          "demand_index": 0.359,
+          "seasonality": 0.85
+        },
+        "2024-01": {
+          "visitors_m": 0.074,
+          "occupancy": 58.2,
+          "intl_share": 28.0,
+          "demand_index": 0.388,
+          "seasonality": 0.85
+        },
+        "2024-02": {
+          "visitors_m": 0.063,
+          "occupancy": 52.4,
+          "intl_share": 28.0,
+          "demand_index": 0.366,
+          "seasonality": 0.72
+        },
+        "2024-03": {
+          "visitors_m": 0.085,
+          "occupancy": 68.5,
+          "intl_share": 28.0,
+          "demand_index": 0.423,
+          "seasonality": 0.98
+        },
+        "2024-04": {
+          "visitors_m": 0.123,
+          "occupancy": 82.3,
+          "intl_share": 28.0,
+          "demand_index": 0.478,
+          "seasonality": 1.42
+        },
+        "2024-05": {
+          "visitors_m": 0.111,
+          "occupancy": 76.8,
+          "intl_share": 28.0,
+          "demand_index": 0.457,
+          "seasonality": 1.28
+        },
+        "2024-06": {
+          "visitors_m": 0.068,
+          "occupancy": 55.1,
+          "intl_share": 28.0,
+          "demand_index": 0.376,
+          "seasonality": 0.78
+        },
+        "2024-07": {
+          "visitors_m": 0.08,
+          "occupancy": 63.4,
+          "intl_share": 28.0,
+          "demand_index": 0.405,
+          "seasonality": 0.92
+        },
+        "2024-08": {
+          "visitors_m": 0.1,
+          "occupancy": 71.2,
+          "intl_share": 28.0,
+          "demand_index": 0.436,
+          "seasonality": 1.15
+        },
+        "2024-09": {
+          "visitors_m": 0.076,
+          "occupancy": 60.7,
+          "intl_share": 28.0,
+          "demand_index": 0.396,
+          "seasonality": 0.88
+        },
+        "2024-10": {
+          "visitors_m": 0.113,
+          "occupancy": 78.9,
+          "intl_share": 28.0,
+          "demand_index": 0.464,
+          "seasonality": 1.3
+        },
+        "2024-11": {
+          "visitors_m": 0.12,
+          "occupancy": 83.6,
+          "intl_share": 28.0,
+          "demand_index": 0.48,
+          "seasonality": 1.38
+        },
+        "2024-12": {
+          "visitors_m": 0.074,
+          "occupancy": 62.5,
+          "intl_share": 28.0,
+          "demand_index": 0.401,
+          "seasonality": 0.85
+        },
+        "2025-01": {
+          "visitors_m": 0.076,
+          "occupancy": 58.2,
+          "intl_share": 30.0,
+          "demand_index": 0.402,
+          "seasonality": 0.85
+        },
+        "2025-02": {
+          "visitors_m": 0.065,
+          "occupancy": 52.4,
+          "intl_share": 30.0,
+          "demand_index": 0.38,
+          "seasonality": 0.72
+        },
+        "2025-03": {
+          "visitors_m": 0.088,
+          "occupancy": 68.5,
+          "intl_share": 30.0,
+          "demand_index": 0.437,
+          "seasonality": 0.98
+        },
+        "2025-04": {
+          "visitors_m": 0.127,
+          "occupancy": 82.3,
+          "intl_share": 30.0,
+          "demand_index": 0.492,
+          "seasonality": 1.42
+        },
+        "2025-05": {
+          "visitors_m": 0.115,
+          "occupancy": 76.8,
+          "intl_share": 30.0,
+          "demand_index": 0.471,
+          "seasonality": 1.28
+        },
+        "2025-06": {
+          "visitors_m": 0.07,
+          "occupancy": 55.1,
+          "intl_share": 30.0,
+          "demand_index": 0.39,
+          "seasonality": 0.78
+        },
+        "2025-07": {
+          "visitors_m": 0.082,
+          "occupancy": 63.4,
+          "intl_share": 30.0,
+          "demand_index": 0.42,
+          "seasonality": 0.92
+        },
+        "2025-08": {
+          "visitors_m": 0.103,
+          "occupancy": 71.2,
+          "intl_share": 30.0,
+          "demand_index": 0.45,
+          "seasonality": 1.15
+        },
+        "2025-09": {
+          "visitors_m": 0.079,
+          "occupancy": 60.7,
+          "intl_share": 30.0,
+          "demand_index": 0.41,
+          "seasonality": 0.88
+        },
+        "2025-10": {
+          "visitors_m": 0.117,
+          "occupancy": 78.9,
+          "intl_share": 30.0,
+          "demand_index": 0.478,
+          "seasonality": 1.3
+        },
+        "2025-11": {
+          "visitors_m": 0.124,
+          "occupancy": 83.6,
+          "intl_share": 30.0,
+          "demand_index": 0.495,
+          "seasonality": 1.38
+        },
+        "2025-12": {
+          "visitors_m": 0.076,
+          "occupancy": 62.5,
+          "intl_share": 30.0,
+          "demand_index": 0.415,
+          "seasonality": 0.85
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-02-17T21:54:18",
+  "mode": "model_proxy",
+  "confidence": "low",
+  "purpose": [
+    "Detect investor sentiment shifts",
+    "Detect pre-construction speculation",
+    "Observe market response to pipeline growth"
+  ],
+  "period_series": [],
+  "by_ward_proxy": [
+    {
+      "ward": "上京区",
+      "transaction_count_proxy": 105,
+      "price_trend_proxy": -0.0243,
+      "investor_sentiment": 0.4757,
+      "confidence": "low"
+    },
+    {
+      "ward": "下京区",
+      "transaction_count_proxy": 114,
+      "price_trend_proxy": 0.0244,
+      "investor_sentiment": 0.5244,
+      "confidence": "low"
+    },
+    {
+      "ward": "中京区",
+      "transaction_count_proxy": 119,
+      "price_trend_proxy": 0.0546,
+      "investor_sentiment": 0.5546,
+      "confidence": "low"
+    },
+    {
+      "ward": "伏見区",
+      "transaction_count_proxy": 142,
+      "price_trend_proxy": 0.1808,
+      "investor_sentiment": 0.6808,
+      "confidence": "low"
+    },
+    {
+      "ward": "北区",
+      "transaction_count_proxy": 106,
+      "price_trend_proxy": -0.0181,
+      "investor_sentiment": 0.4819,
+      "confidence": "low"
+    },
+    {
+      "ward": "南区",
+      "transaction_count_proxy": 114,
+      "price_trend_proxy": 0.0257,
+      "investor_sentiment": 0.5257,
+      "confidence": "low"
+    },
+    {
+      "ward": "右京区",
+      "transaction_count_proxy": 128,
+      "price_trend_proxy": 0.1036,
+      "investor_sentiment": 0.6036,
+      "confidence": "low"
+    },
+    {
+      "ward": "山科区",
+      "transaction_count_proxy": 124,
+      "price_trend_proxy": 0.0822,
+      "investor_sentiment": 0.5822,
+      "confidence": "low"
+    },
+    {
+      "ward": "左京区",
+      "transaction_count_proxy": 109,
+      "price_trend_proxy": -0.0019,
+      "investor_sentiment": 0.4981,
+      "confidence": "low"
+    },
+    {
+      "ward": "東山区",
+      "transaction_count_proxy": 118,
+      "price_trend_proxy": 0.0452,
+      "investor_sentiment": 0.5452,
+      "confidence": "low"
+    },
+    {
+      "ward": "西京区",
+      "transaction_count_proxy": 117,
+      "price_trend_proxy": 0.0409,
+      "investor_sentiment": 0.5409,
+      "confidence": "low"
+    }
+  ],
+  "notes": [
+    "This feed is not permit data.",
+    "If REINS direct data is unavailable, proxy mode is heuristic and low-confidence."
+  ]
+}

@@ -1,0 +1,30 @@
+21:05:46  ======================================================================
+21:05:46  KYOTO DECODED — AUTOMATED PIPELINE
+21:05:46  ======================================================================
+21:05:46    Run ID:    2026-02-15T21-05-46
+21:05:46    Log file:  C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\pipeline_runs\2026-02-15T21-05-46.log
+21:05:46    Mode:      DRY RUN
+21:05:46    Fetching:  SKIPPED (using cached data)
+21:05:46  
+  Pipeline: 18 steps
+21:05:46    ──────────────────────────────────────────────────────────────────
+21:05:46    [ 1/18] fetch_hotel_permits            SKIPPED (skip-fetch (using cached))
+21:05:46    [ 2/18] fetch_hotels                   SKIPPED (skip-fetch (using cached))
+21:05:46    [ 3/18] fetch_tourism_pois             SKIPPED (skip-fetch (using cached))
+21:05:46    [ 4/18] parse_hotel_permits            SKIPPED (outputs up to date)
+21:05:46    [ 5/18] geocode_hotel_permits          SKIPPED (outputs up to date)
+21:05:46    [ 6/18] enrich_hotels                  SKIPPED (outputs up to date)
+21:05:46    [ 7/18] enrich_hotel_permits           SKIPPED (outputs up to date)
+21:05:46    [ 8/18] compare_accommodation          SKIPPED (outputs up to date)
+21:05:46    [ 9/18] analyze_stacking               SKIPPED (outputs up to date)
+21:05:46    [10/18] analyze_hotel_permits          SKIPPED (outputs up to date)
+21:05:46    [11/18] compute_signals                SKIPPED (outputs up to date)
+21:05:46    [12/18] compute_risk_scores            SKIPPED (outputs up to date)
+21:05:46    [13/18] compute_spatial_interaction    SKIPPED (outputs up to date)
+21:05:46    [14/18] simulate_scenarios             SKIPPED (outputs up to date)
+21:05:46    [15/18] create_ward_boundaries         SKIPPED (outputs up to date)
+21:05:46    [16/18] cross_validate                 SKIPPED (outputs up to date)
+21:05:46    [17/18] build_demand_model             SKIPPED (outputs up to date)
+21:05:46    [18/18] build_revpar_model             SKIPPED (outputs up to date)
+21:05:46  
+  Dry run complete. No changes made.

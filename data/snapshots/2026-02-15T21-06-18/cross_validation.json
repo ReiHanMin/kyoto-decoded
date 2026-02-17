@@ -1,0 +1,165 @@
+{
+  "methodology": "Cross-source validation (v1). Three pairwise matching passes with composite confidence scoring.",
+  "parameters": {
+    "candidate_radius_m": 100,
+    "match_threshold": 0.5,
+    "tentative_threshold": 0.3
+  },
+  "dataset_sizes": {
+    "permits": 3739,
+    "osm_hotels": 700,
+    "minpaku": 1116,
+    "total": 5555
+  },
+  "match_summary": {
+    "permit_osm_confirmed": 474,
+    "permit_osm_tentative": 139,
+    "unmatched_osm": 87,
+    "permits_with_nearby_minpaku": 1911,
+    "minpaku_near_permits": 765,
+    "minpaku_clusters": 853,
+    "osm_with_nearby_minpaku": 276
+  },
+  "discrepancy_summary": {
+    "none": 2510,
+    "unmatched_permit": 1471,
+    "minpaku_cluster": 853,
+    "regulatory_lag": 395,
+    "type_mismatch": 239,
+    "unmatched_osm": 87
+  },
+  "by_ward": {
+    "上京区": {
+      "name_en": "Kamigyo",
+      "total": 401,
+      "matched": 114,
+      "tentative": 19,
+      "unmatched": 268,
+      "unmatched_osm": 3,
+      "unmatched_permit": 178,
+      "type_mismatches": 18,
+      "minpaku_clusters": 23,
+      "regulatory_lag": 21
+    },
+    "下京区": {
+      "name_en": "Shimogyo",
+      "total": 1322,
+      "matched": 531,
+      "tentative": 86,
+      "unmatched": 705,
+      "unmatched_osm": 5,
+      "unmatched_permit": 323,
+      "type_mismatches": 76,
+      "minpaku_clusters": 244,
+      "regulatory_lag": 106
+    },
+    "中京区": {
+      "name_en": "Nakagyo",
+      "total": 832,
+      "matched": 244,
+      "tentative": 52,
+      "unmatched": 536,
+      "unmatched_osm": 19,
+      "unmatched_permit": 209,
+      "type_mismatches": 35,
+      "minpaku_clusters": 177,
+      "regulatory_lag": 28
+    },
+    "伏見区": {
+      "name_en": "Fushimi",
+      "total": 286,
+      "matched": 70,
+      "tentative": 14,
+      "unmatched": 202,
+      "unmatched_osm": 3,
+      "unmatched_permit": 65,
+      "type_mismatches": 14,
+      "minpaku_clusters": 64,
+      "regulatory_lag": 26
+    },
+    "北区": {
+      "name_en": "Kita",
+      "total": 174,
+      "matched": 17,
+      "tentative": 4,
+      "unmatched": 153,
+      "unmatched_osm": 3,
+      "unmatched_permit": 63,
+      "type_mismatches": 2,
+      "minpaku_clusters": 1,
+      "regulatory_lag": 6
+    },
+    "南区": {
+      "name_en": "Minami",
+      "total": 759,
+      "matched": 224,
+      "tentative": 22,
+      "unmatched": 513,
+      "unmatched_osm": 5,
+      "unmatched_permit": 195,
+      "type_mismatches": 24,
+      "minpaku_clusters": 100,
+      "regulatory_lag": 47
+    },
+    "右京区": {
+      "name_en": "Ukyo",
+      "total": 231,
+      "matched": 33,
+      "tentative": 8,
+      "unmatched": 190,
+      "unmatched_osm": 13,
+      "unmatched_permit": 89,
+      "type_mismatches": 5,
+      "minpaku_clusters": 5,
+      "regulatory_lag": 7
+    },
+    "山科区": {
+      "name_en": "Yamashina",
+      "total": 41,
+      "matched": 4,
+      "tentative": 0,
+      "unmatched": 37,
+      "unmatched_osm": 0,
+      "unmatched_permit": 22,
+      "type_mismatches": 0,
+      "minpaku_clusters": 0,
+      "regulatory_lag": 0
+    },
+    "左京区": {
+      "name_en": "Sakyo",
+      "total": 312,
+      "matched": 60,
+      "tentative": 16,
+      "unmatched": 236,
+      "unmatched_osm": 20,
+      "unmatched_permit": 115,
+      "type_mismatches": 9,
+      "minpaku_clusters": 5,
+      "regulatory_lag": 9
+    },
+    "東山区": {
+      "name_en": "Higashiyama",
+      "total": 1144,
+      "matched": 396,
+      "tentative": 56,
+      "unmatched": 692,
+      "unmatched_osm": 11,
+      "unmatched_permit": 197,
+      "type_mismatches": 54,
+      "minpaku_clusters": 234,
+      "regulatory_lag": 142
+    },
+    "西京区": {
+      "name_en": "Nishikyo",
+      "total": 53,
+      "matched": 15,
+      "tentative": 6,
+      "unmatched": 32,
+      "unmatched_osm": 5,
+      "unmatched_permit": 15,
+      "type_mismatches": 2,
+      "minpaku_clusters": 0,
+      "regulatory_lag": 3
+    }
+  }
+}

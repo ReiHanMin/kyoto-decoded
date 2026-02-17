@@ -1,0 +1,12 @@
+# Kyoto Decoded — Python dependencies
+# Install: pip install -r requirements.txt
+
+geopandas==1.0.1
+pandas==2.2.3
+numpy==2.2.2
+shapely==2.0.6
+requests==2.32.3
+jageocoder==2.2.1
+openpyxl==3.1.5
+pyproj>=3.6.0
+fiona>=1.9.0

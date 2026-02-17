@@ -1,0 +1,3524 @@
+{
+  "version": "1.0",
+  "methodology": "RevPAR model built from published data: (1) City-wide ADR/RevPAR from Kyoto Tourism Association (2024 report). (2) Ward ADR estimated via 3 observable proxies — accommodation type mix (40%), tourism demand weight (35%), land price tier (25%) — anchored to published city-wide ADR. (3) Monthly RevPAR = ward ADR × year ratio × seasonal pricing × occupancy. (4) Land prices from National Land Agency 公示地価 (2025). (5) Tax impact from Kyoto City accommodation tax ordinance (current + 2026 revision). (6) Investment attractiveness from 5 components: RevPAR (25%), revenue/land (25%), supply headroom (20%), regulatory stability (15%), growth momentum (15%).",
+  "data_sources": [
+    "Kyoto Tourism Association — ADR ¥20,195, RevPAR ¥15,853 (2024)",
+    "MLIT Accommodation Survey (宿泊旅行統計調査) — monthly occupancy",
+    "National Land Agency 公示地価 (2025) — ward land prices",
+    "Kyoto City Accommodation Tax Ordinance (京都市宿泊税条例)"
+  ],
+  "city_summary": {
+    "adr_2024": 20195,
+    "revpar_2024": 15853,
+    "occupancy_2024": 78.5,
+    "adr_growth_yoy": 16.0,
+    "weighted_adr": 21193,
+    "tax_current": 500,
+    "tax_2026": 1000,
+    "annual_tax_revenue_current": 542964875,
+    "annual_tax_revenue_2026": 1085929750,
+    "mean_attractiveness": 56.4
+  },
+  "tax_schedules": {
+    "current": {
+      "name": "Current (until Feb 2026)",
+      "brackets": [
+        {
+          "threshold": 20000,
+          "tax": 200
+        },
+        {
+          "threshold": 50000,
+          "tax": 500
+        },
+        {
+          "threshold": null,
+          "tax": 1000
+        }
+      ]
+    },
+    "2026": {
+      "name": "Revised (from Mar 2026)",
+      "brackets": [
+        {
+          "threshold": 6000,
+          "tax": 200
+        },
+        {
+          "threshold": 20000,
+          "tax": 400
+        },
+        {
+          "threshold": 50000,
+          "tax": 1000
+        },
+        {
+          "threshold": 100000,
+          "tax": 4000
+        },
+        {
+          "threshold": null,
+          "tax": 10000
+        }
+      ]
+    }
+  },
+  "monthly_trend": [
+    {
+      "period": "2023-01",
+      "year": 2023,
+      "month": 1,
+      "month_name": "Jan",
+      "adr": 16802,
+      "revpar": 9779,
+      "occupancy": 58.2,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2023-02",
+      "year": 2023,
+      "month": 2,
+      "month_name": "Feb",
+      "adr": 16072,
+      "revpar": 8421,
+      "occupancy": 52.4,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2023-03",
+      "year": 2023,
+      "month": 3,
+      "month_name": "Mar",
+      "adr": 18629,
+      "revpar": 12761,
+      "occupancy": 68.5,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2023-04",
+      "year": 2023,
+      "month": 4,
+      "month_name": "Apr",
+      "adr": 21551,
+      "revpar": 17736,
+      "occupancy": 82.3,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2023-05",
+      "year": 2023,
+      "month": 5,
+      "month_name": "May",
+      "adr": 20090,
+      "revpar": 15429,
+      "occupancy": 76.8,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2023-06",
+      "year": 2023,
+      "month": 6,
+      "month_name": "Jun",
+      "adr": 16072,
+      "revpar": 8856,
+      "occupancy": 55.1,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2023-07",
+      "year": 2023,
+      "month": 7,
+      "month_name": "Jul",
+      "adr": 17167,
+      "revpar": 10884,
+      "occupancy": 63.4,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2023-08",
+      "year": 2023,
+      "month": 8,
+      "month_name": "Aug",
+      "adr": 18629,
+      "revpar": 13264,
+      "occupancy": 71.2,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2023-09",
+      "year": 2023,
+      "month": 9,
+      "month_name": "Sep",
+      "adr": 16802,
+      "revpar": 10199,
+      "occupancy": 60.7,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2023-10",
+      "year": 2023,
+      "month": 10,
+      "month_name": "Oct",
+      "adr": 20455,
+      "revpar": 16139,
+      "occupancy": 78.9,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2023-11",
+      "year": 2023,
+      "month": 11,
+      "month_name": "Nov",
+      "adr": 21551,
+      "revpar": 18016,
+      "occupancy": 83.6,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2023-12",
+      "year": 2023,
+      "month": 12,
+      "month_name": "Dec",
+      "adr": 17350,
+      "revpar": 10844,
+      "occupancy": 62.5,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2024-01",
+      "year": 2024,
+      "month": 1,
+      "month_name": "Jan",
+      "adr": 19498,
+      "revpar": 11348,
+      "occupancy": 58.2,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2024-02",
+      "year": 2024,
+      "month": 2,
+      "month_name": "Feb",
+      "adr": 18650,
+      "revpar": 9773,
+      "occupancy": 52.4,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2024-03",
+      "year": 2024,
+      "month": 3,
+      "month_name": "Mar",
+      "adr": 21617,
+      "revpar": 14808,
+      "occupancy": 68.5,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2024-04",
+      "year": 2024,
+      "month": 4,
+      "month_name": "Apr",
+      "adr": 25008,
+      "revpar": 20582,
+      "occupancy": 82.3,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2024-05",
+      "year": 2024,
+      "month": 5,
+      "month_name": "May",
+      "adr": 23313,
+      "revpar": 17904,
+      "occupancy": 76.8,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2024-06",
+      "year": 2024,
+      "month": 6,
+      "month_name": "Jun",
+      "adr": 18650,
+      "revpar": 10276,
+      "occupancy": 55.1,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2024-07",
+      "year": 2024,
+      "month": 7,
+      "month_name": "Jul",
+      "adr": 19922,
+      "revpar": 12630,
+      "occupancy": 63.4,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2024-08",
+      "year": 2024,
+      "month": 8,
+      "month_name": "Aug",
+      "adr": 21617,
+      "revpar": 15392,
+      "occupancy": 71.2,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2024-09",
+      "year": 2024,
+      "month": 9,
+      "month_name": "Sep",
+      "adr": 19498,
+      "revpar": 11835,
+      "occupancy": 60.7,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2024-10",
+      "year": 2024,
+      "month": 10,
+      "month_name": "Oct",
+      "adr": 23736,
+      "revpar": 18728,
+      "occupancy": 78.9,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2024-11",
+      "year": 2024,
+      "month": 11,
+      "month_name": "Nov",
+      "adr": 25008,
+      "revpar": 20907,
+      "occupancy": 83.6,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2024-12",
+      "year": 2024,
+      "month": 12,
+      "month_name": "Dec",
+      "adr": 20134,
+      "revpar": 12583,
+      "occupancy": 62.5,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2025-01",
+      "year": 2025,
+      "month": 1,
+      "month_name": "Jan",
+      "adr": 20468,
+      "revpar": 11912,
+      "occupancy": 58.2,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2025-02",
+      "year": 2025,
+      "month": 2,
+      "month_name": "Feb",
+      "adr": 19578,
+      "revpar": 10259,
+      "occupancy": 52.4,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2025-03",
+      "year": 2025,
+      "month": 3,
+      "month_name": "Mar",
+      "adr": 22693,
+      "revpar": 15545,
+      "occupancy": 68.5,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2025-04",
+      "year": 2025,
+      "month": 4,
+      "month_name": "Apr",
+      "adr": 26252,
+      "revpar": 21606,
+      "occupancy": 82.3,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2025-05",
+      "year": 2025,
+      "month": 5,
+      "month_name": "May",
+      "adr": 24473,
+      "revpar": 18795,
+      "occupancy": 76.8,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2025-06",
+      "year": 2025,
+      "month": 6,
+      "month_name": "Jun",
+      "adr": 19578,
+      "revpar": 10788,
+      "occupancy": 55.1,
+      "tax_current": 200,
+      "tax_2026": 400
+    },
+    {
+      "period": "2025-07",
+      "year": 2025,
+      "month": 7,
+      "month_name": "Jul",
+      "adr": 20913,
+      "revpar": 13259,
+      "occupancy": 63.4,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2025-08",
+      "year": 2025,
+      "month": 8,
+      "month_name": "Aug",
+      "adr": 22693,
+      "revpar": 16157,
+      "occupancy": 71.2,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2025-09",
+      "year": 2025,
+      "month": 9,
+      "month_name": "Sep",
+      "adr": 20468,
+      "revpar": 12424,
+      "occupancy": 60.7,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2025-10",
+      "year": 2025,
+      "month": 10,
+      "month_name": "Oct",
+      "adr": 24918,
+      "revpar": 19660,
+      "occupancy": 78.9,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2025-11",
+      "year": 2025,
+      "month": 11,
+      "month_name": "Nov",
+      "adr": 26252,
+      "revpar": 21947,
+      "occupancy": 83.6,
+      "tax_current": 500,
+      "tax_2026": 1000
+    },
+    {
+      "period": "2025-12",
+      "year": 2025,
+      "month": 12,
+      "month_name": "Dec",
+      "adr": 21135,
+      "revpar": 13210,
+      "occupancy": 62.5,
+      "tax_current": 500,
+      "tax_2026": 1000
+    }
+  ],
+  "by_ward": {
+    "上京区": {
+      "name_en": "Kamigyo",
+      "adr_estimate": 16015,
+      "adr_modifier": 0.793,
+      "revpar_latest": 15799,
+      "land_price_m2": 614000,
+      "land_price_change_pct": 7.17,
+      "tax_current": 200,
+      "tax_2026": 400,
+      "tax_pct_current": 1.25,
+      "tax_pct_2026": 2.5,
+      "tax_increase_pct": 100.0,
+      "annual_tax_current": 21317460,
+      "annual_tax_2026": 42634920,
+      "attractiveness_score": 46.0,
+      "attractiveness_label": "Moderate",
+      "attractiveness_components": {
+        "revpar_performance": 62.7,
+        "revenue_to_land": 26.2,
+        "supply_headroom": 66.1,
+        "regulatory_stability": 39.5,
+        "growth_momentum": 30.7
+      },
+      "revpar_monthly": {
+        "2023-01": {
+          "adr": 12697,
+          "revpar": 7390,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-02": {
+          "adr": 12145,
+          "revpar": 6364,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-03": {
+          "adr": 14077,
+          "revpar": 9643,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-04": {
+          "adr": 16285,
+          "revpar": 13403,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-05": {
+          "adr": 15181,
+          "revpar": 11659,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-06": {
+          "adr": 12145,
+          "revpar": 6692,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-07": {
+          "adr": 12973,
+          "revpar": 8225,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-08": {
+          "adr": 14077,
+          "revpar": 10023,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-09": {
+          "adr": 12697,
+          "revpar": 7707,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-10": {
+          "adr": 15457,
+          "revpar": 12196,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-11": {
+          "adr": 16285,
+          "revpar": 13614,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-12": {
+          "adr": 13111,
+          "revpar": 8194,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-01": {
+          "adr": 14734,
+          "revpar": 8575,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-02": {
+          "adr": 14093,
+          "revpar": 7385,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-03": {
+          "adr": 16335,
+          "revpar": 11189,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-04": {
+          "adr": 18898,
+          "revpar": 15553,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-05": {
+          "adr": 17616,
+          "revpar": 13529,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-06": {
+          "adr": 14093,
+          "revpar": 7765,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-07": {
+          "adr": 15054,
+          "revpar": 9544,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-08": {
+          "adr": 16335,
+          "revpar": 11631,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-09": {
+          "adr": 14734,
+          "revpar": 8944,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-10": {
+          "adr": 17937,
+          "revpar": 14152,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-11": {
+          "adr": 18898,
+          "revpar": 15799,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-12": {
+          "adr": 15214,
+          "revpar": 9509,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-01": {
+          "adr": 15467,
+          "revpar": 9002,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-02": {
+          "adr": 14795,
+          "revpar": 7753,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-03": {
+          "adr": 17148,
+          "revpar": 11746,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-04": {
+          "adr": 19838,
+          "revpar": 16327,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-05": {
+          "adr": 18493,
+          "revpar": 14203,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-06": {
+          "adr": 14795,
+          "revpar": 8152,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-07": {
+          "adr": 15803,
+          "revpar": 10019,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-08": {
+          "adr": 17148,
+          "revpar": 12209,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-09": {
+          "adr": 15467,
+          "revpar": 9388,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-10": {
+          "adr": 18829,
+          "revpar": 14856,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-11": {
+          "adr": 19838,
+          "revpar": 16585,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-12": {
+          "adr": 15971,
+          "revpar": 9982,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        }
+      }
+    },
+    "下京区": {
+      "name_en": "Shimogyo",
+      "adr_estimate": 25547,
+      "adr_modifier": 1.265,
+      "revpar_latest": 25201,
+      "land_price_m2": 2454928,
+      "land_price_change_pct": 9.28,
+      "tax_current": 500,
+      "tax_2026": 1000,
+      "tax_pct_current": 1.96,
+      "tax_pct_2026": 3.91,
+      "tax_increase_pct": 100.0,
+      "annual_tax_current": 157158962,
+      "annual_tax_2026": 314317925,
+      "attractiveness_score": 41.9,
+      "attractiveness_label": "Moderate",
+      "attractiveness_components": {
+        "revpar_performance": 100.0,
+        "revenue_to_land": 10.5,
+        "supply_headroom": 0.0,
+        "regulatory_stability": 47.0,
+        "growth_momentum": 48.0
+      },
+      "revpar_monthly": {
+        "2023-01": {
+          "adr": 20254,
+          "revpar": 11788,
+          "occupancy": 58.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-02": {
+          "adr": 19373,
+          "revpar": 10151,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-03": {
+          "adr": 22455,
+          "revpar": 15382,
+          "occupancy": 68.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-04": {
+          "adr": 25978,
+          "revpar": 21380,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-05": {
+          "adr": 24217,
+          "revpar": 18599,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-06": {
+          "adr": 19373,
+          "revpar": 10675,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-07": {
+          "adr": 20694,
+          "revpar": 13120,
+          "occupancy": 63.4,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-08": {
+          "adr": 22455,
+          "revpar": 15988,
+          "occupancy": 71.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-09": {
+          "adr": 20254,
+          "revpar": 12294,
+          "occupancy": 60.7,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-10": {
+          "adr": 24657,
+          "revpar": 19454,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-11": {
+          "adr": 25978,
+          "revpar": 21718,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-12": {
+          "adr": 20914,
+          "revpar": 13071,
+          "occupancy": 62.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-01": {
+          "adr": 23503,
+          "revpar": 13679,
+          "occupancy": 58.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-02": {
+          "adr": 22481,
+          "revpar": 11780,
+          "occupancy": 52.4,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-03": {
+          "adr": 26058,
+          "revpar": 17850,
+          "occupancy": 68.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-04": {
+          "adr": 30145,
+          "revpar": 24809,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-05": {
+          "adr": 28102,
+          "revpar": 21582,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-06": {
+          "adr": 22481,
+          "revpar": 12387,
+          "occupancy": 55.1,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-07": {
+          "adr": 24014,
+          "revpar": 15225,
+          "occupancy": 63.4,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-08": {
+          "adr": 26058,
+          "revpar": 18553,
+          "occupancy": 71.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-09": {
+          "adr": 23503,
+          "revpar": 14266,
+          "occupancy": 60.7,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-10": {
+          "adr": 28613,
+          "revpar": 22576,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-11": {
+          "adr": 30145,
+          "revpar": 25201,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-12": {
+          "adr": 24270,
+          "revpar": 15169,
+          "occupancy": 62.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-01": {
+          "adr": 24673,
+          "revpar": 14360,
+          "occupancy": 58.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-02": {
+          "adr": 23600,
+          "revpar": 12366,
+          "occupancy": 52.4,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-03": {
+          "adr": 27355,
+          "revpar": 18738,
+          "occupancy": 68.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-04": {
+          "adr": 31646,
+          "revpar": 26045,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-05": {
+          "adr": 29500,
+          "revpar": 22656,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-06": {
+          "adr": 23600,
+          "revpar": 13004,
+          "occupancy": 55.1,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-07": {
+          "adr": 25209,
+          "revpar": 15983,
+          "occupancy": 63.4,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-08": {
+          "adr": 27355,
+          "revpar": 19477,
+          "occupancy": 71.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-09": {
+          "adr": 24673,
+          "revpar": 14977,
+          "occupancy": 60.7,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-10": {
+          "adr": 30037,
+          "revpar": 23699,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-11": {
+          "adr": 31646,
+          "revpar": 26456,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-12": {
+          "adr": 25477,
+          "revpar": 15923,
+          "occupancy": 62.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        }
+      }
+    },
+    "中京区": {
+      "name_en": "Nakagyo",
+      "adr_estimate": 23527,
+      "adr_modifier": 1.165,
+      "revpar_latest": 23209,
+      "land_price_m2": 1977214,
+      "land_price_change_pct": 8.05,
+      "tax_current": 500,
+      "tax_2026": 1000,
+      "tax_pct_current": 2.13,
+      "tax_pct_2026": 4.25,
+      "tax_increase_pct": 100.0,
+      "annual_tax_current": 100283750,
+      "annual_tax_2026": 200567500,
+      "attractiveness_score": 48.8,
+      "attractiveness_label": "Moderate",
+      "attractiveness_components": {
+        "revpar_performance": 92.1,
+        "revenue_to_land": 12.0,
+        "supply_headroom": 36.2,
+        "regulatory_stability": 61.9,
+        "growth_momentum": 42.0
+      },
+      "revpar_monthly": {
+        "2023-01": {
+          "adr": 18652,
+          "revpar": 10855,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-02": {
+          "adr": 17841,
+          "revpar": 9349,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-03": {
+          "adr": 20680,
+          "revpar": 14166,
+          "occupancy": 68.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-04": {
+          "adr": 23924,
+          "revpar": 19689,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-05": {
+          "adr": 22302,
+          "revpar": 17128,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-06": {
+          "adr": 17841,
+          "revpar": 9830,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-07": {
+          "adr": 19058,
+          "revpar": 12083,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-08": {
+          "adr": 20680,
+          "revpar": 14724,
+          "occupancy": 71.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-09": {
+          "adr": 18652,
+          "revpar": 11322,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-10": {
+          "adr": 22707,
+          "revpar": 17916,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-11": {
+          "adr": 23924,
+          "revpar": 20000,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-12": {
+          "adr": 19261,
+          "revpar": 12038,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-01": {
+          "adr": 21645,
+          "revpar": 12597,
+          "occupancy": 58.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-02": {
+          "adr": 20704,
+          "revpar": 10849,
+          "occupancy": 52.4,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-03": {
+          "adr": 23998,
+          "revpar": 16439,
+          "occupancy": 68.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-04": {
+          "adr": 27762,
+          "revpar": 22848,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-05": {
+          "adr": 25880,
+          "revpar": 19876,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-06": {
+          "adr": 20704,
+          "revpar": 11408,
+          "occupancy": 55.1,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-07": {
+          "adr": 22115,
+          "revpar": 14021,
+          "occupancy": 63.4,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-08": {
+          "adr": 23998,
+          "revpar": 17087,
+          "occupancy": 71.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-09": {
+          "adr": 21645,
+          "revpar": 13139,
+          "occupancy": 60.7,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-10": {
+          "adr": 26350,
+          "revpar": 20790,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-11": {
+          "adr": 27762,
+          "revpar": 23209,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-12": {
+          "adr": 22351,
+          "revpar": 13969,
+          "occupancy": 62.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-01": {
+          "adr": 22722,
+          "revpar": 13224,
+          "occupancy": 58.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-02": {
+          "adr": 21734,
+          "revpar": 11389,
+          "occupancy": 52.4,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-03": {
+          "adr": 25192,
+          "revpar": 17257,
+          "occupancy": 68.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-04": {
+          "adr": 29143,
+          "revpar": 23985,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-05": {
+          "adr": 27168,
+          "revpar": 20865,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-06": {
+          "adr": 21734,
+          "revpar": 11975,
+          "occupancy": 55.1,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-07": {
+          "adr": 23216,
+          "revpar": 14719,
+          "occupancy": 63.4,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-08": {
+          "adr": 25192,
+          "revpar": 17937,
+          "occupancy": 71.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-09": {
+          "adr": 22722,
+          "revpar": 13792,
+          "occupancy": 60.7,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-10": {
+          "adr": 27662,
+          "revpar": 21825,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-11": {
+          "adr": 29143,
+          "revpar": 24364,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-12": {
+          "adr": 23463,
+          "revpar": 14664,
+          "occupancy": 62.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        }
+      }
+    },
+    "伏見区": {
+      "name_en": "Fushimi",
+      "adr_estimate": 17994,
+      "adr_modifier": 0.891,
+      "revpar_latest": 17751,
+      "land_price_m2": 196217,
+      "land_price_change_pct": 4.05,
+      "tax_current": 200,
+      "tax_2026": 400,
+      "tax_pct_current": 1.11,
+      "tax_pct_2026": 2.22,
+      "tax_increase_pct": 100.0,
+      "annual_tax_current": 14899300,
+      "annual_tax_2026": 29798600,
+      "attractiveness_score": 72.6,
+      "attractiveness_label": "High",
+      "attractiveness_components": {
+        "revpar_performance": 70.4,
+        "revenue_to_land": 92.3,
+        "supply_headroom": 76.3,
+        "regulatory_stability": 62.0,
+        "growth_momentum": 49.3
+      },
+      "revpar_monthly": {
+        "2023-01": {
+          "adr": 14266,
+          "revpar": 8303,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-02": {
+          "adr": 13646,
+          "revpar": 7151,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-03": {
+          "adr": 15816,
+          "revpar": 10834,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-04": {
+          "adr": 18297,
+          "revpar": 15058,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-05": {
+          "adr": 17057,
+          "revpar": 13100,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-06": {
+          "adr": 13646,
+          "revpar": 7519,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-07": {
+          "adr": 14576,
+          "revpar": 9241,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-08": {
+          "adr": 15816,
+          "revpar": 11261,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-09": {
+          "adr": 14266,
+          "revpar": 8659,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-10": {
+          "adr": 17367,
+          "revpar": 13703,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-11": {
+          "adr": 18297,
+          "revpar": 15296,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-12": {
+          "adr": 14731,
+          "revpar": 9207,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-01": {
+          "adr": 16554,
+          "revpar": 9634,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-02": {
+          "adr": 15835,
+          "revpar": 8298,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-03": {
+          "adr": 18354,
+          "revpar": 12572,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-04": {
+          "adr": 21233,
+          "revpar": 17475,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-05": {
+          "adr": 19793,
+          "revpar": 15201,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-06": {
+          "adr": 15835,
+          "revpar": 8725,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-07": {
+          "adr": 16914,
+          "revpar": 10723,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-08": {
+          "adr": 18354,
+          "revpar": 13068,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-09": {
+          "adr": 16554,
+          "revpar": 10048,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-10": {
+          "adr": 20153,
+          "revpar": 15901,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-11": {
+          "adr": 21233,
+          "revpar": 17751,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-12": {
+          "adr": 17094,
+          "revpar": 10684,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-01": {
+          "adr": 17378,
+          "revpar": 10114,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-02": {
+          "adr": 16623,
+          "revpar": 8710,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-03": {
+          "adr": 19267,
+          "revpar": 13198,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-04": {
+          "adr": 22290,
+          "revpar": 18345,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-05": {
+          "adr": 20778,
+          "revpar": 15958,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-06": {
+          "adr": 16623,
+          "revpar": 9159,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-07": {
+          "adr": 17756,
+          "revpar": 11257,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-08": {
+          "adr": 19267,
+          "revpar": 13718,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-09": {
+          "adr": 17378,
+          "revpar": 10548,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-10": {
+          "adr": 21156,
+          "revpar": 16692,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-11": {
+          "adr": 22290,
+          "revpar": 18634,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-12": {
+          "adr": 17945,
+          "revpar": 11216,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        }
+      }
+    },
+    "北区": {
+      "name_en": "Kita",
+      "adr_estimate": 15752,
+      "adr_modifier": 0.78,
+      "revpar_latest": 15539,
+      "land_price_m2": 273491,
+      "land_price_change_pct": 2.77,
+      "tax_current": 200,
+      "tax_2026": 400,
+      "tax_pct_current": 1.27,
+      "tax_pct_2026": 2.54,
+      "tax_increase_pct": 100.0,
+      "annual_tax_current": 9569935,
+      "annual_tax_2026": 19139870,
+      "attractiveness_score": 55.6,
+      "attractiveness_label": "Moderate",
+      "attractiveness_components": {
+        "revpar_performance": 61.7,
+        "revenue_to_land": 58.0,
+        "supply_headroom": 84.8,
+        "regulatory_stability": 38.0,
+        "growth_momentum": 20.0
+      },
+      "revpar_monthly": {
+        "2023-01": {
+          "adr": 12488,
+          "revpar": 7268,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-02": {
+          "adr": 11945,
+          "revpar": 6259,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-03": {
+          "adr": 13846,
+          "revpar": 9485,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-04": {
+          "adr": 16018,
+          "revpar": 13183,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-05": {
+          "adr": 14932,
+          "revpar": 11468,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-06": {
+          "adr": 11945,
+          "revpar": 6582,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-07": {
+          "adr": 12760,
+          "revpar": 8090,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-08": {
+          "adr": 13846,
+          "revpar": 9858,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-09": {
+          "adr": 12488,
+          "revpar": 7580,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-10": {
+          "adr": 15203,
+          "revpar": 11995,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-11": {
+          "adr": 16018,
+          "revpar": 13391,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-12": {
+          "adr": 12896,
+          "revpar": 8060,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-01": {
+          "adr": 14492,
+          "revpar": 8434,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-02": {
+          "adr": 13862,
+          "revpar": 7264,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-03": {
+          "adr": 16067,
+          "revpar": 11006,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-04": {
+          "adr": 18587,
+          "revpar": 15297,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-05": {
+          "adr": 17327,
+          "revpar": 13307,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-06": {
+          "adr": 13862,
+          "revpar": 7638,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-07": {
+          "adr": 14807,
+          "revpar": 9388,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-08": {
+          "adr": 16067,
+          "revpar": 11440,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-09": {
+          "adr": 14492,
+          "revpar": 8797,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-10": {
+          "adr": 17642,
+          "revpar": 13920,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-11": {
+          "adr": 18587,
+          "revpar": 15539,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-12": {
+          "adr": 14964,
+          "revpar": 9352,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-01": {
+          "adr": 15213,
+          "revpar": 8854,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-02": {
+          "adr": 14552,
+          "revpar": 7625,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-03": {
+          "adr": 16867,
+          "revpar": 11554,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-04": {
+          "adr": 19512,
+          "revpar": 16058,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-05": {
+          "adr": 18189,
+          "revpar": 13969,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-06": {
+          "adr": 14552,
+          "revpar": 8018,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-07": {
+          "adr": 15544,
+          "revpar": 9855,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-08": {
+          "adr": 16867,
+          "revpar": 12009,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-09": {
+          "adr": 15213,
+          "revpar": 9234,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-10": {
+          "adr": 18520,
+          "revpar": 14612,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-11": {
+          "adr": 19512,
+          "revpar": 16312,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-12": {
+          "adr": 15709,
+          "revpar": 9818,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        }
+      }
+    },
+    "南区": {
+      "name_en": "Minami",
+      "adr_estimate": 15954,
+      "adr_modifier": 0.79,
+      "revpar_latest": 15739,
+      "land_price_m2": 758800,
+      "land_price_change_pct": 8.81,
+      "tax_current": 200,
+      "tax_2026": 400,
+      "tax_pct_current": 1.25,
+      "tax_pct_2026": 2.51,
+      "tax_increase_pct": 100.0,
+      "annual_tax_current": 39425840,
+      "annual_tax_2026": 78851680,
+      "attractiveness_score": 41.4,
+      "attractiveness_label": "Moderate",
+      "attractiveness_components": {
+        "revpar_performance": 62.5,
+        "revenue_to_land": 21.2,
+        "supply_headroom": 37.3,
+        "regulatory_stability": 29.3,
+        "growth_momentum": 57.3
+      },
+      "revpar_monthly": {
+        "2023-01": {
+          "adr": 12648,
+          "revpar": 7361,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-02": {
+          "adr": 12099,
+          "revpar": 6340,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-03": {
+          "adr": 14023,
+          "revpar": 9606,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-04": {
+          "adr": 16223,
+          "revpar": 13352,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-05": {
+          "adr": 15123,
+          "revpar": 11614,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-06": {
+          "adr": 12099,
+          "revpar": 6667,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-07": {
+          "adr": 12923,
+          "revpar": 8193,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-08": {
+          "adr": 14023,
+          "revpar": 9984,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-09": {
+          "adr": 12648,
+          "revpar": 7677,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-10": {
+          "adr": 15398,
+          "revpar": 12149,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-11": {
+          "adr": 16223,
+          "revpar": 13562,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-12": {
+          "adr": 13061,
+          "revpar": 8163,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-01": {
+          "adr": 14678,
+          "revpar": 8543,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-02": {
+          "adr": 14040,
+          "revpar": 7357,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-03": {
+          "adr": 16273,
+          "revpar": 11147,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-04": {
+          "adr": 18826,
+          "revpar": 15494,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-05": {
+          "adr": 17549,
+          "revpar": 13478,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-06": {
+          "adr": 14040,
+          "revpar": 7736,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-07": {
+          "adr": 14997,
+          "revpar": 9508,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-08": {
+          "adr": 16273,
+          "revpar": 11586,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-09": {
+          "adr": 14678,
+          "revpar": 8910,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-10": {
+          "adr": 17868,
+          "revpar": 14098,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-11": {
+          "adr": 18826,
+          "revpar": 15739,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-12": {
+          "adr": 15156,
+          "revpar": 9472,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-01": {
+          "adr": 15408,
+          "revpar": 8967,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-02": {
+          "adr": 14738,
+          "revpar": 7723,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-03": {
+          "adr": 17083,
+          "revpar": 11702,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-04": {
+          "adr": 19763,
+          "revpar": 16265,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-05": {
+          "adr": 18423,
+          "revpar": 14149,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-06": {
+          "adr": 14738,
+          "revpar": 8121,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-07": {
+          "adr": 15743,
+          "revpar": 9981,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-08": {
+          "adr": 17083,
+          "revpar": 12163,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-09": {
+          "adr": 15408,
+          "revpar": 9353,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-10": {
+          "adr": 18758,
+          "revpar": 14800,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-11": {
+          "adr": 19763,
+          "revpar": 16522,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-12": {
+          "adr": 15911,
+          "revpar": 9944,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        }
+      }
+    },
+    "右京区": {
+      "name_en": "Ukyo",
+      "adr_estimate": 19003,
+      "adr_modifier": 0.941,
+      "revpar_latest": 18746,
+      "land_price_m2": 247588,
+      "land_price_change_pct": 3.15,
+      "tax_current": 200,
+      "tax_2026": 400,
+      "tax_pct_current": 1.05,
+      "tax_pct_2026": 2.1,
+      "tax_increase_pct": 100.0,
+      "annual_tax_current": 11919440,
+      "annual_tax_2026": 23838880,
+      "attractiveness_score": 68.5,
+      "attractiveness_label": "Moderate",
+      "attractiveness_components": {
+        "revpar_performance": 74.4,
+        "revenue_to_land": 77.2,
+        "supply_headroom": 81.0,
+        "regulatory_stability": 68.0,
+        "growth_momentum": 28.0
+      },
+      "revpar_monthly": {
+        "2023-01": {
+          "adr": 15066,
+          "revpar": 8768,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-02": {
+          "adr": 14411,
+          "revpar": 7551,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-03": {
+          "adr": 16703,
+          "revpar": 11442,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-04": {
+          "adr": 19323,
+          "revpar": 15903,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-05": {
+          "adr": 18013,
+          "revpar": 13834,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-06": {
+          "adr": 14411,
+          "revpar": 7940,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-07": {
+          "adr": 15393,
+          "revpar": 9759,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-08": {
+          "adr": 16703,
+          "revpar": 11893,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-09": {
+          "adr": 15066,
+          "revpar": 9145,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-10": {
+          "adr": 18341,
+          "revpar": 14471,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-11": {
+          "adr": 19323,
+          "revpar": 16154,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-12": {
+          "adr": 15557,
+          "revpar": 9723,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-01": {
+          "adr": 17483,
+          "revpar": 10175,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-02": {
+          "adr": 16723,
+          "revpar": 8763,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-03": {
+          "adr": 19383,
+          "revpar": 13277,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-04": {
+          "adr": 22424,
+          "revpar": 18455,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-05": {
+          "adr": 20903,
+          "revpar": 16054,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-06": {
+          "adr": 16723,
+          "revpar": 9214,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-07": {
+          "adr": 17863,
+          "revpar": 11325,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-08": {
+          "adr": 19383,
+          "revpar": 13801,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-09": {
+          "adr": 17483,
+          "revpar": 10612,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-10": {
+          "adr": 21283,
+          "revpar": 16792,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-11": {
+          "adr": 22424,
+          "revpar": 18746,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-12": {
+          "adr": 18053,
+          "revpar": 11283,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-01": {
+          "adr": 18353,
+          "revpar": 10681,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-02": {
+          "adr": 17555,
+          "revpar": 9199,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-03": {
+          "adr": 20348,
+          "revpar": 13938,
+          "occupancy": 68.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-04": {
+          "adr": 23539,
+          "revpar": 19373,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-05": {
+          "adr": 21944,
+          "revpar": 16853,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-06": {
+          "adr": 17555,
+          "revpar": 9673,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-07": {
+          "adr": 18752,
+          "revpar": 11889,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-08": {
+          "adr": 20348,
+          "revpar": 14488,
+          "occupancy": 71.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-09": {
+          "adr": 18353,
+          "revpar": 11140,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-10": {
+          "adr": 22343,
+          "revpar": 17629,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-11": {
+          "adr": 23539,
+          "revpar": 19679,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-12": {
+          "adr": 18951,
+          "revpar": 11844,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        }
+      }
+    },
+    "山科区": {
+      "name_en": "Yamashina",
+      "adr_estimate": 15934,
+      "adr_modifier": 0.789,
+      "revpar_latest": 15718,
+      "land_price_m2": 160346,
+      "land_price_change_pct": 2.97,
+      "tax_current": 200,
+      "tax_2026": 400,
+      "tax_pct_current": 1.26,
+      "tax_pct_2026": 2.51,
+      "tax_increase_pct": 100.0,
+      "annual_tax_current": 2292200,
+      "annual_tax_2026": 4584400,
+      "attractiveness_score": 72.1,
+      "attractiveness_label": "High",
+      "attractiveness_components": {
+        "revpar_performance": 62.4,
+        "revenue_to_land": 100.0,
+        "supply_headroom": 96.4,
+        "regulatory_stability": 69.4,
+        "growth_momentum": 12.0
+      },
+      "revpar_monthly": {
+        "2023-01": {
+          "adr": 12633,
+          "revpar": 7352,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-02": {
+          "adr": 12083,
+          "revpar": 6331,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-03": {
+          "adr": 14006,
+          "revpar": 9594,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-04": {
+          "adr": 16203,
+          "revpar": 13335,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-05": {
+          "adr": 15104,
+          "revpar": 11600,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-06": {
+          "adr": 12083,
+          "revpar": 6658,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-07": {
+          "adr": 12907,
+          "revpar": 8183,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-08": {
+          "adr": 14006,
+          "revpar": 9972,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-09": {
+          "adr": 12633,
+          "revpar": 7668,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-10": {
+          "adr": 15379,
+          "revpar": 12134,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-11": {
+          "adr": 16203,
+          "revpar": 13546,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-12": {
+          "adr": 13045,
+          "revpar": 8153,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-01": {
+          "adr": 14659,
+          "revpar": 8532,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-02": {
+          "adr": 14022,
+          "revpar": 7348,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-03": {
+          "adr": 16253,
+          "revpar": 11133,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-04": {
+          "adr": 18802,
+          "revpar": 15474,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-05": {
+          "adr": 17527,
+          "revpar": 13461,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-06": {
+          "adr": 14022,
+          "revpar": 7726,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-07": {
+          "adr": 14978,
+          "revpar": 9496,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-08": {
+          "adr": 16253,
+          "revpar": 11572,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-09": {
+          "adr": 14659,
+          "revpar": 8898,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-10": {
+          "adr": 17846,
+          "revpar": 14080,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-11": {
+          "adr": 18802,
+          "revpar": 15718,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-12": {
+          "adr": 15137,
+          "revpar": 9461,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-01": {
+          "adr": 15389,
+          "revpar": 8956,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-02": {
+          "adr": 14720,
+          "revpar": 7713,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-03": {
+          "adr": 17061,
+          "revpar": 11687,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-04": {
+          "adr": 19738,
+          "revpar": 16244,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-05": {
+          "adr": 18400,
+          "revpar": 14131,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-06": {
+          "adr": 14720,
+          "revpar": 8111,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-07": {
+          "adr": 15723,
+          "revpar": 9968,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-08": {
+          "adr": 17061,
+          "revpar": 12147,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-09": {
+          "adr": 15389,
+          "revpar": 9341,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-10": {
+          "adr": 18734,
+          "revpar": 14781,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-11": {
+          "adr": 19738,
+          "revpar": 16501,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-12": {
+          "adr": 15891,
+          "revpar": 9932,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        }
+      }
+    },
+    "左京区": {
+      "name_en": "Sakyo",
+      "adr_estimate": 20518,
+      "adr_modifier": 1.016,
+      "revpar_latest": 20240,
+      "land_price_m2": 283945,
+      "land_price_change_pct": 2.97,
+      "tax_current": 500,
+      "tax_2026": 1000,
+      "tax_pct_current": 2.44,
+      "tax_pct_2026": 4.87,
+      "tax_increase_pct": 100.0,
+      "annual_tax_current": 38251088,
+      "annual_tax_2026": 76502175,
+      "attractiveness_score": 63.9,
+      "attractiveness_label": "Moderate",
+      "attractiveness_components": {
+        "revpar_performance": 80.3,
+        "revenue_to_land": 72.7,
+        "supply_headroom": 75.7,
+        "regulatory_stability": 42.1,
+        "growth_momentum": 28.0
+      },
+      "revpar_monthly": {
+        "2023-01": {
+          "adr": 16267,
+          "revpar": 9467,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-02": {
+          "adr": 15560,
+          "revpar": 8153,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-03": {
+          "adr": 18035,
+          "revpar": 12354,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-04": {
+          "adr": 20864,
+          "revpar": 17171,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-05": {
+          "adr": 19449,
+          "revpar": 14937,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-06": {
+          "adr": 15560,
+          "revpar": 8574,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-07": {
+          "adr": 16620,
+          "revpar": 10537,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-08": {
+          "adr": 18035,
+          "revpar": 12841,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-09": {
+          "adr": 16267,
+          "revpar": 9874,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-10": {
+          "adr": 19803,
+          "revpar": 15625,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-11": {
+          "adr": 20864,
+          "revpar": 17442,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-12": {
+          "adr": 16797,
+          "revpar": 10498,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-01": {
+          "adr": 18877,
+          "revpar": 10986,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-02": {
+          "adr": 18056,
+          "revpar": 9461,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-03": {
+          "adr": 20928,
+          "revpar": 14336,
+          "occupancy": 68.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-04": {
+          "adr": 24211,
+          "revpar": 19926,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-05": {
+          "adr": 22570,
+          "revpar": 17334,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-06": {
+          "adr": 18056,
+          "revpar": 9949,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-07": {
+          "adr": 19287,
+          "revpar": 12228,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-08": {
+          "adr": 20928,
+          "revpar": 14901,
+          "occupancy": 71.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-09": {
+          "adr": 18877,
+          "revpar": 11458,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-10": {
+          "adr": 22980,
+          "revpar": 18131,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-11": {
+          "adr": 24211,
+          "revpar": 20240,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-12": {
+          "adr": 19492,
+          "revpar": 12182,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-01": {
+          "adr": 19816,
+          "revpar": 11533,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-02": {
+          "adr": 18954,
+          "revpar": 9932,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-03": {
+          "adr": 21970,
+          "revpar": 15049,
+          "occupancy": 68.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-04": {
+          "adr": 25416,
+          "revpar": 20917,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-05": {
+          "adr": 23693,
+          "revpar": 18196,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-06": {
+          "adr": 18954,
+          "revpar": 10444,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-07": {
+          "adr": 20247,
+          "revpar": 12837,
+          "occupancy": 63.4,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-08": {
+          "adr": 21970,
+          "revpar": 15643,
+          "occupancy": 71.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-09": {
+          "adr": 19816,
+          "revpar": 12028,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-10": {
+          "adr": 24124,
+          "revpar": 19034,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-11": {
+          "adr": 25416,
+          "revpar": 21248,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-12": {
+          "adr": 20462,
+          "revpar": 12789,
+          "occupancy": 62.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        }
+      }
+    },
+    "東山区": {
+      "name_en": "Higashiyama",
+      "adr_estimate": 21629,
+      "adr_modifier": 1.071,
+      "revpar_latest": 21336,
+      "land_price_m2": 1245000,
+      "land_price_change_pct": 10.31,
+      "tax_current": 500,
+      "tax_2026": 1000,
+      "tax_pct_current": 2.31,
+      "tax_pct_2026": 4.62,
+      "tax_increase_pct": 100.0,
+      "annual_tax_current": 145554700,
+      "annual_tax_2026": 291109400,
+      "attractiveness_score": 39.4,
+      "attractiveness_label": "Challenging",
+      "attractiveness_components": {
+        "revpar_performance": 84.7,
+        "revenue_to_land": 17.5,
+        "supply_headroom": 7.4,
+        "regulatory_stability": 24.9,
+        "growth_momentum": 58.0
+      },
+      "revpar_monthly": {
+        "2023-01": {
+          "adr": 17148,
+          "revpar": 9980,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-02": {
+          "adr": 16402,
+          "revpar": 8595,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-03": {
+          "adr": 19012,
+          "revpar": 13023,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-04": {
+          "adr": 21994,
+          "revpar": 18101,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-05": {
+          "adr": 20503,
+          "revpar": 15746,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-06": {
+          "adr": 16402,
+          "revpar": 9038,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-07": {
+          "adr": 17520,
+          "revpar": 11108,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-08": {
+          "adr": 19012,
+          "revpar": 13537,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-09": {
+          "adr": 17148,
+          "revpar": 10409,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-10": {
+          "adr": 20875,
+          "revpar": 16470,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-11": {
+          "adr": 21994,
+          "revpar": 18387,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2023-12": {
+          "adr": 17707,
+          "revpar": 11067,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-01": {
+          "adr": 19899,
+          "revpar": 11581,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-02": {
+          "adr": 19034,
+          "revpar": 9974,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-03": {
+          "adr": 22062,
+          "revpar": 15112,
+          "occupancy": 68.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-04": {
+          "adr": 25522,
+          "revpar": 21005,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-05": {
+          "adr": 23792,
+          "revpar": 18272,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-06": {
+          "adr": 19034,
+          "revpar": 10488,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-07": {
+          "adr": 20331,
+          "revpar": 12890,
+          "occupancy": 63.4,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-08": {
+          "adr": 22062,
+          "revpar": 15708,
+          "occupancy": 71.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-09": {
+          "adr": 19899,
+          "revpar": 12079,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-10": {
+          "adr": 24224,
+          "revpar": 19113,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-11": {
+          "adr": 25522,
+          "revpar": 21336,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-12": {
+          "adr": 20548,
+          "revpar": 12842,
+          "occupancy": 62.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-01": {
+          "adr": 20889,
+          "revpar": 12157,
+          "occupancy": 58.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-02": {
+          "adr": 19981,
+          "revpar": 10470,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-03": {
+          "adr": 23159,
+          "revpar": 15864,
+          "occupancy": 68.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-04": {
+          "adr": 26792,
+          "revpar": 22050,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-05": {
+          "adr": 24976,
+          "revpar": 19182,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-06": {
+          "adr": 19981,
+          "revpar": 11010,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-07": {
+          "adr": 21343,
+          "revpar": 13531,
+          "occupancy": 63.4,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-08": {
+          "adr": 23159,
+          "revpar": 16489,
+          "occupancy": 71.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-09": {
+          "adr": 20889,
+          "revpar": 12680,
+          "occupancy": 60.7,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-10": {
+          "adr": 25430,
+          "revpar": 20064,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-11": {
+          "adr": 26792,
+          "revpar": 22398,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-12": {
+          "adr": 21570,
+          "revpar": 13481,
+          "occupancy": 62.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        }
+      }
+    },
+    "西京区": {
+      "name_en": "Nishikyo",
+      "adr_estimate": 19508,
+      "adr_modifier": 0.966,
+      "revpar_latest": 19244,
+      "land_price_m2": 251292,
+      "land_price_change_pct": 3.22,
+      "tax_current": 200,
+      "tax_2026": 400,
+      "tax_pct_current": 1.03,
+      "tax_pct_2026": 2.05,
+      "tax_increase_pct": 100.0,
+      "annual_tax_current": 2292200,
+      "annual_tax_2026": 4584400,
+      "attractiveness_score": 70.7,
+      "attractiveness_label": "High",
+      "attractiveness_components": {
+        "revpar_performance": 76.4,
+        "revenue_to_land": 78.1,
+        "supply_headroom": 96.4,
+        "regulatory_stability": 76.3,
+        "growth_momentum": 9.3
+      },
+      "revpar_monthly": {
+        "2023-01": {
+          "adr": 15466,
+          "revpar": 9001,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-02": {
+          "adr": 14794,
+          "revpar": 7752,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-03": {
+          "adr": 17147,
+          "revpar": 11746,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-04": {
+          "adr": 19837,
+          "revpar": 16326,
+          "occupancy": 82.3,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-05": {
+          "adr": 18492,
+          "revpar": 14202,
+          "occupancy": 76.8,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-06": {
+          "adr": 14794,
+          "revpar": 8151,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-07": {
+          "adr": 15802,
+          "revpar": 10018,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-08": {
+          "adr": 17147,
+          "revpar": 12209,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-09": {
+          "adr": 15466,
+          "revpar": 9388,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-10": {
+          "adr": 18828,
+          "revpar": 14855,
+          "occupancy": 78.9,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-11": {
+          "adr": 19837,
+          "revpar": 16584,
+          "occupancy": 83.6,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2023-12": {
+          "adr": 15970,
+          "revpar": 9981,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-01": {
+          "adr": 17947,
+          "revpar": 10445,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-02": {
+          "adr": 17167,
+          "revpar": 8996,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-03": {
+          "adr": 19898,
+          "revpar": 13630,
+          "occupancy": 68.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-04": {
+          "adr": 23019,
+          "revpar": 18945,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-05": {
+          "adr": 21459,
+          "revpar": 16481,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-06": {
+          "adr": 17167,
+          "revpar": 9459,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-07": {
+          "adr": 18338,
+          "revpar": 11626,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-08": {
+          "adr": 19898,
+          "revpar": 14167,
+          "occupancy": 71.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-09": {
+          "adr": 17947,
+          "revpar": 10894,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2024-10": {
+          "adr": 21849,
+          "revpar": 17239,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-11": {
+          "adr": 23019,
+          "revpar": 19244,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2024-12": {
+          "adr": 18533,
+          "revpar": 11583,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-01": {
+          "adr": 18841,
+          "revpar": 10965,
+          "occupancy": 58.2,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-02": {
+          "adr": 18021,
+          "revpar": 9443,
+          "occupancy": 52.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-03": {
+          "adr": 20888,
+          "revpar": 14308,
+          "occupancy": 68.5,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-04": {
+          "adr": 24165,
+          "revpar": 19888,
+          "occupancy": 82.3,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-05": {
+          "adr": 22527,
+          "revpar": 17301,
+          "occupancy": 76.8,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-06": {
+          "adr": 18021,
+          "revpar": 9930,
+          "occupancy": 55.1,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-07": {
+          "adr": 19250,
+          "revpar": 12204,
+          "occupancy": 63.4,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-08": {
+          "adr": 20888,
+          "revpar": 14872,
+          "occupancy": 71.2,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-09": {
+          "adr": 18841,
+          "revpar": 11436,
+          "occupancy": 60.7,
+          "tax_current": 200,
+          "tax_2026": 400
+        },
+        "2025-10": {
+          "adr": 22936,
+          "revpar": 18097,
+          "occupancy": 78.9,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-11": {
+          "adr": 24165,
+          "revpar": 20202,
+          "occupancy": 83.6,
+          "tax_current": 500,
+          "tax_2026": 1000
+        },
+        "2025-12": {
+          "adr": 19455,
+          "revpar": 12159,
+          "occupancy": 62.5,
+          "tax_current": 200,
+          "tax_2026": 400
+        }
+      }
+    }
+  }
+}

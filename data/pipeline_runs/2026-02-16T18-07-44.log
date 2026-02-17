@@ -1,0 +1,31 @@
+18:07:44  ======================================================================
+18:07:44  KYOTO DECODED — AUTOMATED PIPELINE
+18:07:44  ======================================================================
+18:07:44    Run ID:    2026-02-16T18-07-44
+18:07:44    Log file:  C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\pipeline_runs\2026-02-16T18-07-44.log
+18:07:44    Mode:      DRY RUN
+18:07:44  
+  Pipeline: 20 steps
+18:07:44    ──────────────────────────────────────────────────────────────────
+18:07:44    [ 1/20] fetch_hotel_permits            WOULD RUN (fetch always runs)
+18:07:44    [ 2/20] fetch_hotels                   WOULD RUN (fetch always runs)
+18:07:44    [ 3/20] fetch_tourism_pois             WOULD RUN (fetch always runs)
+18:07:44    [ 4/20] fetch_rakuten_prices           WOULD RUN (fetch always runs)
+18:07:44    [ 5/20] fetch_mlit_occupancy           WOULD RUN (fetch always runs)
+18:07:44    [ 6/20] parse_hotel_permits            SKIPPED (outputs up to date)
+18:07:44    [ 7/20] geocode_hotel_permits          SKIPPED (outputs up to date)
+18:07:44    [ 8/20] enrich_hotels                  SKIPPED (outputs up to date)
+18:07:44    [ 9/20] enrich_hotel_permits           SKIPPED (outputs up to date)
+18:07:44    [10/20] compare_accommodation          SKIPPED (outputs up to date)
+18:07:44    [11/20] analyze_stacking               SKIPPED (outputs up to date)
+18:07:44    [12/20] analyze_hotel_permits          SKIPPED (outputs up to date)
+18:07:44    [13/20] compute_signals                SKIPPED (outputs up to date)
+18:07:44    [14/20] compute_risk_scores            SKIPPED (outputs up to date)
+18:07:44    [15/20] compute_spatial_interaction    SKIPPED (outputs up to date)
+18:07:44    [16/20] simulate_scenarios             SKIPPED (outputs up to date)
+18:07:44    [17/20] create_ward_boundaries         SKIPPED (outputs up to date)
+18:07:44    [18/20] cross_validate                 SKIPPED (outputs up to date)
+18:07:44    [19/20] build_demand_model             SKIPPED (outputs up to date)
+18:07:44    [20/20] build_revpar_model             SKIPPED (outputs up to date)
+18:07:44  
+  Dry run complete. No changes made.

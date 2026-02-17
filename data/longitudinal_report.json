@@ -1,0 +1,733 @@
+{
+  "generated_at": "2026-02-16T06:00:43",
+  "status": "complete",
+  "snapshots_analyzed": 4,
+  "period_span_days": 0,
+  "snapshot_ids": [
+    "2026-02-15T21-05-54",
+    "2026-02-15T21-06-18",
+    "2026-02-15T21-09-59",
+    "2026-02-15T21-14-23"
+  ],
+  "city_trends": {
+    "total_facilities": {
+      "direction": "stable",
+      "slope": 0.0,
+      "consistency": 1.0,
+      "values": [
+        4855,
+        4855,
+        4855,
+        4855
+      ],
+      "data_points": 4
+    },
+    "mean_risk": {
+      "direction": "stable",
+      "slope": 0.0,
+      "consistency": 1.0,
+      "values": [
+        59.4,
+        59.4,
+        59.4,
+        59.4
+      ],
+      "data_points": 4
+    }
+  },
+  "ward_trends": {
+    "上京区": {
+      "name_en": "Kamigyo",
+      "total_facilities": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          372,
+          372,
+          372,
+          372
+        ],
+        "data_points": 4
+      },
+      "composite_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          0.606,
+          0.606,
+          0.606,
+          0.606
+        ],
+        "data_points": 4
+      },
+      "mean_risk": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          63.5,
+          63.5,
+          63.5,
+          63.5
+        ],
+        "data_points": 4
+      },
+      "attractiveness_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          46.0,
+          46.0,
+          46.0,
+          46.0
+        ],
+        "data_points": 4
+      },
+      "permit_count": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          277,
+          277,
+          277,
+          277
+        ],
+        "data_points": 4
+      }
+    },
+    "下京区": {
+      "name_en": "Shimogyo",
+      "total_facilities": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          1097,
+          1097,
+          1097,
+          1097
+        ],
+        "data_points": 4
+      },
+      "composite_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          0.733,
+          0.733,
+          0.733,
+          0.733
+        ],
+        "data_points": 4
+      },
+      "mean_risk": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          60.3,
+          60.3,
+          60.3,
+          60.3
+        ],
+        "data_points": 4
+      },
+      "attractiveness_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          41.9,
+          41.9,
+          41.9,
+          41.9
+        ],
+        "data_points": 4
+      },
+      "permit_count": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          917,
+          917,
+          917,
+          917
+        ],
+        "data_points": 4
+      }
+    },
+    "中京区": {
+      "name_en": "Nakagyo",
+      "total_facilities": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          700,
+          700,
+          700,
+          700
+        ],
+        "data_points": 4
+      },
+      "composite_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          0.456,
+          0.456,
+          0.456,
+          0.456
+        ],
+        "data_points": 4
+      },
+      "mean_risk": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          53.7,
+          53.7,
+          53.7,
+          53.7
+        ],
+        "data_points": 4
+      },
+      "attractiveness_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          48.8,
+          48.8,
+          48.8,
+          48.8
+        ],
+        "data_points": 4
+      },
+      "permit_count": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          598,
+          598,
+          598,
+          598
+        ],
+        "data_points": 4
+      }
+    },
+    "伏見区": {
+      "name_en": "Fushimi",
+      "total_facilities": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          260,
+          260,
+          260,
+          260
+        ],
+        "data_points": 4
+      },
+      "composite_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          0.334,
+          0.334,
+          0.334,
+          0.334
+        ],
+        "data_points": 4
+      },
+      "mean_risk": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          52.7,
+          52.7,
+          52.7,
+          52.7
+        ],
+        "data_points": 4
+      },
+      "attractiveness_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          72.6,
+          72.6,
+          72.6,
+          72.6
+        ],
+        "data_points": 4
+      },
+      "permit_count": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          178,
+          178,
+          178,
+          178
+        ],
+        "data_points": 4
+      }
+    },
+    "北区": {
+      "name_en": "Kita",
+      "total_facilities": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          167,
+          167,
+          167,
+          167
+        ],
+        "data_points": 4
+      },
+      "composite_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          0.47,
+          0.47,
+          0.47,
+          0.47
+        ],
+        "data_points": 4
+      },
+      "mean_risk": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          59.1,
+          59.1,
+          59.1,
+          59.1
+        ],
+        "data_points": 4
+      },
+      "attractiveness_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          55.6,
+          55.6,
+          55.6,
+          55.6
+        ],
+        "data_points": 4
+      },
+      "permit_count": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          92,
+          92,
+          92,
+          92
+        ],
+        "data_points": 4
+      }
+    },
+    "南区": {
+      "name_en": "Minami",
+      "total_facilities": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          688,
+          688,
+          688,
+          688
+        ],
+        "data_points": 4
+      },
+      "composite_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          0.707,
+          0.707,
+          0.707,
+          0.707
+        ],
+        "data_points": 4
+      },
+      "mean_risk": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          67.7,
+          67.7,
+          67.7,
+          67.7
+        ],
+        "data_points": 4
+      },
+      "attractiveness_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          41.4,
+          41.4,
+          41.4,
+          41.4
+        ],
+        "data_points": 4
+      },
+      "permit_count": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          546,
+          546,
+          546,
+          546
+        ],
+        "data_points": 4
+      }
+    },
+    "右京区": {
+      "name_en": "Ukyo",
+      "total_facilities": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          208,
+          208,
+          208,
+          208
+        ],
+        "data_points": 4
+      },
+      "composite_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          0.273,
+          0.273,
+          0.273,
+          0.273
+        ],
+        "data_points": 4
+      },
+      "mean_risk": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          42.7,
+          42.7,
+          42.7,
+          42.7
+        ],
+        "data_points": 4
+      },
+      "attractiveness_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          68.5,
+          68.5,
+          68.5,
+          68.5
+        ],
+        "data_points": 4
+      },
+      "permit_count": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          123,
+          123,
+          123,
+          123
+        ],
+        "data_points": 4
+      }
+    },
+    "山科区": {
+      "name_en": "Yamashina",
+      "total_facilities": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "data_points": 4
+      },
+      "composite_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ],
+        "data_points": 4
+      },
+      "mean_risk": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          40.1,
+          40.1,
+          40.1,
+          40.1
+        ],
+        "data_points": 4
+      },
+      "attractiveness_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          72.1,
+          72.1,
+          72.1,
+          72.1
+        ],
+        "data_points": 4
+      },
+      "permit_count": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          25,
+          25,
+          25,
+          25
+        ],
+        "data_points": 4
+      }
+    },
+    "左京区": {
+      "name_en": "Sakyo",
+      "total_facilities": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          267,
+          267,
+          267,
+          267
+        ],
+        "data_points": 4
+      },
+      "composite_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          0.493,
+          0.493,
+          0.493,
+          0.493
+        ],
+        "data_points": 4
+      },
+      "mean_risk": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          54.7,
+          54.7,
+          54.7,
+          54.7
+        ],
+        "data_points": 4
+      },
+      "attractiveness_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          63.9,
+          63.9,
+          63.9,
+          63.9
+        ],
+        "data_points": 4
+      },
+      "permit_count": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          181,
+          181,
+          181,
+          181
+        ],
+        "data_points": 4
+      }
+    },
+    "東山区": {
+      "name_en": "Higashiyama",
+      "total_facilities": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          1016,
+          1016,
+          1016,
+          1016
+        ],
+        "data_points": 4
+      },
+      "composite_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          0.885,
+          0.885,
+          0.885,
+          0.885
+        ],
+        "data_points": 4
+      },
+      "mean_risk": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          68.8,
+          68.8,
+          68.8,
+          68.8
+        ],
+        "data_points": 4
+      },
+      "attractiveness_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          39.4,
+          39.4,
+          39.4,
+          39.4
+        ],
+        "data_points": 4
+      },
+      "permit_count": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          784,
+          784,
+          784,
+          784
+        ],
+        "data_points": 4
+      }
+    },
+    "西京区": {
+      "name_en": "Nishikyo",
+      "total_facilities": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "data_points": 4
+      },
+      "composite_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          0.009,
+          0.009,
+          0.009,
+          0.009
+        ],
+        "data_points": 4
+      },
+      "mean_risk": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          41.9,
+          41.9,
+          41.9,
+          41.9
+        ],
+        "data_points": 4
+      },
+      "attractiveness_score": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          70.7,
+          70.7,
+          70.7,
+          70.7
+        ],
+        "data_points": 4
+      },
+      "permit_count": {
+        "direction": "stable",
+        "slope": 0.0,
+        "consistency": 1.0,
+        "values": [
+          31,
+          31,
+          31,
+          31
+        ],
+        "data_points": 4
+      }
+    }
+  }
+}

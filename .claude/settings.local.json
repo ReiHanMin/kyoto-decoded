@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:data.city.kyoto.lg.jp)",
+      "Bash(python -c:*)",
+      "Bash(python scripts/fetch_hotel_permits.py:*)",
+      "Bash(python scripts/parse_hotel_permits.py:*)",
+      "Bash(python3:*)",
+      "Bash(python scripts/compute_signals.py:*)",
+      "Bash(python scripts/simulate_scenarios.py:*)",
+      "Bash(PYTHONIOENCODING=utf-8 python3:*)",
+      "Bash(python scripts/create_ward_boundaries.py:*)",
+      "Bash(powershell -Command:*)",
+      "Bash(python scripts/run_pipeline.py:*)"
+    ]
+  }
+}

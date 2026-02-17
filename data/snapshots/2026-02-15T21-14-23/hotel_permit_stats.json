@@ -1,0 +1,16 @@
+{
+  "total_permits": 3739,
+  "hotel_ryokan_count": 635,
+  "simple_lodging_count": 3104,
+  "permit_date_range": "1936-2026",
+  "permits_scenic_pct": 80.6,
+  "permits_commercial_pct": 56.8,
+  "hotel_ryokan_scenic_pct": 76.9,
+  "hotel_ryokan_commercial_pct": 69.4,
+  "simple_lodging_scenic_pct": 81.3,
+  "simple_lodging_commercial_pct": 54.3,
+  "simple_lodging_pre2018": 1030,
+  "simple_lodging_post2018": 2074,
+  "permits_2010s": 1970,
+  "permits_2020s": 1386
+}

@@ -1,0 +1,1954 @@
+{
+  "projection_range": "2027-2031",
+  "base_year": 2026,
+  "scenarios": {
+    "baseline": {
+      "description": "Current growth trajectory continues",
+      "short": "Baseline",
+      "city_2031_total": 6514,
+      "city_baseline": 4855,
+      "city_change_pct": 34.2,
+      "wards": {
+        "上京区": {
+          "name_en": "Kamigyo",
+          "baseline_total": 372,
+          "projected_2031": 481,
+          "change_pct": 29.2,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 8.8,
+              "new_minpaku": 13.0,
+              "new_total": 21.8,
+              "cumulative": 394
+            },
+            {
+              "year": 2028,
+              "new_permits": 8.8,
+              "new_minpaku": 13.0,
+              "new_total": 21.8,
+              "cumulative": 416
+            },
+            {
+              "year": 2029,
+              "new_permits": 8.8,
+              "new_minpaku": 13.0,
+              "new_total": 21.8,
+              "cumulative": 437
+            },
+            {
+              "year": 2030,
+              "new_permits": 8.8,
+              "new_minpaku": 13.0,
+              "new_total": 21.8,
+              "cumulative": 459
+            },
+            {
+              "year": 2031,
+              "new_permits": 8.8,
+              "new_minpaku": 13.0,
+              "new_total": 21.8,
+              "cumulative": 481
+            }
+          ]
+        },
+        "下京区": {
+          "name_en": "Shimogyo",
+          "baseline_total": 1097,
+          "projected_2031": 1458,
+          "change_pct": 32.9,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 43.5,
+              "new_minpaku": 28.8,
+              "new_total": 72.2,
+              "cumulative": 1169
+            },
+            {
+              "year": 2028,
+              "new_permits": 43.5,
+              "new_minpaku": 28.8,
+              "new_total": 72.2,
+              "cumulative": 1242
+            },
+            {
+              "year": 2029,
+              "new_permits": 43.5,
+              "new_minpaku": 28.8,
+              "new_total": 72.2,
+              "cumulative": 1314
+            },
+            {
+              "year": 2030,
+              "new_permits": 43.5,
+              "new_minpaku": 28.8,
+              "new_total": 72.2,
+              "cumulative": 1386
+            },
+            {
+              "year": 2031,
+              "new_permits": 43.5,
+              "new_minpaku": 28.8,
+              "new_total": 72.2,
+              "cumulative": 1458
+            }
+          ]
+        },
+        "中京区": {
+          "name_en": "Nakagyo",
+          "baseline_total": 700,
+          "projected_2031": 906,
+          "change_pct": 29.5,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 26.2,
+              "new_minpaku": 15.0,
+              "new_total": 41.2,
+              "cumulative": 741
+            },
+            {
+              "year": 2028,
+              "new_permits": 26.2,
+              "new_minpaku": 15.0,
+              "new_total": 41.2,
+              "cumulative": 782
+            },
+            {
+              "year": 2029,
+              "new_permits": 26.2,
+              "new_minpaku": 15.0,
+              "new_total": 41.2,
+              "cumulative": 824
+            },
+            {
+              "year": 2030,
+              "new_permits": 26.2,
+              "new_minpaku": 15.0,
+              "new_total": 41.2,
+              "cumulative": 865
+            },
+            {
+              "year": 2031,
+              "new_permits": 26.2,
+              "new_minpaku": 15.0,
+              "new_total": 41.2,
+              "cumulative": 906
+            }
+          ]
+        },
+        "伏見区": {
+          "name_en": "Fushimi",
+          "baseline_total": 260,
+          "projected_2031": 375,
+          "change_pct": 44.2,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 8.5,
+              "new_minpaku": 14.5,
+              "new_total": 23.0,
+              "cumulative": 283
+            },
+            {
+              "year": 2028,
+              "new_permits": 8.5,
+              "new_minpaku": 14.5,
+              "new_total": 23.0,
+              "cumulative": 306
+            },
+            {
+              "year": 2029,
+              "new_permits": 8.5,
+              "new_minpaku": 14.5,
+              "new_total": 23.0,
+              "cumulative": 329
+            },
+            {
+              "year": 2030,
+              "new_permits": 8.5,
+              "new_minpaku": 14.5,
+              "new_total": 23.0,
+              "cumulative": 352
+            },
+            {
+              "year": 2031,
+              "new_permits": 8.5,
+              "new_minpaku": 14.5,
+              "new_total": 23.0,
+              "cumulative": 375
+            }
+          ]
+        },
+        "北区": {
+          "name_en": "Kita",
+          "baseline_total": 167,
+          "projected_2031": 206,
+          "change_pct": 23.2,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 2.0,
+              "new_minpaku": 5.8,
+              "new_total": 7.8,
+              "cumulative": 175
+            },
+            {
+              "year": 2028,
+              "new_permits": 2.0,
+              "new_minpaku": 5.8,
+              "new_total": 7.8,
+              "cumulative": 182
+            },
+            {
+              "year": 2029,
+              "new_permits": 2.0,
+              "new_minpaku": 5.8,
+              "new_total": 7.8,
+              "cumulative": 190
+            },
+            {
+              "year": 2030,
+              "new_permits": 2.0,
+              "new_minpaku": 5.8,
+              "new_total": 7.8,
+              "cumulative": 198
+            },
+            {
+              "year": 2031,
+              "new_permits": 2.0,
+              "new_minpaku": 5.8,
+              "new_total": 7.8,
+              "cumulative": 206
+            }
+          ]
+        },
+        "南区": {
+          "name_en": "Minami",
+          "baseline_total": 688,
+          "projected_2031": 970,
+          "change_pct": 41.1,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 33.2,
+              "new_minpaku": 23.2,
+              "new_total": 56.5,
+              "cumulative": 744
+            },
+            {
+              "year": 2028,
+              "new_permits": 33.2,
+              "new_minpaku": 23.2,
+              "new_total": 56.5,
+              "cumulative": 801
+            },
+            {
+              "year": 2029,
+              "new_permits": 33.2,
+              "new_minpaku": 23.2,
+              "new_total": 56.5,
+              "cumulative": 858
+            },
+            {
+              "year": 2030,
+              "new_permits": 33.2,
+              "new_minpaku": 23.2,
+              "new_total": 56.5,
+              "cumulative": 914
+            },
+            {
+              "year": 2031,
+              "new_permits": 33.2,
+              "new_minpaku": 23.2,
+              "new_total": 56.5,
+              "cumulative": 970
+            }
+          ]
+        },
+        "右京区": {
+          "name_en": "Ukyo",
+          "baseline_total": 208,
+          "projected_2031": 268,
+          "change_pct": 28.8,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 220
+            },
+            {
+              "year": 2028,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 232
+            },
+            {
+              "year": 2029,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 244
+            },
+            {
+              "year": 2030,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 256
+            },
+            {
+              "year": 2031,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 268
+            }
+          ]
+        },
+        "山科区": {
+          "name_en": "Yamashina",
+          "baseline_total": 40,
+          "projected_2031": 48,
+          "change_pct": 18.8,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 42
+            },
+            {
+              "year": 2028,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 43
+            },
+            {
+              "year": 2029,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 44
+            },
+            {
+              "year": 2030,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 46
+            },
+            {
+              "year": 2031,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 48
+            }
+          ]
+        },
+        "左京区": {
+          "name_en": "Sakyo",
+          "baseline_total": 267,
+          "projected_2031": 326,
+          "change_pct": 22.0,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 3.2,
+              "new_minpaku": 8.5,
+              "new_total": 11.8,
+              "cumulative": 279
+            },
+            {
+              "year": 2028,
+              "new_permits": 3.2,
+              "new_minpaku": 8.5,
+              "new_total": 11.8,
+              "cumulative": 290
+            },
+            {
+              "year": 2029,
+              "new_permits": 3.2,
+              "new_minpaku": 8.5,
+              "new_total": 11.8,
+              "cumulative": 302
+            },
+            {
+              "year": 2030,
+              "new_permits": 3.2,
+              "new_minpaku": 8.5,
+              "new_total": 11.8,
+              "cumulative": 314
+            },
+            {
+              "year": 2031,
+              "new_permits": 3.2,
+              "new_minpaku": 8.5,
+              "new_total": 11.8,
+              "cumulative": 326
+            }
+          ]
+        },
+        "東山区": {
+          "name_en": "Higashiyama",
+          "baseline_total": 1016,
+          "projected_2031": 1430,
+          "change_pct": 40.7,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 39.5,
+              "new_minpaku": 43.2,
+              "new_total": 82.8,
+              "cumulative": 1099
+            },
+            {
+              "year": 2028,
+              "new_permits": 39.5,
+              "new_minpaku": 43.2,
+              "new_total": 82.8,
+              "cumulative": 1182
+            },
+            {
+              "year": 2029,
+              "new_permits": 39.5,
+              "new_minpaku": 43.2,
+              "new_total": 82.8,
+              "cumulative": 1264
+            },
+            {
+              "year": 2030,
+              "new_permits": 39.5,
+              "new_minpaku": 43.2,
+              "new_total": 82.8,
+              "cumulative": 1347
+            },
+            {
+              "year": 2031,
+              "new_permits": 39.5,
+              "new_minpaku": 43.2,
+              "new_total": 82.8,
+              "cumulative": 1430
+            }
+          ]
+        },
+        "西京区": {
+          "name_en": "Nishikyo",
+          "baseline_total": 40,
+          "projected_2031": 46,
+          "change_pct": 15.6,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 41
+            },
+            {
+              "year": 2028,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 42
+            },
+            {
+              "year": 2029,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 44
+            },
+            {
+              "year": 2030,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 45
+            },
+            {
+              "year": 2031,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 46
+            }
+          ]
+        }
+      }
+    },
+    "scenic_restrict": {
+      "description": "No new permits in scenic + residential friction zones",
+      "short": "Scenic restrict",
+      "city_2031_total": 6230,
+      "city_baseline": 4855,
+      "city_change_pct": 28.3,
+      "wards": {
+        "上京区": {
+          "name_en": "Kamigyo",
+          "baseline_total": 372,
+          "projected_2031": 452,
+          "change_pct": 21.5,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 6.4,
+              "new_minpaku": 9.6,
+              "new_total": 16.0,
+              "cumulative": 388
+            },
+            {
+              "year": 2028,
+              "new_permits": 6.4,
+              "new_minpaku": 9.6,
+              "new_total": 16.0,
+              "cumulative": 404
+            },
+            {
+              "year": 2029,
+              "new_permits": 6.4,
+              "new_minpaku": 9.6,
+              "new_total": 16.0,
+              "cumulative": 420
+            },
+            {
+              "year": 2030,
+              "new_permits": 6.4,
+              "new_minpaku": 9.6,
+              "new_total": 16.0,
+              "cumulative": 436
+            },
+            {
+              "year": 2031,
+              "new_permits": 6.4,
+              "new_minpaku": 9.6,
+              "new_total": 16.0,
+              "cumulative": 452
+            }
+          ]
+        },
+        "下京区": {
+          "name_en": "Shimogyo",
+          "baseline_total": 1097,
+          "projected_2031": 1425,
+          "change_pct": 29.9,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 39.5,
+              "new_minpaku": 26.1,
+              "new_total": 65.5,
+              "cumulative": 1163
+            },
+            {
+              "year": 2028,
+              "new_permits": 39.5,
+              "new_minpaku": 26.1,
+              "new_total": 65.5,
+              "cumulative": 1228
+            },
+            {
+              "year": 2029,
+              "new_permits": 39.5,
+              "new_minpaku": 26.1,
+              "new_total": 65.5,
+              "cumulative": 1294
+            },
+            {
+              "year": 2030,
+              "new_permits": 39.5,
+              "new_minpaku": 26.1,
+              "new_total": 65.5,
+              "cumulative": 1359
+            },
+            {
+              "year": 2031,
+              "new_permits": 39.5,
+              "new_minpaku": 26.1,
+              "new_total": 65.5,
+              "cumulative": 1425
+            }
+          ]
+        },
+        "中京区": {
+          "name_en": "Nakagyo",
+          "baseline_total": 700,
+          "projected_2031": 899,
+          "change_pct": 28.5,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 25.4,
+              "new_minpaku": 14.5,
+              "new_total": 39.9,
+              "cumulative": 740
+            },
+            {
+              "year": 2028,
+              "new_permits": 25.4,
+              "new_minpaku": 14.5,
+              "new_total": 39.9,
+              "cumulative": 780
+            },
+            {
+              "year": 2029,
+              "new_permits": 25.4,
+              "new_minpaku": 14.5,
+              "new_total": 39.9,
+              "cumulative": 820
+            },
+            {
+              "year": 2030,
+              "new_permits": 25.4,
+              "new_minpaku": 14.5,
+              "new_total": 39.9,
+              "cumulative": 860
+            },
+            {
+              "year": 2031,
+              "new_permits": 25.4,
+              "new_minpaku": 14.5,
+              "new_total": 39.9,
+              "cumulative": 899
+            }
+          ]
+        },
+        "伏見区": {
+          "name_en": "Fushimi",
+          "baseline_total": 260,
+          "projected_2031": 374,
+          "change_pct": 43.7,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 8.4,
+              "new_minpaku": 14.3,
+              "new_total": 22.7,
+              "cumulative": 283
+            },
+            {
+              "year": 2028,
+              "new_permits": 8.4,
+              "new_minpaku": 14.3,
+              "new_total": 22.7,
+              "cumulative": 305
+            },
+            {
+              "year": 2029,
+              "new_permits": 8.4,
+              "new_minpaku": 14.3,
+              "new_total": 22.7,
+              "cumulative": 328
+            },
+            {
+              "year": 2030,
+              "new_permits": 8.4,
+              "new_minpaku": 14.3,
+              "new_total": 22.7,
+              "cumulative": 351
+            },
+            {
+              "year": 2031,
+              "new_permits": 8.4,
+              "new_minpaku": 14.3,
+              "new_total": 22.7,
+              "cumulative": 374
+            }
+          ]
+        },
+        "北区": {
+          "name_en": "Kita",
+          "baseline_total": 167,
+          "projected_2031": 195,
+          "change_pct": 16.8,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 1.4,
+              "new_minpaku": 4.2,
+              "new_total": 5.6,
+              "cumulative": 173
+            },
+            {
+              "year": 2028,
+              "new_permits": 1.4,
+              "new_minpaku": 4.2,
+              "new_total": 5.6,
+              "cumulative": 178
+            },
+            {
+              "year": 2029,
+              "new_permits": 1.4,
+              "new_minpaku": 4.2,
+              "new_total": 5.6,
+              "cumulative": 184
+            },
+            {
+              "year": 2030,
+              "new_permits": 1.4,
+              "new_minpaku": 4.2,
+              "new_total": 5.6,
+              "cumulative": 189
+            },
+            {
+              "year": 2031,
+              "new_permits": 1.4,
+              "new_minpaku": 4.2,
+              "new_total": 5.6,
+              "cumulative": 195
+            }
+          ]
+        },
+        "南区": {
+          "name_en": "Minami",
+          "baseline_total": 688,
+          "projected_2031": 895,
+          "change_pct": 30.1,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 24.4,
+              "new_minpaku": 17.1,
+              "new_total": 41.5,
+              "cumulative": 729
+            },
+            {
+              "year": 2028,
+              "new_permits": 24.4,
+              "new_minpaku": 17.1,
+              "new_total": 41.5,
+              "cumulative": 771
+            },
+            {
+              "year": 2029,
+              "new_permits": 24.4,
+              "new_minpaku": 17.1,
+              "new_total": 41.5,
+              "cumulative": 812
+            },
+            {
+              "year": 2030,
+              "new_permits": 24.4,
+              "new_minpaku": 17.1,
+              "new_total": 41.5,
+              "cumulative": 854
+            },
+            {
+              "year": 2031,
+              "new_permits": 24.4,
+              "new_minpaku": 17.1,
+              "new_total": 41.5,
+              "cumulative": 895
+            }
+          ]
+        },
+        "右京区": {
+          "name_en": "Ukyo",
+          "baseline_total": 208,
+          "projected_2031": 268,
+          "change_pct": 28.8,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 220
+            },
+            {
+              "year": 2028,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 232
+            },
+            {
+              "year": 2029,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 244
+            },
+            {
+              "year": 2030,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 256
+            },
+            {
+              "year": 2031,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 268
+            }
+          ]
+        },
+        "山科区": {
+          "name_en": "Yamashina",
+          "baseline_total": 40,
+          "projected_2031": 48,
+          "change_pct": 18.8,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 42
+            },
+            {
+              "year": 2028,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 43
+            },
+            {
+              "year": 2029,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 44
+            },
+            {
+              "year": 2030,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 46
+            },
+            {
+              "year": 2031,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 48
+            }
+          ]
+        },
+        "左京区": {
+          "name_en": "Sakyo",
+          "baseline_total": 267,
+          "projected_2031": 305,
+          "change_pct": 14.4,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 2.1,
+              "new_minpaku": 5.6,
+              "new_total": 7.7,
+              "cumulative": 275
+            },
+            {
+              "year": 2028,
+              "new_permits": 2.1,
+              "new_minpaku": 5.6,
+              "new_total": 7.7,
+              "cumulative": 282
+            },
+            {
+              "year": 2029,
+              "new_permits": 2.1,
+              "new_minpaku": 5.6,
+              "new_total": 7.7,
+              "cumulative": 290
+            },
+            {
+              "year": 2030,
+              "new_permits": 2.1,
+              "new_minpaku": 5.6,
+              "new_total": 7.7,
+              "cumulative": 298
+            },
+            {
+              "year": 2031,
+              "new_permits": 2.1,
+              "new_minpaku": 5.6,
+              "new_total": 7.7,
+              "cumulative": 305
+            }
+          ]
+        },
+        "東山区": {
+          "name_en": "Higashiyama",
+          "baseline_total": 1016,
+          "projected_2031": 1323,
+          "change_pct": 30.2,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 29.3,
+              "new_minpaku": 32.0,
+              "new_total": 61.3,
+              "cumulative": 1077
+            },
+            {
+              "year": 2028,
+              "new_permits": 29.3,
+              "new_minpaku": 32.0,
+              "new_total": 61.3,
+              "cumulative": 1139
+            },
+            {
+              "year": 2029,
+              "new_permits": 29.3,
+              "new_minpaku": 32.0,
+              "new_total": 61.3,
+              "cumulative": 1200
+            },
+            {
+              "year": 2030,
+              "new_permits": 29.3,
+              "new_minpaku": 32.0,
+              "new_total": 61.3,
+              "cumulative": 1261
+            },
+            {
+              "year": 2031,
+              "new_permits": 29.3,
+              "new_minpaku": 32.0,
+              "new_total": 61.3,
+              "cumulative": 1323
+            }
+          ]
+        },
+        "西京区": {
+          "name_en": "Nishikyo",
+          "baseline_total": 40,
+          "projected_2031": 46,
+          "change_pct": 15.6,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 41
+            },
+            {
+              "year": 2028,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 42
+            },
+            {
+              "year": 2029,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 44
+            },
+            {
+              "year": 2030,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 45
+            },
+            {
+              "year": 2031,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 46
+            }
+          ]
+        }
+      }
+    },
+    "stacking_cap": {
+      "description": "Maximum 3 minpaku units per building enforced",
+      "short": "Stacking cap",
+      "city_2031_total": 6443,
+      "city_baseline": 4855,
+      "city_change_pct": 32.7,
+      "wards": {
+        "上京区": {
+          "name_en": "Kamigyo",
+          "baseline_total": 372,
+          "projected_2031": 475,
+          "change_pct": 27.8,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 8.8,
+              "new_minpaku": 11.9,
+              "new_total": 20.7,
+              "cumulative": 393
+            },
+            {
+              "year": 2028,
+              "new_permits": 8.8,
+              "new_minpaku": 11.9,
+              "new_total": 20.7,
+              "cumulative": 413
+            },
+            {
+              "year": 2029,
+              "new_permits": 8.8,
+              "new_minpaku": 11.9,
+              "new_total": 20.7,
+              "cumulative": 434
+            },
+            {
+              "year": 2030,
+              "new_permits": 8.8,
+              "new_minpaku": 11.9,
+              "new_total": 20.7,
+              "cumulative": 455
+            },
+            {
+              "year": 2031,
+              "new_permits": 8.8,
+              "new_minpaku": 11.9,
+              "new_total": 20.7,
+              "cumulative": 475
+            }
+          ]
+        },
+        "下京区": {
+          "name_en": "Shimogyo",
+          "baseline_total": 1097,
+          "projected_2031": 1438,
+          "change_pct": 31.1,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 43.5,
+              "new_minpaku": 24.7,
+              "new_total": 68.2,
+              "cumulative": 1165
+            },
+            {
+              "year": 2028,
+              "new_permits": 43.5,
+              "new_minpaku": 24.7,
+              "new_total": 68.2,
+              "cumulative": 1233
+            },
+            {
+              "year": 2029,
+              "new_permits": 43.5,
+              "new_minpaku": 24.7,
+              "new_total": 68.2,
+              "cumulative": 1302
+            },
+            {
+              "year": 2030,
+              "new_permits": 43.5,
+              "new_minpaku": 24.7,
+              "new_total": 68.2,
+              "cumulative": 1370
+            },
+            {
+              "year": 2031,
+              "new_permits": 43.5,
+              "new_minpaku": 24.7,
+              "new_total": 68.2,
+              "cumulative": 1438
+            }
+          ]
+        },
+        "中京区": {
+          "name_en": "Nakagyo",
+          "baseline_total": 700,
+          "projected_2031": 903,
+          "change_pct": 29.1,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 26.2,
+              "new_minpaku": 14.4,
+              "new_total": 40.7,
+              "cumulative": 741
+            },
+            {
+              "year": 2028,
+              "new_permits": 26.2,
+              "new_minpaku": 14.4,
+              "new_total": 40.7,
+              "cumulative": 781
+            },
+            {
+              "year": 2029,
+              "new_permits": 26.2,
+              "new_minpaku": 14.4,
+              "new_total": 40.7,
+              "cumulative": 822
+            },
+            {
+              "year": 2030,
+              "new_permits": 26.2,
+              "new_minpaku": 14.4,
+              "new_total": 40.7,
+              "cumulative": 863
+            },
+            {
+              "year": 2031,
+              "new_permits": 26.2,
+              "new_minpaku": 14.4,
+              "new_total": 40.7,
+              "cumulative": 903
+            }
+          ]
+        },
+        "伏見区": {
+          "name_en": "Fushimi",
+          "baseline_total": 260,
+          "projected_2031": 370,
+          "change_pct": 42.1,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 8.5,
+              "new_minpaku": 13.4,
+              "new_total": 21.9,
+              "cumulative": 282
+            },
+            {
+              "year": 2028,
+              "new_permits": 8.5,
+              "new_minpaku": 13.4,
+              "new_total": 21.9,
+              "cumulative": 304
+            },
+            {
+              "year": 2029,
+              "new_permits": 8.5,
+              "new_minpaku": 13.4,
+              "new_total": 21.9,
+              "cumulative": 326
+            },
+            {
+              "year": 2030,
+              "new_permits": 8.5,
+              "new_minpaku": 13.4,
+              "new_total": 21.9,
+              "cumulative": 348
+            },
+            {
+              "year": 2031,
+              "new_permits": 8.5,
+              "new_minpaku": 13.4,
+              "new_total": 21.9,
+              "cumulative": 370
+            }
+          ]
+        },
+        "北区": {
+          "name_en": "Kita",
+          "baseline_total": 167,
+          "projected_2031": 204,
+          "change_pct": 22.4,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 2.0,
+              "new_minpaku": 5.5,
+              "new_total": 7.5,
+              "cumulative": 174
+            },
+            {
+              "year": 2028,
+              "new_permits": 2.0,
+              "new_minpaku": 5.5,
+              "new_total": 7.5,
+              "cumulative": 182
+            },
+            {
+              "year": 2029,
+              "new_permits": 2.0,
+              "new_minpaku": 5.5,
+              "new_total": 7.5,
+              "cumulative": 189
+            },
+            {
+              "year": 2030,
+              "new_permits": 2.0,
+              "new_minpaku": 5.5,
+              "new_total": 7.5,
+              "cumulative": 197
+            },
+            {
+              "year": 2031,
+              "new_permits": 2.0,
+              "new_minpaku": 5.5,
+              "new_total": 7.5,
+              "cumulative": 204
+            }
+          ]
+        },
+        "南区": {
+          "name_en": "Minami",
+          "baseline_total": 688,
+          "projected_2031": 967,
+          "change_pct": 40.6,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 33.2,
+              "new_minpaku": 22.6,
+              "new_total": 55.9,
+              "cumulative": 744
+            },
+            {
+              "year": 2028,
+              "new_permits": 33.2,
+              "new_minpaku": 22.6,
+              "new_total": 55.9,
+              "cumulative": 800
+            },
+            {
+              "year": 2029,
+              "new_permits": 33.2,
+              "new_minpaku": 22.6,
+              "new_total": 55.9,
+              "cumulative": 856
+            },
+            {
+              "year": 2030,
+              "new_permits": 33.2,
+              "new_minpaku": 22.6,
+              "new_total": 55.9,
+              "cumulative": 912
+            },
+            {
+              "year": 2031,
+              "new_permits": 33.2,
+              "new_minpaku": 22.6,
+              "new_total": 55.9,
+              "cumulative": 967
+            }
+          ]
+        },
+        "右京区": {
+          "name_en": "Ukyo",
+          "baseline_total": 208,
+          "projected_2031": 264,
+          "change_pct": 27.0,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 2.0,
+              "new_minpaku": 9.2,
+              "new_total": 11.2,
+              "cumulative": 219
+            },
+            {
+              "year": 2028,
+              "new_permits": 2.0,
+              "new_minpaku": 9.2,
+              "new_total": 11.2,
+              "cumulative": 230
+            },
+            {
+              "year": 2029,
+              "new_permits": 2.0,
+              "new_minpaku": 9.2,
+              "new_total": 11.2,
+              "cumulative": 242
+            },
+            {
+              "year": 2030,
+              "new_permits": 2.0,
+              "new_minpaku": 9.2,
+              "new_total": 11.2,
+              "cumulative": 253
+            },
+            {
+              "year": 2031,
+              "new_permits": 2.0,
+              "new_minpaku": 9.2,
+              "new_total": 11.2,
+              "cumulative": 264
+            }
+          ]
+        },
+        "山科区": {
+          "name_en": "Yamashina",
+          "baseline_total": 40,
+          "projected_2031": 48,
+          "change_pct": 18.8,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 42
+            },
+            {
+              "year": 2028,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 43
+            },
+            {
+              "year": 2029,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 44
+            },
+            {
+              "year": 2030,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 46
+            },
+            {
+              "year": 2031,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 48
+            }
+          ]
+        },
+        "左京区": {
+          "name_en": "Sakyo",
+          "baseline_total": 267,
+          "projected_2031": 324,
+          "change_pct": 21.4,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 3.2,
+              "new_minpaku": 8.2,
+              "new_total": 11.4,
+              "cumulative": 278
+            },
+            {
+              "year": 2028,
+              "new_permits": 3.2,
+              "new_minpaku": 8.2,
+              "new_total": 11.4,
+              "cumulative": 290
+            },
+            {
+              "year": 2029,
+              "new_permits": 3.2,
+              "new_minpaku": 8.2,
+              "new_total": 11.4,
+              "cumulative": 301
+            },
+            {
+              "year": 2030,
+              "new_permits": 3.2,
+              "new_minpaku": 8.2,
+              "new_total": 11.4,
+              "cumulative": 313
+            },
+            {
+              "year": 2031,
+              "new_permits": 3.2,
+              "new_minpaku": 8.2,
+              "new_total": 11.4,
+              "cumulative": 324
+            }
+          ]
+        },
+        "東山区": {
+          "name_en": "Higashiyama",
+          "baseline_total": 1016,
+          "projected_2031": 1404,
+          "change_pct": 38.2,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 39.5,
+              "new_minpaku": 38.2,
+              "new_total": 77.7,
+              "cumulative": 1094
+            },
+            {
+              "year": 2028,
+              "new_permits": 39.5,
+              "new_minpaku": 38.2,
+              "new_total": 77.7,
+              "cumulative": 1171
+            },
+            {
+              "year": 2029,
+              "new_permits": 39.5,
+              "new_minpaku": 38.2,
+              "new_total": 77.7,
+              "cumulative": 1249
+            },
+            {
+              "year": 2030,
+              "new_permits": 39.5,
+              "new_minpaku": 38.2,
+              "new_total": 77.7,
+              "cumulative": 1327
+            },
+            {
+              "year": 2031,
+              "new_permits": 39.5,
+              "new_minpaku": 38.2,
+              "new_total": 77.7,
+              "cumulative": 1404
+            }
+          ]
+        },
+        "西京区": {
+          "name_en": "Nishikyo",
+          "baseline_total": 40,
+          "projected_2031": 46,
+          "change_pct": 15.6,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 41
+            },
+            {
+              "year": 2028,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 42
+            },
+            {
+              "year": 2029,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 44
+            },
+            {
+              "year": 2030,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 45
+            },
+            {
+              "year": 2031,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 46
+            }
+          ]
+        }
+      }
+    },
+    "tourism_corridor": {
+      "description": "20% growth boost in station-adjacent wards",
+      "short": "Tourism corridor",
+      "city_2031_total": 6709,
+      "city_baseline": 4855,
+      "city_change_pct": 38.2,
+      "wards": {
+        "上京区": {
+          "name_en": "Kamigyo",
+          "baseline_total": 372,
+          "projected_2031": 481,
+          "change_pct": 29.2,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 8.8,
+              "new_minpaku": 13.0,
+              "new_total": 21.8,
+              "cumulative": 394
+            },
+            {
+              "year": 2028,
+              "new_permits": 8.8,
+              "new_minpaku": 13.0,
+              "new_total": 21.8,
+              "cumulative": 416
+            },
+            {
+              "year": 2029,
+              "new_permits": 8.8,
+              "new_minpaku": 13.0,
+              "new_total": 21.8,
+              "cumulative": 437
+            },
+            {
+              "year": 2030,
+              "new_permits": 8.8,
+              "new_minpaku": 13.0,
+              "new_total": 21.8,
+              "cumulative": 459
+            },
+            {
+              "year": 2031,
+              "new_permits": 8.8,
+              "new_minpaku": 13.0,
+              "new_total": 21.8,
+              "cumulative": 481
+            }
+          ]
+        },
+        "下京区": {
+          "name_en": "Shimogyo",
+          "baseline_total": 1097,
+          "projected_2031": 1531,
+          "change_pct": 39.5,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 52.2,
+              "new_minpaku": 34.5,
+              "new_total": 86.7,
+              "cumulative": 1184
+            },
+            {
+              "year": 2028,
+              "new_permits": 52.2,
+              "new_minpaku": 34.5,
+              "new_total": 86.7,
+              "cumulative": 1270
+            },
+            {
+              "year": 2029,
+              "new_permits": 52.2,
+              "new_minpaku": 34.5,
+              "new_total": 86.7,
+              "cumulative": 1357
+            },
+            {
+              "year": 2030,
+              "new_permits": 52.2,
+              "new_minpaku": 34.5,
+              "new_total": 86.7,
+              "cumulative": 1444
+            },
+            {
+              "year": 2031,
+              "new_permits": 52.2,
+              "new_minpaku": 34.5,
+              "new_total": 86.7,
+              "cumulative": 1531
+            }
+          ]
+        },
+        "中京区": {
+          "name_en": "Nakagyo",
+          "baseline_total": 700,
+          "projected_2031": 948,
+          "change_pct": 35.4,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 31.5,
+              "new_minpaku": 18.0,
+              "new_total": 49.5,
+              "cumulative": 750
+            },
+            {
+              "year": 2028,
+              "new_permits": 31.5,
+              "new_minpaku": 18.0,
+              "new_total": 49.5,
+              "cumulative": 799
+            },
+            {
+              "year": 2029,
+              "new_permits": 31.5,
+              "new_minpaku": 18.0,
+              "new_total": 49.5,
+              "cumulative": 848
+            },
+            {
+              "year": 2030,
+              "new_permits": 31.5,
+              "new_minpaku": 18.0,
+              "new_total": 49.5,
+              "cumulative": 898
+            },
+            {
+              "year": 2031,
+              "new_permits": 31.5,
+              "new_minpaku": 18.0,
+              "new_total": 49.5,
+              "cumulative": 948
+            }
+          ]
+        },
+        "伏見区": {
+          "name_en": "Fushimi",
+          "baseline_total": 260,
+          "projected_2031": 398,
+          "change_pct": 53.1,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 10.2,
+              "new_minpaku": 17.4,
+              "new_total": 27.6,
+              "cumulative": 288
+            },
+            {
+              "year": 2028,
+              "new_permits": 10.2,
+              "new_minpaku": 17.4,
+              "new_total": 27.6,
+              "cumulative": 315
+            },
+            {
+              "year": 2029,
+              "new_permits": 10.2,
+              "new_minpaku": 17.4,
+              "new_total": 27.6,
+              "cumulative": 343
+            },
+            {
+              "year": 2030,
+              "new_permits": 10.2,
+              "new_minpaku": 17.4,
+              "new_total": 27.6,
+              "cumulative": 370
+            },
+            {
+              "year": 2031,
+              "new_permits": 10.2,
+              "new_minpaku": 17.4,
+              "new_total": 27.6,
+              "cumulative": 398
+            }
+          ]
+        },
+        "北区": {
+          "name_en": "Kita",
+          "baseline_total": 167,
+          "projected_2031": 206,
+          "change_pct": 23.2,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 2.0,
+              "new_minpaku": 5.8,
+              "new_total": 7.8,
+              "cumulative": 175
+            },
+            {
+              "year": 2028,
+              "new_permits": 2.0,
+              "new_minpaku": 5.8,
+              "new_total": 7.8,
+              "cumulative": 182
+            },
+            {
+              "year": 2029,
+              "new_permits": 2.0,
+              "new_minpaku": 5.8,
+              "new_total": 7.8,
+              "cumulative": 190
+            },
+            {
+              "year": 2030,
+              "new_permits": 2.0,
+              "new_minpaku": 5.8,
+              "new_total": 7.8,
+              "cumulative": 198
+            },
+            {
+              "year": 2031,
+              "new_permits": 2.0,
+              "new_minpaku": 5.8,
+              "new_total": 7.8,
+              "cumulative": 206
+            }
+          ]
+        },
+        "南区": {
+          "name_en": "Minami",
+          "baseline_total": 688,
+          "projected_2031": 1027,
+          "change_pct": 49.3,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 39.9,
+              "new_minpaku": 27.9,
+              "new_total": 67.8,
+              "cumulative": 756
+            },
+            {
+              "year": 2028,
+              "new_permits": 39.9,
+              "new_minpaku": 27.9,
+              "new_total": 67.8,
+              "cumulative": 824
+            },
+            {
+              "year": 2029,
+              "new_permits": 39.9,
+              "new_minpaku": 27.9,
+              "new_total": 67.8,
+              "cumulative": 891
+            },
+            {
+              "year": 2030,
+              "new_permits": 39.9,
+              "new_minpaku": 27.9,
+              "new_total": 67.8,
+              "cumulative": 959
+            },
+            {
+              "year": 2031,
+              "new_permits": 39.9,
+              "new_minpaku": 27.9,
+              "new_total": 67.8,
+              "cumulative": 1027
+            }
+          ]
+        },
+        "右京区": {
+          "name_en": "Ukyo",
+          "baseline_total": 208,
+          "projected_2031": 268,
+          "change_pct": 28.8,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 220
+            },
+            {
+              "year": 2028,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 232
+            },
+            {
+              "year": 2029,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 244
+            },
+            {
+              "year": 2030,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 256
+            },
+            {
+              "year": 2031,
+              "new_permits": 2.0,
+              "new_minpaku": 10.0,
+              "new_total": 12.0,
+              "cumulative": 268
+            }
+          ]
+        },
+        "山科区": {
+          "name_en": "Yamashina",
+          "baseline_total": 40,
+          "projected_2031": 48,
+          "change_pct": 18.8,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 42
+            },
+            {
+              "year": 2028,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 43
+            },
+            {
+              "year": 2029,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 44
+            },
+            {
+              "year": 2030,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 46
+            },
+            {
+              "year": 2031,
+              "new_permits": 0.5,
+              "new_minpaku": 1.0,
+              "new_total": 1.5,
+              "cumulative": 48
+            }
+          ]
+        },
+        "左京区": {
+          "name_en": "Sakyo",
+          "baseline_total": 267,
+          "projected_2031": 326,
+          "change_pct": 22.0,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 3.2,
+              "new_minpaku": 8.5,
+              "new_total": 11.8,
+              "cumulative": 279
+            },
+            {
+              "year": 2028,
+              "new_permits": 3.2,
+              "new_minpaku": 8.5,
+              "new_total": 11.8,
+              "cumulative": 290
+            },
+            {
+              "year": 2029,
+              "new_permits": 3.2,
+              "new_minpaku": 8.5,
+              "new_total": 11.8,
+              "cumulative": 302
+            },
+            {
+              "year": 2030,
+              "new_permits": 3.2,
+              "new_minpaku": 8.5,
+              "new_total": 11.8,
+              "cumulative": 314
+            },
+            {
+              "year": 2031,
+              "new_permits": 3.2,
+              "new_minpaku": 8.5,
+              "new_total": 11.8,
+              "cumulative": 326
+            }
+          ]
+        },
+        "東山区": {
+          "name_en": "Higashiyama",
+          "baseline_total": 1016,
+          "projected_2031": 1430,
+          "change_pct": 40.7,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 39.5,
+              "new_minpaku": 43.2,
+              "new_total": 82.8,
+              "cumulative": 1099
+            },
+            {
+              "year": 2028,
+              "new_permits": 39.5,
+              "new_minpaku": 43.2,
+              "new_total": 82.8,
+              "cumulative": 1182
+            },
+            {
+              "year": 2029,
+              "new_permits": 39.5,
+              "new_minpaku": 43.2,
+              "new_total": 82.8,
+              "cumulative": 1264
+            },
+            {
+              "year": 2030,
+              "new_permits": 39.5,
+              "new_minpaku": 43.2,
+              "new_total": 82.8,
+              "cumulative": 1347
+            },
+            {
+              "year": 2031,
+              "new_permits": 39.5,
+              "new_minpaku": 43.2,
+              "new_total": 82.8,
+              "cumulative": 1430
+            }
+          ]
+        },
+        "西京区": {
+          "name_en": "Nishikyo",
+          "baseline_total": 40,
+          "projected_2031": 46,
+          "change_pct": 15.6,
+          "yearly": [
+            {
+              "year": 2027,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 41
+            },
+            {
+              "year": 2028,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 42
+            },
+            {
+              "year": 2029,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 44
+            },
+            {
+              "year": 2030,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 45
+            },
+            {
+              "year": 2031,
+              "new_permits": 0.2,
+              "new_minpaku": 1.0,
+              "new_total": 1.2,
+              "cumulative": 46
+            }
+          ]
+        }
+      }
+    }
+  },
+  "comparison": {
+    "totals_2031": {
+      "baseline": 6514,
+      "scenic_restrict": 6230,
+      "stacking_cap": 6443,
+      "tourism_corridor": 6709
+    },
+    "change_pct": {
+      "baseline": 34.2,
+      "scenic_restrict": 28.3,
+      "stacking_cap": 32.7,
+      "tourism_corridor": 38.2
+    },
+    "friction_pct": {
+      "baseline": 16.7,
+      "scenic_restrict": 0.0,
+      "stacking_cap": 15.9,
+      "tourism_corridor": 15.0
+    }
+  }
+}

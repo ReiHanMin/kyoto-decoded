@@ -1,0 +1,244 @@
+{
+  "version": "1.0",
+  "methodology": {
+    "future_supply_pressure_score": "combines construction starts index, municipal approvals/zoning, growth trajectory",
+    "saturation_forecast_index": "demand signal versus projected supply pressure",
+    "regulatory_tightening_probability": "heuristic from friction, risk concentration, occupancy pressure, and zoning activity",
+    "warning": "Heuristic model; avoid overfitting and treat as early-warning intelligence."
+  },
+  "uncertainty_and_lag": {
+    "expected_reporting_lag_months": "1-3",
+    "zoning_standardization_note": "Japanese zoning categories are normalized heuristically and should be reviewed.",
+    "confidence_policy": "ward-level confidence lowered when municipal/reins are proxy-derived."
+  },
+  "generated_at": "2026-02-17T21:54:25",
+  "reference_periods": {
+    "construction_pipeline_period": null,
+    "demand_signal_period": "2025-12"
+  },
+  "city": {
+    "future_supply_pressure_score": 0.3895,
+    "saturation_forecast_index": 0.5406,
+    "regulatory_tightening_probability": 0.3129
+  },
+  "wards": {
+    "上京区": {
+      "future_supply_pressure_score": 0.362,
+      "saturation_forecast_index": 0.5208,
+      "regulatory_tightening_probability": 0.3963,
+      "confidence": "low",
+      "inputs": {
+        "pipeline_idx_city": 0.5,
+        "demand_signal_city": 0.1789,
+        "ward_growth_ratio": 0.46,
+        "ward_friction": 0.263,
+        "ward_mean_risk": 0.635,
+        "ward_high_risk_share": 0.396,
+        "municipal_entries_scaled": 0.0,
+        "zoning_updates_scaled": 0.0,
+        "investor_sentiment_proxy": 0.4757,
+        "adr_estimate": 15616.0,
+        "composite_score": 0.606
+      }
+    },
+    "下京区": {
+      "future_supply_pressure_score": 0.414,
+      "saturation_forecast_index": 0.7252,
+      "regulatory_tightening_probability": 0.3465,
+      "confidence": "low",
+      "inputs": {
+        "pipeline_idx_city": 0.5,
+        "demand_signal_city": 0.1789,
+        "ward_growth_ratio": 0.72,
+        "ward_friction": 0.093,
+        "ward_mean_risk": 0.603,
+        "ward_high_risk_share": 0.288,
+        "municipal_entries_scaled": 0.0,
+        "zoning_updates_scaled": 0.0,
+        "investor_sentiment_proxy": 0.5244,
+        "adr_estimate": 17536.0,
+        "composite_score": 0.733
+      }
+    },
+    "中京区": {
+      "future_supply_pressure_score": 0.396,
+      "saturation_forecast_index": 0.6144,
+      "regulatory_tightening_probability": 0.2516,
+      "confidence": "low",
+      "inputs": {
+        "pipeline_idx_city": 0.5,
+        "demand_signal_city": 0.1789,
+        "ward_growth_ratio": 0.63,
+        "ward_friction": 0.033,
+        "ward_mean_risk": 0.537,
+        "ward_high_risk_share": 0.068,
+        "municipal_entries_scaled": 0.0,
+        "zoning_updates_scaled": 0.0,
+        "investor_sentiment_proxy": 0.5546,
+        "adr_estimate": 17424.0,
+        "composite_score": 0.456
+      }
+    },
+    "伏見区": {
+      "future_supply_pressure_score": 0.598,
+      "saturation_forecast_index": 0.5984,
+      "regulatory_tightening_probability": 0.2589,
+      "confidence": "low",
+      "inputs": {
+        "pipeline_idx_city": 0.5,
+        "demand_signal_city": 0.1789,
+        "ward_growth_ratio": 0.74,
+        "ward_friction": 0.012,
+        "ward_mean_risk": 0.527,
+        "ward_high_risk_share": 0.149,
+        "municipal_entries_scaled": 1.0,
+        "zoning_updates_scaled": 0.0,
+        "investor_sentiment_proxy": 0.6808,
+        "adr_estimate": 14998.0,
+        "composite_score": 0.334
+      }
+    },
+    "北区": {
+      "future_supply_pressure_score": 0.33,
+      "saturation_forecast_index": 0.438,
+      "regulatory_tightening_probability": 0.3732,
+      "confidence": "low",
+      "inputs": {
+        "pipeline_idx_city": 0.5,
+        "demand_signal_city": 0.1789,
+        "ward_growth_ratio": 0.3,
+        "ward_friction": 0.275,
+        "ward_mean_risk": 0.591,
+        "ward_high_risk_share": 0.367,
+        "municipal_entries_scaled": 0.0,
+        "zoning_updates_scaled": 0.0,
+        "investor_sentiment_proxy": 0.4819,
+        "adr_estimate": 15673.0,
+        "composite_score": 0.47
+      }
+    },
+    "南区": {
+      "future_supply_pressure_score": 0.442,
+      "saturation_forecast_index": 0.6771,
+      "regulatory_tightening_probability": 0.4626,
+      "confidence": "low",
+      "inputs": {
+        "pipeline_idx_city": 0.5,
+        "demand_signal_city": 0.1789,
+        "ward_growth_ratio": 0.86,
+        "ward_friction": 0.266,
+        "ward_mean_risk": 0.677,
+        "ward_high_risk_share": 0.552,
+        "municipal_entries_scaled": 0.0,
+        "zoning_updates_scaled": 0.0,
+        "investor_sentiment_proxy": 0.5257,
+        "adr_estimate": 12994.0,
+        "composite_score": 0.707
+      }
+    },
+    "右京区": {
+      "future_supply_pressure_score": 0.354,
+      "saturation_forecast_index": 0.4552,
+      "regulatory_tightening_probability": 0.183,
+      "confidence": "low",
+      "inputs": {
+        "pipeline_idx_city": 0.5,
+        "demand_signal_city": 0.1789,
+        "ward_growth_ratio": 0.42,
+        "ward_friction": 0.0,
+        "ward_mean_risk": 0.427,
+        "ward_high_risk_share": 0.0,
+        "municipal_entries_scaled": 0.0,
+        "zoning_updates_scaled": 0.0,
+        "investor_sentiment_proxy": 0.6036,
+        "adr_estimate": 16421.0,
+        "composite_score": 0.273
+      }
+    },
+    "山科区": {
+      "future_supply_pressure_score": 0.303,
+      "saturation_forecast_index": 0.3768,
+      "regulatory_tightening_probability": 0.1666,
+      "confidence": "low",
+      "inputs": {
+        "pipeline_idx_city": 0.5,
+        "demand_signal_city": 0.1789,
+        "ward_growth_ratio": 0.18,
+        "ward_friction": 0.0,
+        "ward_mean_risk": 0.401,
+        "ward_high_risk_share": 0.0,
+        "municipal_entries_scaled": 0.0,
+        "zoning_updates_scaled": 0.0,
+        "investor_sentiment_proxy": 0.5822,
+        "adr_estimate": 15934.0,
+        "composite_score": 0.125
+      }
+    },
+    "左京区": {
+      "future_supply_pressure_score": 0.354,
+      "saturation_forecast_index": 0.4712,
+      "regulatory_tightening_probability": 0.3589,
+      "confidence": "low",
+      "inputs": {
+        "pipeline_idx_city": 0.5,
+        "demand_signal_city": 0.1789,
+        "ward_growth_ratio": 0.42,
+        "ward_friction": 0.345,
+        "ward_mean_risk": 0.547,
+        "ward_high_risk_share": 0.22,
+        "municipal_entries_scaled": 0.0,
+        "zoning_updates_scaled": 0.0,
+        "investor_sentiment_proxy": 0.4981,
+        "adr_estimate": 15935.0,
+        "composite_score": 0.493
+      }
+    },
+    "東山区": {
+      "future_supply_pressure_score": 0.444,
+      "saturation_forecast_index": 0.695,
+      "regulatory_tightening_probability": 0.4645,
+      "confidence": "low",
+      "inputs": {
+        "pipeline_idx_city": 0.5,
+        "demand_signal_city": 0.1789,
+        "ward_growth_ratio": 0.87,
+        "ward_friction": 0.259,
+        "ward_mean_risk": 0.688,
+        "ward_high_risk_share": 0.549,
+        "municipal_entries_scaled": 0.0,
+        "zoning_updates_scaled": 0.0,
+        "investor_sentiment_proxy": 0.5452,
+        "adr_estimate": 20277.0,
+        "composite_score": 0.885
+      }
+    },
+    "西京区": {
+      "future_supply_pressure_score": 0.287,
+      "saturation_forecast_index": 0.374,
+      "regulatory_tightening_probability": 0.18,
+      "confidence": "low",
+      "inputs": {
+        "pipeline_idx_city": 0.5,
+        "demand_signal_city": 0.1789,
+        "ward_growth_ratio": 0.14,
+        "ward_friction": 0.0,
+        "ward_mean_risk": 0.419,
+        "ward_high_risk_share": 0.048,
+        "municipal_entries_scaled": 0.0,
+        "zoning_updates_scaled": 0.0,
+        "investor_sentiment_proxy": 0.5409,
+        "adr_estimate": 16503.0,
+        "composite_score": 0.009
+      }
+    }
+  },
+  "map_layers": {
+    "future_construction_hotspots": [],
+    "demand_pressure_zones": [
+      "下京区",
+      "南区",
+      "東山区"
+    ],
+    "regulatory_friction_areas": []
+  }
+}

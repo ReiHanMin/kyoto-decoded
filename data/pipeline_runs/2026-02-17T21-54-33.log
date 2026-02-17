@@ -1,0 +1,37 @@
+21:54:33  ======================================================================
+21:54:33  KYOTO DECODED — AUTOMATED PIPELINE
+21:54:33  ======================================================================
+21:54:33    Run ID:    2026-02-17T21-54-33
+21:54:33    Log file:  C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\pipeline_runs\2026-02-17T21-54-33.log
+21:54:33    Mode:      DRY RUN
+21:54:33  
+  Pipeline: 26 steps
+21:54:33    ──────────────────────────────────────────────────────────────────
+21:54:33    [ 1/26] fetch_hotel_permits            WOULD RUN (fetch always runs)
+21:54:33    [ 2/26] fetch_hotels                   WOULD RUN (fetch always runs)
+21:54:33    [ 3/26] fetch_tourism_pois             WOULD RUN (fetch always runs)
+21:54:33    [ 4/26] fetch_rakuten_prices           WOULD RUN (fetch always runs)
+21:54:33    [ 5/26] fetch_mlit_occupancy           WOULD RUN (fetch always runs)
+21:54:33    [ 6/26] fetch_mlit_building_starts     WOULD RUN (fetch always runs)
+21:54:33    [ 7/26] fetch_tourism_capacity_indicators WOULD RUN (fetch always runs)
+21:54:33    [ 8/26] fetch_municipal_planning_feed  WOULD RUN (fetch always runs)
+21:54:33    [ 9/26] fetch_reins_market_proxy       WOULD RUN (fetch always runs)
+21:54:33    [10/26] parse_hotel_permits            SKIPPED (outputs up to date)
+21:54:33    [11/26] geocode_hotel_permits          SKIPPED (outputs up to date)
+21:54:33    [12/26] enrich_hotels                  SKIPPED (outputs up to date)
+21:54:33    [13/26] enrich_hotel_permits           SKIPPED (outputs up to date)
+21:54:33    [14/26] compare_accommodation          SKIPPED (outputs up to date)
+21:54:33    [15/26] analyze_stacking               SKIPPED (outputs up to date)
+21:54:33    [16/26] analyze_hotel_permits          SKIPPED (outputs up to date)
+21:54:33    [17/26] compute_signals                SKIPPED (outputs up to date)
+21:54:33    [18/26] compute_risk_scores            SKIPPED (outputs up to date)
+21:54:33    [19/26] compute_spatial_interaction    SKIPPED (outputs up to date)
+21:54:33    [20/26] simulate_scenarios             SKIPPED (outputs up to date)
+21:54:33    [21/26] create_ward_boundaries         SKIPPED (outputs up to date)
+21:54:33    [22/26] cross_validate                 SKIPPED (outputs up to date)
+21:54:33    [23/26] build_demand_model             SKIPPED (outputs up to date)
+21:54:33    [24/26] build_revpar_model             SKIPPED (outputs up to date)
+21:54:33    [25/26] build_construction_pipeline_index WOULD RUN (input newer: mlit_building_starts_raw.json)
+21:54:33    [26/26] build_predictive_intelligence_feed SKIPPED (outputs up to date)
+21:54:33  
+  Dry run complete. No changes made.

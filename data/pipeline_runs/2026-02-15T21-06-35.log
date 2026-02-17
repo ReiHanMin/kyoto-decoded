@@ -1,0 +1,14 @@
+21:06:35  ======================================================================
+21:06:35  KYOTO DECODED — AUTOMATED PIPELINE
+21:06:35  ======================================================================
+21:06:35    Run ID:    2026-02-15T21-06-35
+21:06:35    Log file:  C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\pipeline_runs\2026-02-15T21-06-35.log
+21:06:35    Mode:      DRY RUN
+21:06:35    Stage filter: model
+21:06:35  
+  Pipeline: 2 steps
+21:06:35    ──────────────────────────────────────────────────────────────────
+21:06:35    [ 1/2] build_demand_model             SKIPPED (outputs up to date)
+21:06:35    [ 2/2] build_revpar_model             SKIPPED (outputs up to date)
+21:06:35  
+  Dry run complete. No changes made.

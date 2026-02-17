@@ -1,0 +1,413 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-02-17T21:54:07",
+  "methodology": {
+    "demand_signal_formula": "0.45*occupancy_score + 0.30*adr_trend_score + 0.25*visitor_growth_score",
+    "occupancy_score": "occupancy_pct / 100",
+    "adr_trend_score": "clamp(0,1,0.5 + mom_change)",
+    "visitor_growth_score": "clamp(0,1,0.5 + mom_growth)"
+  },
+  "source_notes": [
+    "Kyoto City Tourism indicators are approximated through available local feeds when direct API/source is unavailable.",
+    "Demand signal is intentionally conservative to avoid overfitting.",
+    "Confidence is marked per period based on field completeness."
+  ],
+  "series": [
+    {
+      "period": "2023-01",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.45,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.0,
+      "demand_signal": 0.275,
+      "confidence": "low"
+    },
+    {
+      "period": "2023-02",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 2.92,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.1536,
+      "demand_signal": 0.2366,
+      "confidence": "low"
+    },
+    {
+      "period": "2023-03",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.98,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.363,
+      "demand_signal": 0.3658,
+      "confidence": "low"
+    },
+    {
+      "period": "2023-04",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 5.76,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.4472,
+      "demand_signal": 0.3868,
+      "confidence": "low"
+    },
+    {
+      "period": "2023-05",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 5.2,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.0972,
+      "demand_signal": 0.2507,
+      "confidence": "low"
+    },
+    {
+      "period": "2023-06",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.17,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.3904,
+      "demand_signal": 0.1774,
+      "confidence": "low"
+    },
+    {
+      "period": "2023-07",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.73,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.1767,
+      "demand_signal": 0.3192,
+      "confidence": "low"
+    },
+    {
+      "period": "2023-08",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 4.67,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.252,
+      "demand_signal": 0.338,
+      "confidence": "low"
+    },
+    {
+      "period": "2023-09",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.57,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.2355,
+      "demand_signal": 0.2161,
+      "confidence": "low"
+    },
+    {
+      "period": "2023-10",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 5.28,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.479,
+      "demand_signal": 0.3947,
+      "confidence": "low"
+    },
+    {
+      "period": "2023-11",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 5.6,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.0606,
+      "demand_signal": 0.2902,
+      "confidence": "low"
+    },
+    {
+      "period": "2023-12",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.45,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.3839,
+      "demand_signal": 0.179,
+      "confidence": "low"
+    },
+    {
+      "period": "2024-01",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.69,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.0696,
+      "demand_signal": 0.2924,
+      "confidence": "low"
+    },
+    {
+      "period": "2024-02",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.13,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.1518,
+      "demand_signal": 0.2371,
+      "confidence": "low"
+    },
+    {
+      "period": "2024-03",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 4.25,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.3578,
+      "demand_signal": 0.3645,
+      "confidence": "low"
+    },
+    {
+      "period": "2024-04",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 6.17,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.4518,
+      "demand_signal": 0.3879,
+      "confidence": "low"
+    },
+    {
+      "period": "2024-05",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 5.56,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.0989,
+      "demand_signal": 0.2503,
+      "confidence": "low"
+    },
+    {
+      "period": "2024-06",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.39,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.3903,
+      "demand_signal": 0.1774,
+      "confidence": "low"
+    },
+    {
+      "period": "2024-07",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 4.0,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.1799,
+      "demand_signal": 0.32,
+      "confidence": "low"
+    },
+    {
+      "period": "2024-08",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 4.99,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.2475,
+      "demand_signal": 0.3369,
+      "confidence": "low"
+    },
+    {
+      "period": "2024-09",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.82,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.2345,
+      "demand_signal": 0.2164,
+      "confidence": "low"
+    },
+    {
+      "period": "2024-10",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 5.64,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.4764,
+      "demand_signal": 0.3941,
+      "confidence": "low"
+    },
+    {
+      "period": "2024-11",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 5.99,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.0621,
+      "demand_signal": 0.2905,
+      "confidence": "low"
+    },
+    {
+      "period": "2024-12",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.69,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.384,
+      "demand_signal": 0.179,
+      "confidence": "low"
+    },
+    {
+      "period": "2025-01",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.81,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.0325,
+      "demand_signal": 0.2831,
+      "confidence": "low"
+    },
+    {
+      "period": "2025-02",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.23,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.1522,
+      "demand_signal": 0.2369,
+      "confidence": "low"
+    },
+    {
+      "period": "2025-03",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 4.39,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.3591,
+      "demand_signal": 0.3648,
+      "confidence": "low"
+    },
+    {
+      "period": "2025-04",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 6.37,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.451,
+      "demand_signal": 0.3878,
+      "confidence": "low"
+    },
+    {
+      "period": "2025-05",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 5.74,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.0989,
+      "demand_signal": 0.2503,
+      "confidence": "low"
+    },
+    {
+      "period": "2025-06",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.5,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.3902,
+      "demand_signal": 0.1774,
+      "confidence": "low"
+    },
+    {
+      "period": "2025-07",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 4.12,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.1771,
+      "demand_signal": 0.3193,
+      "confidence": "low"
+    },
+    {
+      "period": "2025-08",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 5.16,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.2524,
+      "demand_signal": 0.3381,
+      "confidence": "low"
+    },
+    {
+      "period": "2025-09",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.94,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.2364,
+      "demand_signal": 0.2159,
+      "confidence": "low"
+    },
+    {
+      "period": "2025-10",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 5.83,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.4797,
+      "demand_signal": 0.3949,
+      "confidence": "low"
+    },
+    {
+      "period": "2025-11",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 6.19,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": 0.0617,
+      "demand_signal": 0.2904,
+      "confidence": "low"
+    },
+    {
+      "period": "2025-12",
+      "occupancy_pct": null,
+      "adr_proxy_jpy": null,
+      "visitor_proxy_m": 3.81,
+      "facility_count": 700,
+      "adr_trend_mom": 0.0,
+      "visitor_growth_mom": -0.3845,
+      "demand_signal": 0.1789,
+      "confidence": "low"
+    }
+  ]
+}

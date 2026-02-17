@@ -1,0 +1,21 @@
+{
+  "hotels_total": 700,
+  "minpaku_units": 1116,
+  "minpaku_buildings": 592,
+  "hotels_scenic_pct": 85.0,
+  "minpaku_scenic_pct": 68.3,
+  "hotels_commercial_pct": 74.3,
+  "minpaku_commercial_pct": 44.5,
+  "hotels_residential_pct": 17.9,
+  "minpaku_residential_pct": 37.2,
+  "hotels_comm_scenic_pct": 71.6,
+  "minpaku_comm_scenic_pct": 41.6,
+  "hotels_res_scenic_pct": 9.1,
+  "minpaku_res_scenic_pct": 17.8,
+  "minpaku_to_hotel_mean_m": 457,
+  "minpaku_to_hotel_median_m": 165,
+  "hotel_to_minpaku_mean_m": 192,
+  "hotel_to_minpaku_median_m": 125,
+  "minpaku_within_250m_of_hotel_pct": 63.5,
+  "hotels_within_250m_of_minpaku_pct": 79.3
+}

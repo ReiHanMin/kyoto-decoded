@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-02-17T21:54:15",
+  "status": "no_data",
+  "construction_pipeline_index": [],
+  "notes": [
+    "No MLIT monthly aggregates available.",
+    "Run fetch_mlit_building_starts.py first."
+  ]
+}

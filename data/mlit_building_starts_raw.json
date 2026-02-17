@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "fetched_at": "2026-02-17T21:54:20",
+  "source_mode": "empty",
+  "uncertainty": "high",
+  "notes": [
+    "Use ESTAT_APP_ID for automated e-Stat ingestion.",
+    "If no API is available, provide data/mlit_building_starts_source.csv.",
+    "Category normalization is heuristic and should be audited quarterly."
+  ],
+  "required_fields": [
+    "building type",
+    "floor area",
+    "construction start date",
+    "geography"
+  ],
+  "records": [],
+  "monthly_aggregates": []
+}

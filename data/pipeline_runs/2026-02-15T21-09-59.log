@@ -1,0 +1,1022 @@
+21:09:59  ======================================================================
+21:09:59  KYOTO DECODED — AUTOMATED PIPELINE
+21:09:59  ======================================================================
+21:09:59    Run ID:    2026-02-15T21-09-59
+21:09:59    Log file:  C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\pipeline_runs\2026-02-15T21-09-59.log
+21:09:59    Mode:      LIVE
+21:09:59  
+  Creating pre-run snapshot...
+21:09:59  
+  Pipeline: 18 steps
+21:09:59    ──────────────────────────────────────────────────────────────────
+21:09:59    [ 1/18] fetch_hotel_permits            RUNNING...
+21:10:02      ======================================================================
+21:10:02      FETCH HOTEL BUSINESS ACT PERMIT DATA
+21:10:02      ======================================================================
+21:10:02        Source: Kyoto City Open Data Portal (dataset 00039)
+21:10:02        Snapshot: January 2026
+21:10:02        URL: https://data.city.kyoto.lg.jp/data/20260210160013_%E3%80%90HP%E7%94%A8%E3%80%91%...
+21:10:02      
+21:10:02        Downloading...
+21:10:02        Downloaded: 3.24 MB
+21:10:02        Sheets: 22
+21:10:02      
+21:10:02        Sheet                  Rows
+21:10:02        -------------------- ------
+21:10:02        �k��                     3999
+21:10:02        Kita-ku                3984
+21:10:02        �㋞��                    4000
+21:10:02        Kamigyo-ku             3999
+21:10:02        ������                    4000
+21:10:02        Sakyo-ku               3999
+21:10:02        ������                    4000
+21:10:02        Nakagyo-ku             3999
+21:10:02        ���R��                    4000
+21:10:02        Higashiyama-ku         3999
+21:10:02        �R�ȋ�                    4000
+21:10:02        Yamashina-ku           3999
+21:10:02        ������                    4000
+21:10:02        Shimogyo-ku            3999
+21:10:02        ���                     4000
+21:10:02        Minami-ku              3999
+21:10:02        �E����                    4000
+21:10:02        Ukyo-ku                3999
+21:10:02        ������                    4000
+21:10:02        Nisikyo-ku             3999
+21:10:02        ������                    4000
+21:10:02        Fushimi-ku             3999
+21:10:02      
+21:10:02        Saved to: C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\hotel_permits_raw.xlsx
+21:10:02        OK
+21:10:02      ======================================================================
+21:10:05                                         DONE in 3.1s
+21:10:05    [ 2/18] fetch_hotels                   RUNNING...
+21:10:10      Querying Overpass API for Kyoto accommodation facilities...
+21:10:10      Received 700 elements from Overpass
+21:10:10      
+21:10:10      Converted to 700 GeoJSON features:
+21:10:10        hostel: 71
+21:10:10        hotel: 493
+21:10:10        ryokan: 14
+21:10:10        ryokan/guesthouse: 122
+21:10:10      
+21:10:10      Data completeness:
+21:10:10        Name: 636/700 (90%)
+21:10:10        English name: 247/700 (35%)
+21:10:10        Rooms: 74/700 (10%)
+21:10:10        Stars: 40/700 (5%)
+21:10:10      
+21:10:10      Written to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\hotels.geojson
+21:10:13                                         DONE in 4.2s
+21:10:13    [ 3/18] fetch_tourism_pois             RUNNING...
+21:10:24      ======================================================================
+21:10:24      FETCH TOURISM POIs FROM OVERPASS API
+21:10:24      ======================================================================
+21:10:24        Querying Overpass API...
+21:10:24        Received 6732 elements
+21:10:24      
+21:10:24        6732 unique POI features:
+21:10:24          historic: 5041
+21:10:24          temple: 903
+21:10:24          shrine: 377
+21:10:24          attraction: 151
+21:10:24          station: 133
+21:10:24          museum: 127
+21:10:24      
+21:10:24        Landmark spot-check:
+21:10:24          金閣寺: FOUND
+21:10:24          清水寺: FOUND
+21:10:24          伏見稲荷大社: FOUND
+21:10:24          京都駅: MISSING
+21:10:24      
+21:10:24        Written to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\tourism_pois.geojson
+21:10:24      ======================================================================
+21:10:24                                         DONE in 11.5s
+21:10:24    [ 4/18] parse_hotel_permits            RUNNING...
+21:10:28      ======================================================================
+21:10:28      PARSE HOTEL BUSINESS ACT PERMIT DATA
+21:10:28      ======================================================================
+21:10:28        Reading Kita-ku... 92 facilities (0 front desks excluded)
+21:10:28        Reading Kamigyo-ku... 277 facilities (0 front desks excluded)
+21:10:28        Reading Sakyo-ku... 181 facilities (0 front desks excluded)
+21:10:28        Reading Nakagyo-ku... 598 facilities (0 front desks excluded)
+21:10:28        Reading Higashiyama-ku... 784 facilities (0 front desks excluded)
+21:10:28        Reading Yamashina-ku... 25 facilities (0 front desks excluded)
+21:10:28        Reading Shimogyo-ku... 918 facilities (0 front desks excluded)
+21:10:28        Reading Minami-ku... 546 facilities (0 front desks excluded)
+21:10:28        Reading Ukyo-ku... 123 facilities (0 front desks excluded)
+21:10:28        Reading Nisikyo-ku... 31 facilities (0 front desks excluded)
+21:10:28        Reading Fushimi-ku... 178 facilities (0 front desks excluded)
+21:10:28      
+21:10:28      ======================================================================
+21:10:28      SUMMARY
+21:10:28      ======================================================================
+21:10:28        Total facilities: 3752
+21:10:28      
+21:10:28        By type:
+21:10:28          simple_lodging: 3114 (83.0%)
+21:10:28          hotel_ryokan: 638 (17.0%)
+21:10:28      
+21:10:28        By ward:
+21:10:28          下京区: 917
+21:10:28          東山区: 784
+21:10:28          中京区: 598
+21:10:28          南区: 546
+21:10:28          上京区: 277
+21:10:28          左京区: 181
+21:10:28          伏見区: 178
+21:10:28          右京区: 123
+21:10:28          北区: 92
+21:10:28          西京区: 31
+21:10:28          山科区: 25
+21:10:28      
+21:10:28        Date range: 1936 - 2026
+21:10:28      
+21:10:28        By decade:
+21:10:28          1930s: 1
+21:10:28          1940s: 9
+21:10:28          1950s: 27
+21:10:28          1960s: 33
+21:10:28          1970s: 67
+21:10:28          1980s: 78
+21:10:28          1990s: 67
+21:10:28          2000s: 107
+21:10:28          2010s: 1972
+21:10:28          2020s: 1391
+21:10:28      
+21:10:28        Saved to: C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\hotel_permits.csv
+21:10:28      ======================================================================
+21:10:28                                         DONE in 4.1s
+21:10:28    [ 5/18] geocode_hotel_permits          RUNNING...
+21:10:29      ======================================================================
+21:10:29      GEOCODE HOTEL BUSINESS ACT PERMITS
+21:10:29      ======================================================================
+21:10:29        Initializing jageocoder...
+21:10:29        Dictionary loaded.
+21:10:29        Loaded 3752 addresses from CSV
+21:10:29        Cache has 3748 previously geocoded entries
+21:10:29      
+21:10:29      ======================================================================
+21:10:29      GEOCODING RESULTS
+21:10:29      ======================================================================
+21:10:29        Total addresses: 3752
+21:10:29        Successfully geocoded: 3739 (99.7%)
+21:10:29        Failed: 13 (0.3%)
+21:10:29        From cache: 3752
+21:10:29      
+21:10:29        By geocode level:
+21:10:29          lot: 2798
+21:10:29          oaza: 441
+21:10:29          8: 354
+21:10:29          aza: 138
+21:10:29          block: 8
+21:10:29      
+21:10:29        GeoJSON features: 3739
+21:10:29        Saved to: C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\hotel_permits.geojson
+21:10:29      ======================================================================
+21:10:29                                         DONE in 0.7s
+21:10:29    [ 6/18] enrich_hotels                  RUNNING...
+21:10:31      Loaded 700 hotels, 36 scenic polygons, 1167 zoning polygons
+21:10:31      Scenic district: 595/700 (85%)
+21:10:31      
+21:10:31      Zoning distribution:
+21:10:31        commercial: 520 (74%)
+21:10:31        residential: 125 (17%)
+21:10:31        industrial: 38 (5%)
+21:10:31        other: 16 (2%)
+21:10:31        quasi-residential: 1 (0%)
+21:10:31      
+21:10:31      Written 700 enriched features to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\hotels_enriched.geojson
+21:10:31      
+21:10:31      By accommodation type:
+21:10:31        hostel: 71 total, 85% scenic, 70% commercial
+21:10:31        hotel: 493 total, 85% scenic, 79% commercial
+21:10:31        ryokan: 14 total, 100% scenic, 93% commercial
+21:10:31        ryokan/guesthouse: 122 total, 84% scenic, 55% commercial
+21:10:31                                         DONE in 2.1s
+21:10:31    [ 7/18] enrich_hotel_permits           RUNNING...
+21:10:32      Loaded 3739 permits, 36 scenic polygons, 1167 zoning polygons
+21:10:32      Scenic district: 3013/3739 (80%)
+21:10:32      
+21:10:32      Zoning distribution:
+21:10:32        commercial: 2125 (56%)
+21:10:32        residential: 988 (26%)
+21:10:32        industrial: 543 (14%)
+21:10:32        other: 83 (2%)
+21:10:32      
+21:10:32      Written 3739 enriched features to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\hotel_permits_enriched.geojson
+21:10:32      
+21:10:32      By accommodation type:
+21:10:32        hotel_ryokan: 635 total, 77% scenic, 69% commercial, 15% residential
+21:10:32        simple_lodging: 3104 total, 81% scenic, 54% commercial, 29% residential
+21:10:32                                         DONE in 1.2s
+21:10:32    [ 8/18] compare_accommodation          RUNNING...
+21:10:33      ======================================================================
+21:10:33      COMPARATIVE ANALYSIS: Hotels/Ryokan vs Minpaku
+21:10:33      ======================================================================
+21:10:33      
+21:10:33      Dataset sizes:
+21:10:33        Hotels/Ryokan/Hostels: 700
+21:10:33        Minpaku units: 1116
+21:10:33        Minpaku buildings: 592
+21:10:33      
+21:10:33      ======================================================================
+21:10:33      A. SCENIC ZONE COMPARISON
+21:10:33      ======================================================================
+21:10:33      
+21:10:33        Hotels in scenic zones:    595/700 (85.0%)
+21:10:33        Minpaku units in scenic:   762/1116 (68.3%)
+21:10:33        Minpaku bldgs in scenic:   361/592 (61.0%)
+21:10:33        Gap: Hotels are +16.7pp more scenic-concentrated
+21:10:33      
+21:10:33        By scenic district type:
+21:10:33        Type                             Hotels  Minpaku
+21:10:33        ------------------------------ -------- --------
+21:10:33        �R�낭�^���ϒn��                              6       23
+21:10:33        �R���ݔw�i�^���ϒn��                           10       27
+21:10:33        �ݕӌ^���ϒn��                              25       30
+21:10:33        �s�X�n�^���ό`���n��                           58      122
+21:10:33        ���s�X�n�^���ϒn��                           256      324
+21:10:33        ���j��Y�^���ϒn��                            82      124
+21:10:33        �����^���ϒn��                              67       32
+21:10:33        �����^���ό`���n��                            91       80
+21:10:33      
+21:10:33      ======================================================================
+21:10:33      B. ZONING COMPARISON
+21:10:33      ======================================================================
+21:10:33      
+21:10:33        Zone class             Hotels    H %  Minpaku    M %
+21:10:33        -------------------- -------- ------ -------- ------
+21:10:33        commercial                520  74.3%      497  44.5%
+21:10:33        residential               125  17.9%      415  37.2%
+21:10:33        industrial                 38   5.4%      174  15.6%
+21:10:33        quasi-residential           1   0.1%        0   0.0%
+21:10:33        other                      16   2.3%       30   2.7%
+21:10:33      
+21:10:33        Commercial + Scenic (sweet spot):
+21:10:33          Hotels:  501/700 (71.6%)
+21:10:33          Minpaku: 464/1116 (41.6%)
+21:10:33      
+21:10:33        Residential + Scenic (friction zone):
+21:10:33          Hotels:  64/700 (9.1%)
+21:10:33          Minpaku: 199/1116 (17.8%)
+21:10:33      
+21:10:33      ======================================================================
+21:10:33      C. PROXIMITY ANALYSIS
+21:10:33      ======================================================================
+21:10:33      
+21:10:33        Computing nearest-hotel distances for each minpaku building...
+21:10:33      
+21:10:33        Minpaku �� nearest hotel distance:
+21:10:33          Mean:   457 m
+21:10:33          Median: 165 m
+21:10:33          P25:    76 m
+21:10:33          P75:    408 m
+21:10:33          P90:    768 m
+21:10:33          Max:    14983 m
+21:10:33          Within 100m: 192/592 (32.4%)
+21:10:33          Within 250m: 376/592 (63.5%)
+21:10:33          Within 500m: 477/592 (80.6%)
+21:10:33          Within 1000m: 552/592 (93.2%)
+21:10:33      
+21:10:33        Computing nearest-minpaku distances for each hotel...
+21:10:33      
+21:10:33        Hotel �� nearest minpaku distance:
+21:10:33          Mean:   192 m
+21:10:33          Median: 125 m
+21:10:33          P25:    65 m
+21:10:33          P75:    215 m
+21:10:33          P90:    364 m
+21:10:33          Max:    3433 m
+21:10:33          Within 100m: 281/700 (40.1%)
+21:10:33          Within 250m: 555/700 (79.3%)
+21:10:33          Within 500m: 678/700 (96.9%)
+21:10:33          Within 1000m: 690/700 (98.6%)
+21:10:33      
+21:10:33      ======================================================================
+21:10:33      D. WARD-LEVEL DENSITY
+21:10:33      ======================================================================
+21:10:33      
+21:10:33        Ward           Hotels  Minpaku    Bldgs  Ratio M/H
+21:10:33        ------------ -------- -------- -------- ----------
+21:10:33        �㋞��                 2       95       43       47.5
+21:10:33        ������                29      180       68        6.2
+21:10:33        ������                18      102       68        5.7
+21:10:33        ������                 1       82       53       82.0
+21:10:33        �k��                  2       75       45       37.5
+21:10:33        ���                 10      142       94       14.2
+21:10:33        �E����                 2       94       52       47.0
+21:10:33        �R�ȋ�                 0       15       15        inf
+21:10:33        ������                 6       90       61       15.0
+21:10:33        ���R��                23      232       85       10.1
+21:10:33        ������                 2        9        8        4.5
+21:10:33      
+21:10:33      ======================================================================
+21:10:33      E. ACCOMMODATION TYPE BREAKDOWN
+21:10:33      ======================================================================
+21:10:33      
+21:10:33        Type                  Count  Scenic%  Commercial%  Residential%
+21:10:33        -------------------- ------ -------- ------------ -------------
+21:10:33        hostel                   71    84.5%        70.4%         16.9%
+21:10:33        hotel                   493    85.0%        79.1%         15.0%
+21:10:33        ryokan                   14   100.0%        92.9%          7.1%
+21:10:33        ryokan/guesthouse       122    83.6%        54.9%         31.1%
+21:10:33        MINPAKU                1116    68.3%        44.5%         37.2%
+21:10:33      
+21:10:33      
+21:10:33      Stats saved to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\comparison_stats.json
+21:10:33      ======================================================================
+21:10:33      STDERR: C:\Users\liban\OneDrive\Documents\kyoto_decoded\scripts\compare_accommodation.py:128: DeprecationWarning: The 'unary_union' attribute is deprecated, use the 'union_all()' method instead.
+21:10:33      STDERR:   hotel_union = hotels_m.geometry.unary_union
+21:10:33      STDERR: C:\Users\liban\OneDrive\Documents\kyoto_decoded\scripts\compare_accommodation.py:152: DeprecationWarning: The 'unary_union' attribute is deprecated, use the 'union_all()' method instead.
+21:10:33      STDERR:   minpaku_union = buildings_m.geometry.unary_union
+21:10:33                                         DONE in 0.7s
+21:10:33    [ 9/18] analyze_stacking               RUNNING...
+21:10:34      ======================================================================
+21:10:34      STACKING ANALYSIS & PSEUDO-HOTEL IDENTIFICATION
+21:10:34      ======================================================================
+21:10:34      
+21:10:34      ======================================================================
+21:10:34      A. STACKING DISTRIBUTION
+21:10:34      ======================================================================
+21:10:34      
+21:10:34        Category         Buildings    Units  Unit share
+21:10:34        --------------- ---------- -------- -----------
+21:10:34        1 unit                 464      464       41.6%
+21:10:34        2 units                 47       94        8.4%
+21:10:34        3-5 units               49      186       16.7%
+21:10:34        6-10 units              19      140       12.5%
+21:10:34        11-20 units             10      138       12.4%
+21:10:34        20+ units                3       94        8.4%
+21:10:34      
+21:10:34        Stacking (3+ units) by zone class:
+21:10:34        Zone class            Buildings    Units  Avg units
+21:10:34        -------------------- ---------- -------- ----------
+21:10:34        commercial                   49      343        7.0
+21:10:34        residential                  23      149        6.5
+21:10:34        industrial                    8       63        7.9
+21:10:34        other                         1        3        3.0
+21:10:34      
+21:10:34        Stacking (3+) in scenic zones: 59/81 (72.8%)
+21:10:34      
+21:10:34        Stacking (3+) by ward:
+21:10:34        Ward           3+ bldgs  Total units  Avg units
+21:10:34        ------------ ---------- ------------ ----------
+21:10:34        �㋞��                   7           55        7.9
+21:10:34        ������                  19          125        6.6
+21:10:34        ������                   5           33        6.6
+21:10:34        ������                   8           35        4.4
+21:10:34        �k��                    4           34        8.5
+21:10:34        ���                    5           45        9.0
+21:10:34        �E����                   8           46        5.8
+21:10:34        ������                   5           25        5.0
+21:10:34        ���R��                  20          160        8.0
+21:10:34      
+21:10:34      ======================================================================
+21:10:34      B. STACKING BUILDING PROXIMITY TO HOTELS
+21:10:34      ======================================================================
+21:10:34      
+21:10:34        Computing distances...
+21:10:34      
+21:10:34        Tier             Count  Mean dist  Median dist  Within 250m
+21:10:34        --------------- ------ ---------- ------------ ------------
+21:10:34        1 unit             464       502m         184m       59.7%
+21:10:34        2 units             47       211m         133m       76.6%
+21:10:34        3-5 units           49       385m         106m       81.6%
+21:10:34        6-10 units          19       319m         103m       73.7%
+21:10:34        10+ units           15       210m         121m       73.3%
+21:10:34        20+ units            3       187m         163m       66.7%
+21:10:34      
+21:10:34      ======================================================================
+21:10:34      C. PSEUDO-HOTEL BUILDINGS
+21:10:34      ======================================================================
+21:10:34        Definition: >=5 units AND commercial zone AND scenic district
+21:10:34      
+21:10:34        Pseudo-hotels found: 24
+21:10:34        Total units in pseudo-hotels: 252
+21:10:34        Share of all units: 22.6%
+21:10:34        Share of all buildings: 4.1%
+21:10:34      
+21:10:34        Units  Ward          Dist to hotel  Address
+21:10:34        -----  ------------ --------------  ----------------------------------------
+21:10:34           44  ���R��                     22m  ���s�{���s�s���R�扺�͌��ʔ��Ⓓ���O���鉺�͌����S�W�V�Ԓn�A�S�W�W�Ԓn�P�A�S�W�W�Ԓn�Q�A�T�S�Q�Ԓn�@
+21:10:34           27  �㋞��                    377m  ���s�{���s�s�㋞��V��ˌ����Q�W�T�Ԓn�P�Q�P
+21:10:34           18  ������                     45m  ���s�{���s�s�����搼���ؒʉԉ�������䒬�X�S�Ԓn���s�w�g������ �h�� �j�������� �Q�O�Q����
+21:10:34           14  ������                     23m  ���s�{���s�s�����搼�؉����ʌ܏�����싞�ɒ��V�T�Ԓn�A�V�T�Ԓn�P�@�A�[�o��������@�Q�O�P
+21:10:34           14  ���R��                     24m  ���s�{���s�s���R��L���ʏ������l���ڔ����咬�S�S�Ԓn�S�Q�݂₱�����P�O�P����
+21:10:34           12  ������                     59m  ���s�{���s�s�������n�����ʍ��҉��錮�����Q�O�R�Ԓn�����}���V�����R�O�T��
+21:10:34           12  ������                    120m  ���s�{���s�s�����擌���@�ʎO������O�������Q�O�T�Ԓn1�A�Q�O�S�Ԓn�G�ۃA�l�b�N�X�@�S�P�Q
+21:10:34           11  ���R��                     75m  ���s�{���s�s���R���a��H�ʎl������񒚖ڋT�䒬�S�O�Ԓn�A�g���`�A�_���Q�c
+21:10:34           10  ���                      59m  ���s�{���s�s��擌��𐼎R�����P�T�Ԓn�P�b�l�l�N���X�e�[�g���s�Q�O�Q
+21:10:34            9  ���R��                     63m  ���s�{���s�s���R��V�{�쒬�ʏ������鐼��咬�S�V�S�Ԓn�P�A�S�V�O�Ԓn�R�A�S�V�O�Ԓn�S���B�I���b�^�܏�
+21:10:34            8  ������                     62m  ���s�{���s�s�����敧�����ʖ��n�ꐼ�����O���S�O�U�Ԓn�P���W�f���X�тR�`
+21:10:34            8  ������                    102m  ���s�{���s�s�����擌���ؒʌ܏�����V�g�˔��O���ڂS�T�S�Ԓn���Ñ��P�e�|�Q
+21:10:34            7  ������                     81m  ���s�{���s�s������b�艮���R�W�S�Ԓn�t���O�����X�x���H�P�O�Q��
+21:10:34            6  ���R��                     63m  ���s�{���s�s���R��{��؏������{��،ܒ��ڂR�R�R�Ԓn�Q�@�f���@�_���Q�O�P
+21:10:34            6  ������                     53m  ���s�{���s�s������͌����ʎl������񒚖ڈ�ג��R�R�T�Ԓn�󌹃r���Q�O�S����
+21:10:34            6  ������                      7m  ���s�{���s�s�������n�����ʌ܏���鉺�،`���T�S�T�Ԓn�R���B���n�����P�O�Q����
+21:10:34            5  ���                      28m  ���s�{���s�s��擌�����a�c���S�P�Ԓn�P�t�@�~�l�X��a�c�Q�O�P��
+21:10:34            5  ������                    111m  ���s�{���s�s����������H�ʘZ�����鐼�ᏼ���Q�S�T�Ԓn�}���V�����k�`�q�j�R�O�R����
+21:10:34            5  �㋞��                    186m  ���s�{���s�s�㋞�捡�o��ʐ�{�������P�����P�V�Q�Ԓn�A�P�V�R�Ԓn�@���b���o��@�Q�O�R����
+21:10:34            5  ������                      9m  ���s�{���s�s������x���H�ʎO�����钩�q���T�R�S�Ԓn���s�V�����K���Q�O�P����
+21:10:34            5  ������                     28m  ���s�{���s�s�����掵��ʊԔV�������ޖؒ��S�T�S�Ԓn�R�A�S�T�S�Ԓn�T�U�E�p�[�N���W�f���X���s�w�O�Q�O�P
+21:10:34            5  �㋞��                     71m  ���s�{���s�s�㋞��͌����ʍr�_������㐶�F���Q�Q�S�Ԓn�PGroLivingKyoto�P�O�P
+21:10:34            5  ���R��                    118m  ���s�{���s�s���R��卑���ʌ܏����单���R�O�V�Ԓn���]���E���E�����F�Q�O�P
+21:10:34            5  ���R��                     29m  ���s�{���s�s���R���a��H�ʎl������l���ڏ������T�V�O�Ԓn�Q�X�A�T�V�O�Ԓn�R�O
+21:10:34      
+21:10:34      ======================================================================
+21:10:34      D. RELAXED PSEUDO-HOTEL (>=5 units, any zone in scenic)
+21:10:34      ======================================================================
+21:10:34      
+21:10:34        Found: 33 buildings, 336 units (30.1% of all)
+21:10:34        Zone breakdown:
+21:10:34          commercial: 24
+21:10:34          residential: 6
+21:10:34          industrial: 3
+21:10:34      
+21:10:34      ======================================================================
+21:10:34      E. HIGH-STACKING OUTSIDE SCENIC ZONES
+21:10:34      ======================================================================
+21:10:34      
+21:10:34        Found: 10 buildings, 91 units
+21:10:34      
+21:10:34        Units  Zone            Ward         Address
+21:10:34        -----  --------------- ------------ ----------------------------------------
+21:10:34           19  industrial      ���           ���s�{���s�s���g�ˉ@���m���������P�Ԓn�A�R�Ԓn�f�������������R�O�P����
+21:10:34           15  residential     �k��           ���s�{���s�s�k�掇�|���ᒬ�Q�W�Ԓn�P�X���x���e�k�R�R�O�P
+21:10:34           11  industrial      �E����          ���s�{���s�s�E���搼�@�v�c���P�S�U�Ԓn���҃��[�Y�n�C�c�P�O�P��
+21:10:34            8  residential     �E����          ���s�{���s�s�E���搼���Ɍߒ˒��P�O�Ԓn�Q�����Ƀ��B�����{�P�O�P
+21:10:34            7  residential     �k��           ���s�{���s�s�k���{�����k���Q�W�Ԓn�S�n�E���U��
+21:10:34            7  residential     �E����          ���s�{���s�s�E���摾�`�X�P�O���U�Ԓn�P�O�G�o�O���[�����B�����`�P�O�Q
+21:10:34            7  residential     �k��           ���s�{���s�s�k�掇�|���I�����R�O�Ԓn�P�f�q�d�d�m�@�f�`�a�k�d�r�@�P�O�X����
+21:10:34            6  commercial      �E����          ���s�{���s�s�E���摾�`�j�ؒ��T�Ԓn�P�A�T�Ԓn�T�P�O�����h�[���R�m�Q�O�O��
+21:10:34            6  industrial      ���R��          ���s�{���s�s���R�敟��`�{���Q�O�Ԓn�P�Q�P
+21:10:34            5  commercial      ������          ���s�{���s�s������[����m�ؒ��Q�O�Ԓn�V�A�Q�O�Ԓn�h�~�[����ׂQ�O�W����
+21:10:34      
+21:10:34      
+21:10:34      Stats saved to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\stacking_analysis.json
+21:10:34      ======================================================================
+21:10:34                                         DONE in 0.7s
+21:10:34    [10/18] analyze_hotel_permits          RUNNING...
+21:10:35      ======================================================================
+21:10:35      HOTEL PERMIT ANALYSIS
+21:10:35      ======================================================================
+21:10:35        Permits: 3739
+21:10:35        Minpaku units: 1116
+21:10:35        OSM hotels: 700
+21:10:35      
+21:10:35      ======================================================================
+21:10:35      A. TEMPORAL PROFILE (permits by year)
+21:10:35      ======================================================================
+21:10:35      
+21:10:35        Decade        Hotel/Ryokan  Simple Lodging    Total
+21:10:35        ------------ ------------- --------------- --------
+21:10:35        1930s                    1               0        1
+21:10:35        1940s                    9               0        9
+21:10:35        1950s                   26               1       27
+21:10:35        1960s                   30               3       33
+21:10:35        1970s                   50              16       66
+21:10:35        1980s                   60              17       77
+21:10:35        1990s                   50              15       65
+21:10:35        2000s                   55              50      105
+21:10:35        2010s                  171            1799     1970
+21:10:35        2020s                  183            1203     1386
+21:10:35      
+21:10:35        Year-by-year (2010-2026):
+21:10:35        Year    Hotel/Ryokan  Simple Lodging    Total   Cumulative
+21:10:35        ------ ------------- --------------- -------- ------------
+21:10:35        2010               8              19       27          410
+21:10:35        2011               4              29       33          443
+21:10:35        2012               5              21       26          469
+21:10:35        2013              12              23       35          504
+21:10:35        2014              12              32       44          548
+21:10:35        2015              12              90      102          650
+21:10:35        2016              10             288      298          948
+21:10:35        2017              18             426      444         1392
+21:10:35        2018              42             483      525         1917
+21:10:35        2019              48             388      436         2353
+21:10:35        2020              40             352      392         2745
+21:10:35        2021              55             143      198         2943
+21:10:35        2022              28              97      125         3068
+21:10:35        2023              27             167      194         3262
+21:10:35        2024              17             216      233         3495
+21:10:35        2025              16             214      230         3725
+21:10:35        2026               0              14       14         3739
+21:10:35      
+21:10:35      ======================================================================
+21:10:35      B. 3-WAY SPATIAL COMPARISON
+21:10:35      ======================================================================
+21:10:35      
+21:10:35        Category                     Count  Scenic%   Comm%   Res%   Ind%
+21:10:35        --------------------------- ------ -------- ------- ------ ------
+21:10:35        Hotel/Ryokan (permit)          635    76.9%   69.4%  15.3%   7.9%
+21:10:35        Simple lodging (permit)       3104    81.3%   54.3%  28.7%  15.9%
+21:10:35        Minpaku                       1116    68.3%   44.5%  37.2%  15.6%
+21:10:35        Hotels (OSM)                   700    85.0%   74.3%  17.9%   5.4%
+21:10:35      
+21:10:35        Residential + Scenic (friction zone):
+21:10:35          Hotel/Ryokan (permit): 34 (5.4%)
+21:10:35          Simple lodging (permit): 577 (18.6%)
+21:10:35          Minpaku: 199 (17.8%)
+21:10:35          Hotels (OSM): 64 (9.1%)
+21:10:35      
+21:10:35      ======================================================================
+21:10:35      C. WARD-LEVEL DENSITY
+21:10:35      ======================================================================
+21:10:35      
+21:10:35        Ward        H/R Permits  Simple Ldg  Minpaku  OSM Hotels
+21:10:35        ---------- ------------ ----------- -------- -----------
+21:10:35        �㋞��                  16         261       95           2
+21:10:35        ������                 180         737      180          29
+21:10:35        ������                 127         471      102          18
+21:10:35        ������                  40         138       82           1
+21:10:35        �k��                    8          84       75           2
+21:10:35        ���                   52         494      142          10
+21:10:35        �E����                  25          89       94           2
+21:10:35        �R�ȋ�                   4          21       15           0
+21:10:35        ������                  50         127       90           6
+21:10:35        ���R��                 117         667      232          23
+21:10:35        ������                  16          15        9           2
+21:10:35      
+21:10:35      ======================================================================
+21:10:35      D. SCENIC ZONE SHARE OVER TIME
+21:10:35      ======================================================================
+21:10:35      
+21:10:35        Period           Total  Scenic  Scenic%
+21:10:35        --------------- ------ ------- --------
+21:10:35        Pre-2000           278     164    59.0%
+21:10:35        2000-2009          105      81    77.1%
+21:10:35        2010-2014          165     142    86.1%
+21:10:35        2015-2017          844     687    81.4%
+21:10:35        2018 (law)         525     428    81.5%
+21:10:35        2019 (peak)        436     365    83.7%
+21:10:35        2020-2022 (COVID)    715     600    83.9%
+21:10:35        2023-2026          671     546    81.4%
+21:10:35      
+21:10:35      ======================================================================
+21:10:35      E. SIMPLE LODGING (KANI SHUKUSHO) GROWTH
+21:10:35      ======================================================================
+21:10:35      
+21:10:35        Simple lodging permits:
+21:10:35          Pre-2015: 226
+21:10:35          2015-2017 (pre-minpaku law): 804
+21:10:35          2018+ (post-minpaku law): 2074
+21:10:35          Total: 3104
+21:10:35      
+21:10:35        Scenic zone share:
+21:10:35          Simple lodging: 81.3%
+21:10:35          Minpaku: 68.3%
+21:10:35          Gap: +13.0pp
+21:10:35      
+21:10:35        Commercial zone share:
+21:10:35          Simple lodging: 54.3%
+21:10:35          Minpaku: 44.5%
+21:10:35          Gap: +9.8pp
+21:10:35      
+21:10:35      
+21:10:35      Stats saved to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\hotel_permit_stats.json
+21:10:35      ======================================================================
+21:10:35                                         DONE in 0.8s
+21:10:35    [11/18] compute_signals                RUNNING...
+21:10:36      ======================================================================
+21:10:36      COMPUTE STRATEGIC SIGNALS
+21:10:36      ======================================================================
+21:10:36        Permits: 3739
+21:10:36        Minpaku units: 1116
+21:10:36        Minpaku buildings: 592
+21:10:36        OSM hotels: 700
+21:10:36      
+21:10:36        City totals: 4855 facilities
+21:10:36        Growth ratio (2023+/2018-19): 0.7
+21:10:36        Kani dominance: 83.0%
+21:10:36      
+21:10:36      Ward     EN              Total   Fri%   Grow  Kani%  Stack  Score Alert   
+21:10:36      -------- -------------- ------ ------ ------ ------ ------ ------ --------
+21:10:36        東山区    Higashiyama      1016  25.9%  0.87x  85.1%   2.7 0.885 high    
+21:10:36        下京区    Shimogyo         1097   9.3%  0.72x  80.4%   2.6 0.733 high    
+21:10:36        南区     Minami            688  26.6%  0.86x  90.5%   1.5 0.707 high    
+21:10:36        上京区    Kamigyo           372  26.3%  0.46x  94.2%   2.2 0.606 moderate
+21:10:36        左京区    Sakyo             267  34.5%  0.42x  71.8%   1.5 0.493 moderate
+21:10:36        北区     Kita              167  27.5%  0.30x  91.3%   1.7 0.470 moderate
+21:10:36        中京区    Nakagyo           700   3.3%  0.63x  78.8%   1.5 0.456 low     
+21:10:36        伏見区    Fushimi           260   1.2%  0.74x  77.5%   1.5 0.334 low     
+21:10:36        右京区    Ukyo              208   0.0%  0.42x  78.1%   1.8 0.273 low     
+21:10:36        山科区    Yamashina          40   0.0%  0.18x  84.0%   1.0 0.125 low     
+21:10:36        西京区    Nishikyo           40   0.0%  0.14x  48.4%   1.1 0.009 low     
+21:10:36      
+21:10:36        Top 3 pressure wards:
+21:10:36          1. 東山区 (Higashiyama): score=0.885 [HIGH]
+21:10:36          2. 下京区 (Shimogyo): score=0.733 [HIGH]
+21:10:36          3. 南区 (Minami): score=0.707 [HIGH]
+21:10:36      
+21:10:36        Saved to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\strategic_signals.json
+21:10:36      ======================================================================
+21:10:36                                         DONE in 0.9s
+21:10:36    [12/18] compute_risk_scores            RUNNING...
+21:10:37      ======================================================================
+21:10:37      COMPUTE FACILITY RISK SCORES
+21:10:37      ======================================================================
+21:10:37        Permits: 3739, Minpaku: 1116, Hotels: 700
+21:10:37        Unified facilities: 5555
+21:10:37        Computing regulatory friction scores...
+21:10:37        Computing competitive pressure (250m radius)...
+21:10:37          Mean neighbors: 54.1
+21:10:37          Max neighbors: 201
+21:10:37          Median: 44
+21:10:37        Computing recency scores...
+21:10:37        Computing ward pressure scores...
+21:10:37        Computing type vulnerability scores...
+21:10:37      
+21:10:37        Risk score distribution:
+21:10:37          Mean: 59.4
+21:10:37          Median: 57
+21:10:37          Std: 13.3
+21:10:37          high: 1681 (30.3%)
+21:10:37          moderate: 3599 (64.8%)
+21:10:37          low: 275 (5.0%)
+21:10:37      
+21:10:37        By facility type:
+21:10:37          hostel: mean=51.4, n=71
+21:10:37          hotel: mean=48.1, n=493
+21:10:37          hotel_ryokan: mean=48.2, n=635
+21:10:37          minpaku: mean=64.7, n=1116
+21:10:37          ryokan: mean=49.5, n=14
+21:10:37          ryokan/guesthouse: mean=54.1, n=122
+21:10:37          simple_lodging: mean=61.9, n=3104
+21:10:37      
+21:10:37        By ward:
+21:10:37          上京区: mean=63.5, high=148 (40%), n=374
+21:10:37          下京区: mean=60.3, high=324 (29%), n=1126
+21:10:37          中京区: mean=53.7, high=49 (7%), n=718
+21:10:37          伏見区: mean=52.7, high=39 (15%), n=261
+21:10:37          北区: mean=59.1, high=62 (37%), n=169
+21:10:37          南区: mean=67.7, high=385 (55%), n=698
+21:10:37          右京区: mean=42.7, high=0 (0%), n=210
+21:10:37          山科区: mean=40.1, high=0 (0%), n=40
+21:10:37          左京区: mean=54.7, high=60 (22%), n=273
+21:10:37          東山区: mean=68.8, high=570 (55%), n=1039
+21:10:37          西京区: mean=41.9, high=2 (5%), n=42
+21:10:37      
+21:10:37        Saved 5555 features to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\risk_scores.geojson
+21:10:37        Saved summary to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\risk_scores.json
+21:10:37      ======================================================================
+21:10:37                                         DONE in 1.4s
+21:10:37    [13/18] compute_spatial_interaction    RUNNING...
+21:14:12      ======================================================================
+21:14:12      COMPUTE SPATIAL INTERACTION (PUSH-PULL)
+21:14:12      ======================================================================
+21:14:12        Facilities: 5555
+21:14:12        Tourism POIs: 6732
+21:14:12      
+21:14:12        Computing tourism pull scores (2km radius, distance-weighted)...
+21:14:12        Processing distance-weighted sums...
+21:14:12          Pull score: mean=0.518, median=0.483, max=1.000
+21:14:12      
+21:14:12        Computing regulation push scores...
+21:14:12          Push score: mean=0.486, median=0.260
+21:14:12      
+21:14:12        Tension index: mean=0.232, median=0.190
+21:14:12      
+21:14:12        Strategic positions:
+21:14:12          peripheral: 2768 (49.8%)
+21:14:12          sweet_spot: 1540 (27.7%)
+21:14:12          regulatory_mismatch: 871 (15.7%)
+21:14:12          contested: 376 (6.8%)
+21:14:12      
+21:14:12        By ward:
+21:14:12          上京区 (Kamigyo): pull=0.50, push=0.58, tension=0.28, contested=4, sweet_spot=11
+21:14:12          下京区 (Shimogyo): pull=0.57, push=0.34, tension=0.18, contested=0, sweet_spot=449
+21:14:12          中京区 (Nakagyo): pull=0.50, push=0.33, tension=0.15, contested=0, sweet_spot=171
+21:14:12          伏見区 (Fushimi): pull=0.30, push=0.64, tension=0.19, contested=0, sweet_spot=0
+21:14:12          北区 (Kita): pull=0.33, push=0.80, tension=0.27, contested=0, sweet_spot=0
+21:14:12          南区 (Minami): pull=0.29, push=0.59, tension=0.17, contested=0, sweet_spot=0
+21:14:12          右京区 (Ukyo): pull=0.15, push=0.60, tension=0.10, contested=0, sweet_spot=0
+21:14:12          山科区 (Yamashina): pull=0.18, push=0.77, tension=0.14, contested=2, sweet_spot=0
+21:14:12          左京区 (Sakyo): pull=0.51, push=0.71, tension=0.36, contested=80, sweet_spot=49
+21:14:12          東山区 (Higashiyama): pull=0.80, push=0.50, tension=0.38, contested=252, sweet_spot=638
+21:14:12          西京区 (Nishikyo): pull=0.15, push=0.70, tension=0.11, contested=0, sweet_spot=0
+21:14:12      
+21:14:12        Updated C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\risk_scores.geojson with pull/push/tension fields
+21:14:12        Saved summary to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\spatial_interaction.json
+21:14:12      ======================================================================
+21:14:12      STDERR: C:\Users\liban\OneDrive\Documents\kyoto_decoded\scripts\compute_spatial_interaction.py:119: RuntimeWarning: invalid value encountered in cast
+21:14:12      STDERR:   facilities["nearest_temple_m"] = np.where(nearest_temple == np.inf, -1, nearest_temple.astype(int))
+21:14:12      STDERR: C:\Users\liban\OneDrive\Documents\kyoto_decoded\scripts\compute_spatial_interaction.py:120: RuntimeWarning: invalid value encountered in cast
+21:14:12      STDERR:   facilities["nearest_station_m"] = np.where(nearest_station == np.inf, -1, nearest_station.astype(int))
+21:14:12                                         DONE in 214.8s
+21:14:12    [14/18] simulate_scenarios             RUNNING...
+21:14:13      ======================================================================
+21:14:13      SCENARIO SIMULATION (2027-2031)
+21:14:13      ======================================================================
+21:14:13        Permits: 3739, Minpaku: 1116, Buildings: 592
+21:14:13      
+21:14:13        Ward growth rates (recent annual):
+21:14:13          上京区: permits=8.8/yr, minpaku=13.0/yr, current=372
+21:14:13          下京区: permits=43.5/yr, minpaku=28.8/yr, current=1097
+21:14:13          中京区: permits=26.2/yr, minpaku=15.0/yr, current=700
+21:14:13          伏見区: permits=8.5/yr, minpaku=14.5/yr, current=260
+21:14:13          北区: permits=2.0/yr, minpaku=5.8/yr, current=167
+21:14:13          南区: permits=33.2/yr, minpaku=23.2/yr, current=688
+21:14:13          右京区: permits=2.0/yr, minpaku=10.0/yr, current=208
+21:14:13          山科区: permits=0.5/yr, minpaku=1.0/yr, current=40
+21:14:13          左京区: permits=3.2/yr, minpaku=8.5/yr, current=267
+21:14:13          東山区: permits=39.5/yr, minpaku=43.2/yr, current=1016
+21:14:13          西京区: permits=0.2/yr, minpaku=1.0/yr, current=40
+21:14:13      
+21:14:13        Scenario comparison (2031):
+21:14:13        Scenario                  2026    2031   Change  Friction%
+21:14:13        ---------------------- ------- ------- -------- ----------
+21:14:13        Baseline                  4855    6514   +34.2%      16.7%
+21:14:13        Scenic restrict           4855    6230   +28.3%       0.0%
+21:14:13        Stacking cap              4855    6443   +32.7%      15.9%
+21:14:13        Tourism corridor          4855    6709   +38.2%      15.0%
+21:14:13      
+21:14:13        Most affected wards per scenario:
+21:14:13          Baseline: 伏見区 (Fushimi) +44.2%
+21:14:13          Scenic restrict: 伏見区 (Fushimi) +43.7%
+21:14:13          Stacking cap: 伏見区 (Fushimi) +42.1%
+21:14:13          Tourism corridor: 伏見区 (Fushimi) +53.1%
+21:14:13      
+21:14:13        Saved to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\scenario_projections.json
+21:14:13      ======================================================================
+21:14:13                                         DONE in 0.9s
+21:14:13    [15/18] create_ward_boundaries         RUNNING...
+21:14:20      ======================================================================
+21:14:20      FETCH WARD BOUNDARIES FROM OVERPASS API
+21:14:20      ======================================================================
+21:14:20        Querying Overpass API for ward boundaries...
+21:14:20        Received 11 relations
+21:14:20      
+21:14:20        Built 11 ward boundary polygons:
+21:14:20          東山区 (Higashiyama): composite=0.885, alert=high, facilities=1016
+21:14:20          下京区 (Shimogyo): composite=0.733, alert=high, facilities=1097
+21:14:20          南区 (Minami): composite=0.707, alert=high, facilities=688
+21:14:20          上京区 (Kamigyo): composite=0.606, alert=moderate, facilities=372
+21:14:20          左京区 (Sakyo): composite=0.493, alert=moderate, facilities=267
+21:14:20          北区 (Kita): composite=0.470, alert=moderate, facilities=167
+21:14:20          中京区 (Nakagyo): composite=0.456, alert=low, facilities=700
+21:14:20          伏見区 (Fushimi): composite=0.334, alert=low, facilities=260
+21:14:20          右京区 (Ukyo): composite=0.273, alert=low, facilities=208
+21:14:20          山科区 (Yamashina): composite=0.125, alert=low, facilities=40
+21:14:20          西京区 (Nishikyo): composite=0.009, alert=low, facilities=40
+21:14:20      
+21:14:20        Written to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\ward_boundaries.geojson
+21:14:20      ======================================================================
+21:14:20                                         DONE in 6.9s
+21:14:20    [16/18] cross_validate                 RUNNING...
+21:14:23      ======================================================================
+21:14:23      CROSS-SOURCE VALIDATION
+21:14:23      ======================================================================
+21:14:23        Permits: 3739, OSM Hotels: 700, Minpaku: 1116
+21:14:23        OSM ward assignment: 605 hotels filled (0 still missing)
+21:14:23      
+21:14:23        Pass 1: Permit <-> OSM matching (100m radius)...
+21:14:23          Spatial candidates: 4565
+21:14:23          Confirmed matches: 474
+21:14:23          Tentative matches: 139
+21:14:23          Unmatched OSM: 87
+21:14:23          Unmatched permits: 3126
+21:14:23      
+21:14:23        Pass 2: Permit <-> Minpaku matching (100m radius)...
+21:14:23          Spatial candidates: 9544
+21:14:23          Permits with nearby minpaku: 1911
+21:14:23          Minpaku near permits: 765
+21:14:23          Minpaku clusters (3+): 853
+21:14:23      
+21:14:23        Pass 3: OSM <-> Minpaku matching (100m radius)...
+21:14:23          Spatial candidates: 1230
+21:14:23          OSM with nearby minpaku: 276
+21:14:23          Minpaku near OSM: 433
+21:14:23      
+21:14:23        Building unified cross-validation output...
+21:14:23      
+21:14:23        Total facilities: 5555
+21:14:23          matched: 1708 (30.7%)
+21:14:23          tentative: 283 (5.1%)
+21:14:23          unmatched: 3564 (64.2%)
+21:14:23      
+21:14:23        Discrepancies:
+21:14:23          unmatched_osm: 87
+21:14:23          unmatched_permit: 1471
+21:14:23          type_mismatch: 239
+21:14:23          regulatory_lag: 395
+21:14:23          minpaku_cluster: 853
+21:14:23          none: 2510
+21:14:23      
+21:14:23        By ward:
+21:14:23          上京区 (Kamigyo): 401 total, 114 matched, 3 unmatched OSM, 23 clusters
+21:14:23          下京区 (Shimogyo): 1322 total, 531 matched, 5 unmatched OSM, 244 clusters
+21:14:23          中京区 (Nakagyo): 832 total, 244 matched, 19 unmatched OSM, 177 clusters
+21:14:23          伏見区 (Fushimi): 286 total, 70 matched, 3 unmatched OSM, 64 clusters
+21:14:23          北区 (Kita): 174 total, 17 matched, 3 unmatched OSM, 1 clusters
+21:14:23          南区 (Minami): 759 total, 224 matched, 5 unmatched OSM, 100 clusters
+21:14:23          右京区 (Ukyo): 231 total, 33 matched, 13 unmatched OSM, 5 clusters
+21:14:23          山科区 (Yamashina): 41 total, 4 matched, 0 unmatched OSM, 0 clusters
+21:14:23          左京区 (Sakyo): 312 total, 60 matched, 20 unmatched OSM, 5 clusters
+21:14:23          東山区 (Higashiyama): 1144 total, 396 matched, 11 unmatched OSM, 234 clusters
+21:14:23          西京区 (Nishikyo): 53 total, 15 matched, 5 unmatched OSM, 0 clusters
+21:14:23      
+21:14:23        Saved 5555 features to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\cross_validation.geojson
+21:14:23        Saved summary to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\cross_validation.json
+21:14:23      ======================================================================
+21:14:23                                         DONE in 3.3s
+21:14:23    [17/18] build_demand_model             RUNNING...
+21:14:23      ======================================================================
+21:14:23      BUILD DEMAND MODEL (v0.9)
+21:14:23      ======================================================================
+21:14:23      
+21:14:23        STEP 1: Computing demand index...
+21:14:23      
+21:14:23        Demand index (latest month — 2025-11):
+21:14:23          上京区 (Kamigyo): demand=0.605, visitors=0.43M, occ=84%
+21:14:23          下京区 (Shimogyo): demand=0.937, visitors=1.36M, occ=84%
+21:14:23          中京区 (Nakagyo): demand=0.804, visitors=0.99M, occ=84%
+21:14:23          伏見区 (Fushimi): demand=0.561, visitors=0.31M, occ=84%
+21:14:23          北区 (Kita): demand=0.583, visitors=0.37M, occ=84%
+21:14:23          南区 (Minami): demand=0.517, visitors=0.19M, occ=84%
+21:14:23          右京区 (Ukyo): demand=0.650, visitors=0.56M, occ=84%
+21:14:23          山科区 (Yamashina): demand=0.495, visitors=0.12M, occ=84%
+21:14:23          左京区 (Sakyo): demand=0.672, visitors=0.62M, occ=84%
+21:14:23          東山区 (Higashiyama): demand=0.848, visitors=1.11M, occ=84%
+21:14:23          西京区 (Nishikyo): demand=0.495, visitors=0.12M, occ=84%
+21:14:23      
+21:14:23        STEP 2: Computing supply pressure index...
+21:14:23      
+21:14:23        Supply pressure index:
+21:14:23          東山区 (Higashiyama): supply_pressure=0.588
+21:14:23          下京区 (Shimogyo): supply_pressure=0.482
+21:14:23          南区 (Minami): supply_pressure=0.482
+21:14:23          上京区 (Kamigyo): supply_pressure=0.395
+21:14:23          左京区 (Sakyo): supply_pressure=0.356
+21:14:23          北区 (Kita): supply_pressure=0.348
+21:14:23          中京区 (Nakagyo): supply_pressure=0.339
+21:14:23          伏見区 (Fushimi): supply_pressure=0.287
+21:14:23          右京区 (Ukyo): supply_pressure=0.224
+21:14:23          山科区 (Yamashina): supply_pressure=0.171
+21:14:23          西京区 (Nishikyo): supply_pressure=0.144
+21:14:23      
+21:14:23        STEP 3: Computing composite risk-opportunity model...
+21:14:23      
+21:14:23        Ward risk-opportunity model:
+21:14:23        Ward          Demand  Supply   Reg%   Dev%   Sat Strategy
+21:14:23        ------------ ------- ------- ------ ------ ----- --------------------
+21:14:23        東山区            0.838   0.588  75.1%  48.5%  58.8 saturated_hotspot
+21:14:23        南区             0.510   0.482  70.7%  31.0%  48.2 balanced
+21:14:23        下京区            0.926   0.482  53.0%  62.6%  38.6 contested_growth
+21:14:23        上京区            0.598   0.395  60.5%  41.8%  31.6 balanced
+21:14:23        左京区            0.664   0.356  57.9%  37.7%  28.5 contested_growth
+21:14:23        北区             0.576   0.348  62.0%  28.9%  27.8 balanced
+21:14:23        中京区            0.795   0.339  38.1%  63.5%  27.1 growth_opportunity
+21:14:23        伏見区            0.554   0.287  38.0%  41.0%  23.0 balanced
+21:14:23        右京区            0.642   0.224  32.0%  41.6%  17.9 growth_opportunity
+21:14:23        山科区            0.488   0.171  30.6%  34.5%  13.7 balanced
+21:14:23        西京区            0.488   0.144  23.7%  35.2%  11.5 balanced
+21:14:23      
+21:14:23        Saved to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\demand_model.json
+21:14:23      
+21:14:23        City-wide summary:
+21:14:23          Mean demand index:     0.644
+21:14:23          Mean supply pressure:  0.347
+21:14:23          Mean regulatory prob:  49.2%
+21:14:23          Mean development prob: 42.4%
+21:14:23          Mean saturation:       29.7
+21:14:23          Strategy distribution: {'balanced': 6, 'contested_growth': 2, 'growth_opportunity': 2, 'saturated_hotspot': 1}
+21:14:23      ======================================================================
+21:14:23                                         DONE in 0.1s
+21:14:23    [18/18] build_revpar_model             RUNNING...
+21:14:23      ======================================================================
+21:14:23      BUILD REVPAR MODEL (v1.0)
+21:14:23      ======================================================================
+21:14:23      
+21:14:23        STEP 1: Estimating ward-level ADR...
+21:14:23      
+21:14:23        Ward ADR estimates (2024 base, city-wide = ¥20,195):
+21:14:23          下京区 (Shimogyo): ¥25,547 (modifier=1.265)
+21:14:23          中京区 (Nakagyo): ¥23,527 (modifier=1.165)
+21:14:23          東山区 (Higashiyama): ¥21,629 (modifier=1.071)
+21:14:23          左京区 (Sakyo): ¥20,518 (modifier=1.016)
+21:14:23          西京区 (Nishikyo): ¥19,508 (modifier=0.966)
+21:14:23          右京区 (Ukyo): ¥19,003 (modifier=0.941)
+21:14:23          伏見区 (Fushimi): ¥17,994 (modifier=0.891)
+21:14:23          上京区 (Kamigyo): ¥16,015 (modifier=0.793)
+21:14:23          南区 (Minami): ¥15,954 (modifier=0.790)
+21:14:23          山科区 (Yamashina): ¥15,934 (modifier=0.789)
+21:14:23          北区 (Kita): ¥15,752 (modifier=0.780)
+21:14:23      
+21:14:23        STEP 2: Computing monthly RevPAR...
+21:14:23      
+21:14:23        Monthly RevPAR (2024-11, peak autumn):
+21:14:23          下京区: ADR=¥30,145, RevPAR=¥25,201, Occ=83.6%
+21:14:23          中京区: ADR=¥27,762, RevPAR=¥23,209, Occ=83.6%
+21:14:23          東山区: ADR=¥25,522, RevPAR=¥21,336, Occ=83.6%
+21:14:23          左京区: ADR=¥24,211, RevPAR=¥20,240, Occ=83.6%
+21:14:23          西京区: ADR=¥23,019, RevPAR=¥19,244, Occ=83.6%
+21:14:23          右京区: ADR=¥22,424, RevPAR=¥18,746, Occ=83.6%
+21:14:23          伏見区: ADR=¥21,233, RevPAR=¥17,751, Occ=83.6%
+21:14:23          上京区: ADR=¥18,898, RevPAR=¥15,799, Occ=83.6%
+21:14:23          南区: ADR=¥18,826, RevPAR=¥15,739, Occ=83.6%
+21:14:23          山科区: ADR=¥18,802, RevPAR=¥15,718, Occ=83.6%
+21:14:23          北区: ADR=¥18,587, RevPAR=¥15,539, Occ=83.6%
+21:14:23      
+21:14:23        STEP 3: Computing tax impact...
+21:14:23      
+21:14:23        Tax impact (current → 2026):
+21:14:23        Ward              ADR  Tax Now  Tax 2026  Increase  Ann.Rev Now  Ann.Rev 2026
+21:14:23        ------------ -------- -------- --------- --------- ------------ -------------
+21:14:23        上京区          ¥16,015 ¥   200 ¥    400   +100.0% ¥21,317,460 ¥ 42,634,920
+21:14:23        下京区          ¥25,547 ¥   500 ¥  1,000   +100.0% ¥157,158,962 ¥314,317,925
+21:14:23        中京区          ¥23,527 ¥   500 ¥  1,000   +100.0% ¥100,283,750 ¥200,567,500
+21:14:23        伏見区          ¥17,994 ¥   200 ¥    400   +100.0% ¥14,899,300 ¥ 29,798,600
+21:14:23        北区           ¥15,752 ¥   200 ¥    400   +100.0% ¥ 9,569,935 ¥ 19,139,870
+21:14:23        南区           ¥15,954 ¥   200 ¥    400   +100.0% ¥39,425,840 ¥ 78,851,680
+21:14:23        右京区          ¥19,003 ¥   200 ¥    400   +100.0% ¥11,919,440 ¥ 23,838,880
+21:14:23        山科区          ¥15,934 ¥   200 ¥    400   +100.0% ¥ 2,292,200 ¥  4,584,400
+21:14:23        左京区          ¥20,518 ¥   500 ¥  1,000   +100.0% ¥38,251,088 ¥ 76,502,175
+21:14:23        東山区          ¥21,629 ¥   500 ¥  1,000   +100.0% ¥145,554,700 ¥291,109,400
+21:14:23        西京区          ¥19,508 ¥   200 ¥    400   +100.0% ¥ 2,292,200 ¥  4,584,400
+21:14:23      
+21:14:23        STEP 4: Computing investment attractiveness...
+21:14:23      
+21:14:23        Investment attractiveness ranking:
+21:14:23        Rank Ward          Score Label         RevPAR  Rev/Land  Headroom  Reg.Stab  Growth
+21:14:23        ---- ------------ ------ ------------ ------- --------- --------- --------- -------
+21:14:23           1 伏見区           72.6 High           70.4     92.3     76.3     62.0   49.3
+21:14:23           2 山科区           72.1 High           62.4    100.0     96.4     69.4   12.0
+21:14:23           3 西京区           70.7 High           76.4     78.1     96.4     76.3    9.3
+21:14:23           4 右京区           68.5 Moderate       74.4     77.2     81.0     68.0   28.0
+21:14:23           5 左京区           63.9 Moderate       80.3     72.7     75.7     42.1   28.0
+21:14:23           6 北区            55.6 Moderate       61.7     58.0     84.8     38.0   20.0
+21:14:23           7 中京区           48.8 Moderate       92.1     12.0     36.2     61.9   42.0
+21:14:23           8 上京区           46.0 Moderate       62.7     26.2     66.1     39.5   30.7
+21:14:23           9 下京区           41.9 Moderate      100.0     10.5      0.0     47.0   48.0
+21:14:23          10 南区            41.4 Moderate       62.5     21.2     37.3     29.3   57.3
+21:14:23          11 東山区           39.4 Challenging    84.7     17.5      7.4     24.9   58.0
+21:14:23      
+21:14:23        STEP 5: City-wide aggregation...
+21:14:23      
+21:14:23        City-wide summary:
+21:14:23          ADR 2024: ¥20,195
+21:14:23          RevPAR 2024: ¥15,853
+21:14:23          ADR growth YoY: 16.0%
+21:14:23          Mean attractiveness: 56.4
+21:14:23          Tax revenue current: ¥542,964,875
+21:14:23          Tax revenue 2026: ¥1,085,929,750
+21:14:23      
+21:14:23        Saved to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\revpar_model.json
+21:14:23      ======================================================================
+21:14:23                                         DONE in 0.1s
+21:14:23  
+  Creating post-run snapshot...
+21:14:24  
+  Running change detection...
+21:14:24      ======================================================================
+21:14:24      KYOTO DECODED — CHANGE DETECTION
+21:14:24      ======================================================================
+21:14:24        Before: 2026-02-15T21-09-59
+21:14:24        After:  2026-02-15T21-14-23
+21:14:24      
+21:14:24        Detecting permit changes...
+21:14:24          Permits: +0 net (0 new, 0 removed)
+21:14:24        Detecting OSM hotel changes...
+21:14:24          Hotels: +0 net (0 new, 0 modified)
+21:14:24        Detecting tourism POI changes...
+21:14:24          POIs: +0 net
+21:14:24        Detecting signal changes...
+21:14:24          Alert level changes: 0, significant shifts: 0
+21:14:24        Detecting risk score changes...
+21:14:24          Wards with risk shifts: 0
+21:14:24        Detecting attractiveness changes...
+21:14:24          Ranking changes: 0, label changes: 0
+21:14:24      
+21:14:24        Change report written to C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\change_report.json
+21:14:24        Significance: NONE
+21:14:24      ======================================================================
+21:14:24  
+  Generating intelligence report...
+21:14:24      ======================================================================
+21:14:24      KYOTO DECODED — INTELLIGENCE REPORT
+21:14:24      ======================================================================
+21:14:24        Mode: COMPARISON
+21:14:24        Generating permit insights...
+21:14:24          0 insight(s)
+21:14:24        Generating hotel market insights...
+21:14:24          0 insight(s)
+21:14:24        Generating ward summaries...
+21:14:24          11 ward(s)
+21:14:24        Checking alert rules...
+21:14:24          0 alert(s)
+21:14:24      
+21:14:24        JSON report: C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\intelligence_report.json
+21:14:24        Markdown report: C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\intelligence_report.md
+21:14:24      
+21:14:24        Executive summary:
+21:14:24          No significant changes detected this period. Market conditions remain stable across all wards.
+21:14:24      ======================================================================
+21:14:24  
+  ──────────────────────────────────────────────────────────────────
+21:14:24    SUMMARY
+21:14:24    Status:   COMPLETED
+21:14:24    Steps:    18 run, 0 skipped, 0 failed
+21:14:24    Duration: 264.1s
+21:14:24    Log:      C:\Users\liban\OneDrive\Documents\kyoto_decoded\data\pipeline_runs\2026-02-15T21-09-59.log
+21:14:24  ======================================================================

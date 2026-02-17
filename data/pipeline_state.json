@@ -1,0 +1,113 @@
+{
+  "run_id": "2026-02-16T18-07-49",
+  "started_at": "2026-02-16T18:07:49",
+  "status": "completed",
+  "completed_steps": [
+    "fetch_hotel_permits",
+    "fetch_hotels",
+    "fetch_tourism_pois",
+    "fetch_rakuten_prices",
+    "fetch_mlit_occupancy",
+    "parse_hotel_permits",
+    "geocode_hotel_permits",
+    "enrich_hotels",
+    "enrich_hotel_permits",
+    "compare_accommodation",
+    "analyze_stacking",
+    "analyze_hotel_permits",
+    "compute_signals",
+    "compute_risk_scores",
+    "compute_spatial_interaction",
+    "simulate_scenarios",
+    "create_ward_boundaries",
+    "cross_validate",
+    "build_demand_model",
+    "build_revpar_model"
+  ],
+  "current_step": "build_revpar_model",
+  "failed_step": null,
+  "error_message": null,
+  "step_results": {
+    "fetch_hotel_permits": {
+      "success": true,
+      "duration_s": 2.3
+    },
+    "fetch_hotels": {
+      "success": true,
+      "duration_s": 5.0
+    },
+    "fetch_tourism_pois": {
+      "success": true,
+      "duration_s": 12.2
+    },
+    "fetch_rakuten_prices": {
+      "success": true,
+      "duration_s": 0.2
+    },
+    "fetch_mlit_occupancy": {
+      "success": true,
+      "duration_s": 0.2
+    },
+    "parse_hotel_permits": {
+      "success": true,
+      "duration_s": 3.9
+    },
+    "geocode_hotel_permits": {
+      "success": true,
+      "duration_s": 0.5
+    },
+    "enrich_hotels": {
+      "success": true,
+      "duration_s": 1.7
+    },
+    "enrich_hotel_permits": {
+      "success": true,
+      "duration_s": 1.1
+    },
+    "compare_accommodation": {
+      "success": true,
+      "duration_s": 0.7
+    },
+    "analyze_stacking": {
+      "success": true,
+      "duration_s": 0.7
+    },
+    "analyze_hotel_permits": {
+      "success": true,
+      "duration_s": 0.7
+    },
+    "compute_signals": {
+      "success": true,
+      "duration_s": 0.7
+    },
+    "compute_risk_scores": {
+      "success": true,
+      "duration_s": 1.2
+    },
+    "compute_spatial_interaction": {
+      "success": true,
+      "duration_s": 215.8
+    },
+    "simulate_scenarios": {
+      "success": true,
+      "duration_s": 0.7
+    },
+    "create_ward_boundaries": {
+      "success": true,
+      "duration_s": 3.7
+    },
+    "cross_validate": {
+      "success": true,
+      "duration_s": 2.8
+    },
+    "build_demand_model": {
+      "success": true,
+      "duration_s": 0.1
+    },
+    "build_revpar_model": {
+      "success": true,
+      "duration_s": 0.0
+    }
+  },
+  "last_updated": "2026-02-16T18:12:16"
+}

@@ -1,0 +1,140 @@
+{
+  "city_summary": {
+    "mean_pull": 0.518,
+    "mean_push": 0.486,
+    "mean_tension": 0.232,
+    "contested_count": 376,
+    "sweet_spot_count": 1540,
+    "regulatory_mismatch_count": 871,
+    "peripheral_count": 2768
+  },
+  "by_ward": {
+    "上京区": {
+      "name_en": "Kamigyo",
+      "mean_pull": 0.499,
+      "mean_push": 0.576,
+      "mean_tension": 0.283,
+      "positions": {
+        "peripheral": 355,
+        "sweet_spot": 11,
+        "contested": 4,
+        "regulatory_mismatch": 4
+      }
+    },
+    "下京区": {
+      "name_en": "Shimogyo",
+      "mean_pull": 0.566,
+      "mean_push": 0.344,
+      "mean_tension": 0.177,
+      "positions": {
+        "peripheral": 590,
+        "sweet_spot": 449,
+        "regulatory_mismatch": 87
+      }
+    },
+    "中京区": {
+      "name_en": "Nakagyo",
+      "mean_pull": 0.496,
+      "mean_push": 0.331,
+      "mean_tension": 0.152,
+      "positions": {
+        "peripheral": 540,
+        "sweet_spot": 171,
+        "regulatory_mismatch": 7
+      }
+    },
+    "伏見区": {
+      "name_en": "Fushimi",
+      "mean_pull": 0.297,
+      "mean_push": 0.642,
+      "mean_tension": 0.193,
+      "positions": {
+        "peripheral": 133,
+        "regulatory_mismatch": 128
+      }
+    },
+    "北区": {
+      "name_en": "Kita",
+      "mean_pull": 0.334,
+      "mean_push": 0.801,
+      "mean_tension": 0.269,
+      "positions": {
+        "regulatory_mismatch": 89,
+        "peripheral": 80
+      }
+    },
+    "南区": {
+      "name_en": "Minami",
+      "mean_pull": 0.288,
+      "mean_push": 0.595,
+      "mean_tension": 0.174,
+      "positions": {
+        "peripheral": 408,
+        "regulatory_mismatch": 290
+      }
+    },
+    "右京区": {
+      "name_en": "Ukyo",
+      "mean_pull": 0.152,
+      "mean_push": 0.596,
+      "mean_tension": 0.099,
+      "positions": {
+        "peripheral": 122,
+        "regulatory_mismatch": 88
+      }
+    },
+    "山科区": {
+      "name_en": "Yamashina",
+      "mean_pull": 0.178,
+      "mean_push": 0.773,
+      "mean_tension": 0.141,
+      "positions": {
+        "regulatory_mismatch": 28,
+        "peripheral": 10,
+        "contested": 2
+      }
+    },
+    "左京区": {
+      "name_en": "Sakyo",
+      "mean_pull": 0.513,
+      "mean_push": 0.71,
+      "mean_tension": 0.36,
+      "positions": {
+        "peripheral": 86,
+        "contested": 80,
+        "regulatory_mismatch": 58,
+        "sweet_spot": 49
+      }
+    },
+    "東山区": {
+      "name_en": "Higashiyama",
+      "mean_pull": 0.8,
+      "mean_push": 0.501,
+      "mean_tension": 0.382,
+      "positions": {
+        "sweet_spot": 638,
+        "contested": 252,
+        "peripheral": 140,
+        "regulatory_mismatch": 9
+      }
+    },
+    "西京区": {
+      "name_en": "Nishikyo",
+      "mean_pull": 0.149,
+      "mean_push": 0.695,
+      "mean_tension": 0.108,
+      "positions": {
+        "regulatory_mismatch": 25,
+        "peripheral": 17
+      }
+    }
+  },
+  "poi_summary": {
+    "historic": 5041,
+    "temple": 903,
+    "shrine": 377,
+    "attraction": 151,
+    "station": 133,
+    "museum": 127
+  }
+}

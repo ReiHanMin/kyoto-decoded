@@ -1,0 +1,97 @@
+{
+  "report_id": "2026-02-15T21-14-23",
+  "generated_at": "2026-02-16T06:00:43",
+  "pipeline_version": "1.0",
+  "is_baseline": false,
+  "comparison": {
+    "before_snapshot": "2026-02-15T21-09-59",
+    "after_snapshot": "2026-02-15T21-14-23",
+    "days_between": 0
+  },
+  "summary": {
+    "total_changes": 0,
+    "significance": "none",
+    "top_changes": []
+  },
+  "permits": {
+    "total_before": 3752,
+    "total_after": 3752,
+    "net_change": 0,
+    "new_permits": [],
+    "removed_permits": [],
+    "by_ward": {},
+    "by_type": {}
+  },
+  "hotels_osm": {
+    "total_before": 700,
+    "total_after": 700,
+    "net_change": 0,
+    "new_hotels": [],
+    "removed_hotels": [],
+    "modified_hotels": []
+  },
+  "tourism_pois": {
+    "total_before": 6732,
+    "total_after": 6732,
+    "net_change": 0,
+    "added": 0,
+    "removed": 0
+  },
+  "signals": {
+    "city_totals": {
+      "total_facilities": {
+        "before": 4855,
+        "after": 4855,
+        "delta": 0
+      },
+      "friction_pct": {
+        "before": 16.7,
+        "after": 16.7,
+        "delta": 0.0
+      },
+      "growth_ratio": {
+        "before": 0.7,
+        "after": 0.7,
+        "delta": 0.0
+      },
+      "kani_dominance_pct": {
+        "before": 83.0,
+        "after": 83.0,
+        "delta": 0.0
+      }
+    },
+    "wards": {},
+    "alert_level_changes": [],
+    "significant_metric_shifts": []
+  },
+  "risk": {
+    "city_summary": {
+      "mean_risk": {
+        "before": 59.4,
+        "after": 59.4,
+        "delta": 0.0
+      },
+      "high_risk_count": {
+        "before": 1681,
+        "after": 1681,
+        "delta": 0
+      },
+      "total_facilities": {
+        "before": 5555,
+        "after": 5555,
+        "delta": 0
+      }
+    },
+    "ward_changes": {}
+  },
+  "attractiveness": {
+    "city_mean": {
+      "before": 56.4,
+      "after": 56.4,
+      "delta": 0.0
+    },
+    "ranking_changes": [],
+    "label_changes": [],
+    "score_shifts": {}
+  }
+}

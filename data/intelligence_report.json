@@ -1,0 +1,220 @@
+{
+  "report_id": "2026-02-15T21-14-23",
+  "generated_at": "2026-02-16T06:00:43",
+  "is_baseline": false,
+  "period": {
+    "from": "2026-02-15",
+    "to": "2026-02-15",
+    "days": 0
+  },
+  "executive_summary": "No significant changes detected this period. Market conditions remain stable across all wards.",
+  "alerts": [],
+  "permit_intelligence": [],
+  "permit_velocity_intelligence": [
+    {
+      "ward": null,
+      "scope": "city",
+      "headline": "City-wide: 18.6 permits/month (steady)",
+      "narrative": "City-wide permit issuance at 18.6 permits/month (trailing 12 months, -0.4% YoY). Market momentum: steady."
+    },
+    {
+      "ward": "下京区",
+      "scope": "ward",
+      "headline": "Shimogyo: 4.5/month (steady)",
+      "narrative": "Shimogyo: 4.5 permits/month, +10.2% YoY"
+    },
+    {
+      "ward": "中京区",
+      "scope": "ward",
+      "headline": "Nakagyo: 2.8/month (decelerating)",
+      "narrative": "Nakagyo: 2.8 permits/month, -22.7% YoY — cooling off"
+    },
+    {
+      "ward": "伏見区",
+      "scope": "ward",
+      "headline": "Fushimi: 0.8/month (decelerating)",
+      "narrative": "Fushimi: 0.8 permits/month, -40.0% YoY — cooling off"
+    },
+    {
+      "ward": "北区",
+      "scope": "ward",
+      "headline": "Kita: 0.4/month (accelerating)",
+      "narrative": "Kita: 0.4 permits/month, +150.0% YoY — growth signal"
+    },
+    {
+      "ward": "南区",
+      "scope": "ward",
+      "headline": "Minami: 4.2/month (accelerating)",
+      "narrative": "Minami: 4.2 permits/month, +27.5% YoY — accelerating into a saturated market"
+    },
+    {
+      "ward": "右京区",
+      "scope": "ward",
+      "headline": "Ukyo: 0.2/month (accelerating)",
+      "narrative": "Ukyo: 0.2 permits/month, +50.0% YoY — growth signal"
+    },
+    {
+      "ward": "左京区",
+      "scope": "ward",
+      "headline": "Sakyo: 0.6/month (accelerating)",
+      "narrative": "Sakyo: 0.6 permits/month, +250.0% YoY — growth signal"
+    },
+    {
+      "ward": "東山区",
+      "scope": "ward",
+      "headline": "Higashiyama: 3.8/month (steady)",
+      "narrative": "Higashiyama: 3.8 permits/month, -17.9% YoY"
+    }
+  ],
+  "hotel_market_intelligence": [],
+  "ward_summaries": {
+    "上京区": {
+      "ward_en": "Kamigyo",
+      "strategy": "Balanced",
+      "trajectory": "stable",
+      "alert_level": "moderate",
+      "total_facilities": 372,
+      "attractiveness_score": 45.0,
+      "attractiveness_label": "Moderate",
+      "permit_velocity": 1.0,
+      "permit_momentum": "steady",
+      "narrative": "Kamigyo (上京区): permit velocity 1.0/month (steady).",
+      "recommendation": "Stable conditions — standard monitoring"
+    },
+    "下京区": {
+      "ward_en": "Shimogyo",
+      "strategy": "Contested Growth",
+      "trajectory": "stable",
+      "alert_level": "high",
+      "total_facilities": 1097,
+      "attractiveness_score": 42.1,
+      "attractiveness_label": "Moderate",
+      "permit_velocity": 4.5,
+      "permit_momentum": "steady",
+      "narrative": "Shimogyo (下京区): permit velocity 4.5/month (steady).",
+      "recommendation": "Stable conditions — standard monitoring"
+    },
+    "中京区": {
+      "ward_en": "Nakagyo",
+      "strategy": "Growth Opportunity",
+      "trajectory": "stable",
+      "alert_level": "low",
+      "total_facilities": 700,
+      "attractiveness_score": 48.8,
+      "attractiveness_label": "Moderate",
+      "permit_velocity": 2.8,
+      "permit_momentum": "decelerating",
+      "narrative": "Nakagyo (中京区): permit velocity 2.8/month (decelerating).",
+      "recommendation": "Stable conditions — standard monitoring"
+    },
+    "伏見区": {
+      "ward_en": "Fushimi",
+      "strategy": "Balanced",
+      "trajectory": "stable",
+      "alert_level": "low",
+      "total_facilities": 260,
+      "attractiveness_score": 71.2,
+      "attractiveness_label": "High",
+      "permit_velocity": 0.8,
+      "permit_momentum": "decelerating",
+      "narrative": "Fushimi (伏見区): permit velocity 0.8/month (decelerating).",
+      "recommendation": "Strong structural position — favourable entry conditions"
+    },
+    "北区": {
+      "ward_en": "Kita",
+      "strategy": "Balanced",
+      "trajectory": "stable",
+      "alert_level": "moderate",
+      "total_facilities": 167,
+      "attractiveness_score": 54.8,
+      "attractiveness_label": "Moderate",
+      "permit_velocity": 0.4,
+      "permit_momentum": "accelerating",
+      "narrative": "Kita (北区): permit velocity 0.4/month (accelerating).",
+      "recommendation": "Stable conditions — standard monitoring"
+    },
+    "南区": {
+      "ward_en": "Minami",
+      "strategy": "Balanced",
+      "trajectory": "stable",
+      "alert_level": "high",
+      "total_facilities": 688,
+      "attractiveness_score": 39.4,
+      "attractiveness_label": "Challenging",
+      "permit_velocity": 4.2,
+      "permit_momentum": "accelerating",
+      "narrative": "Minami (南区): permit velocity 4.2/month (accelerating).",
+      "recommendation": "High barriers — consider alternative wards"
+    },
+    "右京区": {
+      "ward_en": "Ukyo",
+      "strategy": "Growth Opportunity",
+      "trajectory": "stable",
+      "alert_level": "low",
+      "total_facilities": 208,
+      "attractiveness_score": 68.1,
+      "attractiveness_label": "Moderate",
+      "permit_velocity": 0.2,
+      "permit_momentum": "accelerating",
+      "narrative": "Ukyo (右京区): permit velocity 0.2/month (accelerating).",
+      "recommendation": "Stable conditions — standard monitoring"
+    },
+    "山科区": {
+      "ward_en": "Yamashina",
+      "strategy": "Balanced",
+      "trajectory": "stable",
+      "alert_level": "low",
+      "total_facilities": 40,
+      "attractiveness_score": 70.9,
+      "attractiveness_label": "High",
+      "permit_velocity": 0.1,
+      "permit_momentum": "dormant",
+      "narrative": "Yamashina: no significant changes.",
+      "recommendation": "Strong structural position — favourable entry conditions"
+    },
+    "左京区": {
+      "ward_en": "Sakyo",
+      "strategy": "Contested Growth",
+      "trajectory": "stable",
+      "alert_level": "moderate",
+      "total_facilities": 267,
+      "attractiveness_score": 63.4,
+      "attractiveness_label": "Moderate",
+      "permit_velocity": 0.6,
+      "permit_momentum": "accelerating",
+      "narrative": "Sakyo (左京区): permit velocity 0.6/month (accelerating).",
+      "recommendation": "Stable conditions — standard monitoring"
+    },
+    "東山区": {
+      "ward_en": "Higashiyama",
+      "strategy": "Saturated Hotspot",
+      "trajectory": "stable",
+      "alert_level": "high",
+      "total_facilities": 1016,
+      "attractiveness_score": 38.5,
+      "attractiveness_label": "Challenging",
+      "permit_velocity": 3.8,
+      "permit_momentum": "steady",
+      "narrative": "Higashiyama (東山区): permit velocity 3.8/month (steady).",
+      "recommendation": "High barriers — consider alternative wards"
+    },
+    "西京区": {
+      "ward_en": "Nishikyo",
+      "strategy": "Balanced",
+      "trajectory": "stable",
+      "alert_level": "low",
+      "total_facilities": 40,
+      "attractiveness_score": 69.4,
+      "attractiveness_label": "Moderate",
+      "permit_velocity": 0.1,
+      "permit_momentum": "dormant",
+      "narrative": "Nishikyo: no significant changes.",
+      "recommendation": "Stable conditions — standard monitoring"
+    }
+  },
+  "data_quality": {
+    "pipeline_status": "completed",
+    "comparison_days": 0,
+    "significance": "none"
+  }
+}

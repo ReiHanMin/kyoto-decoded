@@ -1,0 +1,425 @@
+{
+  "city_totals": {
+    "total_facilities": 4855,
+    "permits": 3739,
+    "hotel_ryokan": 635,
+    "simple_lodging": 3104,
+    "minpaku_units": 1116,
+    "minpaku_buildings": 592,
+    "osm_hotels": 700,
+    "friction_pct": 16.7,
+    "growth_ratio": 0.7,
+    "kani_dominance_pct": 83.0
+  },
+  "wards": {
+    "上京区": {
+      "name_en": "Kamigyo",
+      "saturation": {
+        "total": 372,
+        "hotel_ryokan": 16,
+        "simple_lodging": 261,
+        "minpaku_units": 95,
+        "minpaku_buildings": 43,
+        "osm_hotels": 2,
+        "city_share_pct": 7.7
+      },
+      "friction": {
+        "all_pct": 26.3,
+        "simple_lodging_pct": 27.6,
+        "minpaku_pct": 21.1,
+        "count": 98
+      },
+      "growth": {
+        "permits_2018_2019": 76,
+        "permits_2023_plus": 35,
+        "ratio": 0.46
+      },
+      "kani_dominance_pct": 94.2,
+      "stacking": {
+        "avg_units": 2.2,
+        "buildings_3plus": 7,
+        "max_units": 27
+      },
+      "composite_score": 0.606,
+      "alert_level": "moderate"
+    },
+    "下京区": {
+      "name_en": "Shimogyo",
+      "saturation": {
+        "total": 1097,
+        "hotel_ryokan": 180,
+        "simple_lodging": 737,
+        "minpaku_units": 180,
+        "minpaku_buildings": 68,
+        "osm_hotels": 29,
+        "city_share_pct": 22.6
+      },
+      "friction": {
+        "all_pct": 9.3,
+        "simple_lodging_pct": 11.0,
+        "minpaku_pct": 11.1,
+        "count": 102
+      },
+      "growth": {
+        "permits_2018_2019": 241,
+        "permits_2023_plus": 174,
+        "ratio": 0.72
+      },
+      "kani_dominance_pct": 80.4,
+      "stacking": {
+        "avg_units": 2.6,
+        "buildings_3plus": 19,
+        "max_units": 18
+      },
+      "composite_score": 0.733,
+      "alert_level": "high"
+    },
+    "中京区": {
+      "name_en": "Nakagyo",
+      "saturation": {
+        "total": 700,
+        "hotel_ryokan": 127,
+        "simple_lodging": 471,
+        "minpaku_units": 102,
+        "minpaku_buildings": 68,
+        "osm_hotels": 18,
+        "city_share_pct": 14.4
+      },
+      "friction": {
+        "all_pct": 3.3,
+        "simple_lodging_pct": 3.6,
+        "minpaku_pct": 4.9,
+        "count": 23
+      },
+      "growth": {
+        "permits_2018_2019": 167,
+        "permits_2023_plus": 105,
+        "ratio": 0.63
+      },
+      "kani_dominance_pct": 78.8,
+      "stacking": {
+        "avg_units": 1.5,
+        "buildings_3plus": 5,
+        "max_units": 12
+      },
+      "composite_score": 0.456,
+      "alert_level": "low"
+    },
+    "伏見区": {
+      "name_en": "Fushimi",
+      "saturation": {
+        "total": 260,
+        "hotel_ryokan": 40,
+        "simple_lodging": 138,
+        "minpaku_units": 82,
+        "minpaku_buildings": 53,
+        "osm_hotels": 1,
+        "city_share_pct": 5.4
+      },
+      "friction": {
+        "all_pct": 1.2,
+        "simple_lodging_pct": 0.0,
+        "minpaku_pct": 2.4,
+        "count": 3
+      },
+      "growth": {
+        "permits_2018_2019": 46,
+        "permits_2023_plus": 34,
+        "ratio": 0.74
+      },
+      "kani_dominance_pct": 77.5,
+      "stacking": {
+        "avg_units": 1.5,
+        "buildings_3plus": 8,
+        "max_units": 8
+      },
+      "composite_score": 0.334,
+      "alert_level": "low"
+    },
+    "北区": {
+      "name_en": "Kita",
+      "saturation": {
+        "total": 167,
+        "hotel_ryokan": 8,
+        "simple_lodging": 84,
+        "minpaku_units": 75,
+        "minpaku_buildings": 45,
+        "osm_hotels": 2,
+        "city_share_pct": 3.4
+      },
+      "friction": {
+        "all_pct": 27.5,
+        "simple_lodging_pct": 39.3,
+        "minpaku_pct": 17.3,
+        "count": 46
+      },
+      "growth": {
+        "permits_2018_2019": 27,
+        "permits_2023_plus": 8,
+        "ratio": 0.3
+      },
+      "kani_dominance_pct": 91.3,
+      "stacking": {
+        "avg_units": 1.7,
+        "buildings_3plus": 4,
+        "max_units": 15
+      },
+      "composite_score": 0.47,
+      "alert_level": "moderate"
+    },
+    "南区": {
+      "name_en": "Minami",
+      "saturation": {
+        "total": 688,
+        "hotel_ryokan": 52,
+        "simple_lodging": 494,
+        "minpaku_units": 142,
+        "minpaku_buildings": 94,
+        "osm_hotels": 10,
+        "city_share_pct": 14.2
+      },
+      "friction": {
+        "all_pct": 26.6,
+        "simple_lodging_pct": 28.3,
+        "minpaku_pct": 26.8,
+        "count": 183
+      },
+      "growth": {
+        "permits_2018_2019": 154,
+        "permits_2023_plus": 133,
+        "ratio": 0.86
+      },
+      "kani_dominance_pct": 90.5,
+      "stacking": {
+        "avg_units": 1.5,
+        "buildings_3plus": 5,
+        "max_units": 19
+      },
+      "composite_score": 0.707,
+      "alert_level": "high"
+    },
+    "右京区": {
+      "name_en": "Ukyo",
+      "saturation": {
+        "total": 208,
+        "hotel_ryokan": 25,
+        "simple_lodging": 89,
+        "minpaku_units": 94,
+        "minpaku_buildings": 52,
+        "osm_hotels": 2,
+        "city_share_pct": 4.3
+      },
+      "friction": {
+        "all_pct": 0.0,
+        "simple_lodging_pct": 0.0,
+        "minpaku_pct": 0.0,
+        "count": 0
+      },
+      "growth": {
+        "permits_2018_2019": 19,
+        "permits_2023_plus": 8,
+        "ratio": 0.42
+      },
+      "kani_dominance_pct": 78.1,
+      "stacking": {
+        "avg_units": 1.8,
+        "buildings_3plus": 8,
+        "max_units": 11
+      },
+      "composite_score": 0.273,
+      "alert_level": "low"
+    },
+    "山科区": {
+      "name_en": "Yamashina",
+      "saturation": {
+        "total": 40,
+        "hotel_ryokan": 4,
+        "simple_lodging": 21,
+        "minpaku_units": 15,
+        "minpaku_buildings": 15,
+        "osm_hotels": 0,
+        "city_share_pct": 0.8
+      },
+      "friction": {
+        "all_pct": 0.0,
+        "simple_lodging_pct": 0.0,
+        "minpaku_pct": 0.0,
+        "count": 0
+      },
+      "growth": {
+        "permits_2018_2019": 11,
+        "permits_2023_plus": 2,
+        "ratio": 0.18
+      },
+      "kani_dominance_pct": 84.0,
+      "stacking": {
+        "avg_units": 1.0,
+        "buildings_3plus": 0,
+        "max_units": 1
+      },
+      "composite_score": 0.125,
+      "alert_level": "low"
+    },
+    "左京区": {
+      "name_en": "Sakyo",
+      "saturation": {
+        "total": 267,
+        "hotel_ryokan": 50,
+        "simple_lodging": 127,
+        "minpaku_units": 90,
+        "minpaku_buildings": 61,
+        "osm_hotels": 6,
+        "city_share_pct": 5.5
+      },
+      "friction": {
+        "all_pct": 34.5,
+        "simple_lodging_pct": 37.8,
+        "minpaku_pct": 42.2,
+        "count": 92
+      },
+      "growth": {
+        "permits_2018_2019": 31,
+        "permits_2023_plus": 13,
+        "ratio": 0.42
+      },
+      "kani_dominance_pct": 71.8,
+      "stacking": {
+        "avg_units": 1.5,
+        "buildings_3plus": 5,
+        "max_units": 12
+      },
+      "composite_score": 0.493,
+      "alert_level": "moderate"
+    },
+    "東山区": {
+      "name_en": "Higashiyama",
+      "saturation": {
+        "total": 1016,
+        "hotel_ryokan": 117,
+        "simple_lodging": 667,
+        "minpaku_units": 232,
+        "minpaku_buildings": 85,
+        "osm_hotels": 23,
+        "city_share_pct": 20.9
+      },
+      "friction": {
+        "all_pct": 25.9,
+        "simple_lodging_pct": 27.9,
+        "minpaku_pct": 27.2,
+        "count": 263
+      },
+      "growth": {
+        "permits_2018_2019": 182,
+        "permits_2023_plus": 158,
+        "ratio": 0.87
+      },
+      "kani_dominance_pct": 85.1,
+      "stacking": {
+        "avg_units": 2.7,
+        "buildings_3plus": 20,
+        "max_units": 44
+      },
+      "composite_score": 0.885,
+      "alert_level": "high"
+    },
+    "西京区": {
+      "name_en": "Nishikyo",
+      "saturation": {
+        "total": 40,
+        "hotel_ryokan": 16,
+        "simple_lodging": 15,
+        "minpaku_units": 9,
+        "minpaku_buildings": 8,
+        "osm_hotels": 2,
+        "city_share_pct": 0.8
+      },
+      "friction": {
+        "all_pct": 0.0,
+        "simple_lodging_pct": 0.0,
+        "minpaku_pct": 0.0,
+        "count": 0
+      },
+      "growth": {
+        "permits_2018_2019": 7,
+        "permits_2023_plus": 1,
+        "ratio": 0.14
+      },
+      "kani_dominance_pct": 48.4,
+      "stacking": {
+        "avg_units": 1.1,
+        "buildings_3plus": 0,
+        "max_units": 2
+      },
+      "composite_score": 0.009,
+      "alert_level": "low"
+    }
+  },
+  "ranking": [
+    {
+      "ward": "東山区",
+      "name_en": "Higashiyama",
+      "score": 0.885,
+      "alert": "high"
+    },
+    {
+      "ward": "下京区",
+      "name_en": "Shimogyo",
+      "score": 0.733,
+      "alert": "high"
+    },
+    {
+      "ward": "南区",
+      "name_en": "Minami",
+      "score": 0.707,
+      "alert": "high"
+    },
+    {
+      "ward": "上京区",
+      "name_en": "Kamigyo",
+      "score": 0.606,
+      "alert": "moderate"
+    },
+    {
+      "ward": "左京区",
+      "name_en": "Sakyo",
+      "score": 0.493,
+      "alert": "moderate"
+    },
+    {
+      "ward": "北区",
+      "name_en": "Kita",
+      "score": 0.47,
+      "alert": "moderate"
+    },
+    {
+      "ward": "中京区",
+      "name_en": "Nakagyo",
+      "score": 0.456,
+      "alert": "low"
+    },
+    {
+      "ward": "伏見区",
+      "name_en": "Fushimi",
+      "score": 0.334,
+      "alert": "low"
+    },
+    {
+      "ward": "右京区",
+      "name_en": "Ukyo",
+      "score": 0.273,
+      "alert": "low"
+    },
+    {
+      "ward": "山科区",
+      "name_en": "Yamashina",
+      "score": 0.125,
+      "alert": "low"
+    },
+    {
+      "ward": "西京区",
+      "name_en": "Nishikyo",
+      "score": 0.009,
+      "alert": "low"
+    }
+  ]
+}

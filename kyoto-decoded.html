@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Kyoto Decoded v0.9</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    #map { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+
+    /* --- Control Panel --- */
+    #panel {
+      position: absolute; top: 12px; left: 12px; z-index: 1000;
+      background: rgba(255,255,255,0.95); border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15); width: 320px;
+      font-size: 13px; color: #222; overflow: hidden;
+    }
+    #panel-header {
+      background: #1a1a2e; color: #fff; padding: 12px 14px;
+      font-size: 15px; font-weight: 600; letter-spacing: 0.5px;
+    }
+    #panel-header small { font-weight: 400; opacity: 0.7; font-size: 11px; display: block; margin-top: 2px; }
+
+    /* Metrics bar */
+    #metrics {
+      display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .metric {
+      padding: 10px 14px; border-right: 1px solid #e0e0e0;
+      text-align: center;
+    }
+    .metric:last-child { border-right: none; }
+    .metric .val { font-size: 20px; font-weight: 700; color: #1a1a2e; }
+    .metric .lbl { font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* Controls */
+    #controls { padding: 10px 14px; }
+    #controls label { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+    #controls select, #controls button, #controls input[type="range"] {
+      width: 100%; padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px;
+      font-size: 12px; background: #fff; cursor: pointer; margin-bottom: 6px;
+    }
+    #controls input[type="range"] {
+      padding: 2px 0; border: none; accent-color: #1a1a2e;
+    }
+    .slider-labels {
+      display: flex; justify-content: space-between; font-size: 10px; color: #888;
+      margin-top: -4px; margin-bottom: 6px;
+    }
+    .slider-labels .slider-val { font-weight: 600; color: #222; }
+    #controls button { background: #1a1a2e; color: #fff; border: none; font-weight: 600; }
+    #controls button.active { background: #e74c3c; }
+
+    /* Signals */
+    #signals { padding: 10px 14px; }
+    .signal {
+      background: #f8f8f8; border-radius: 6px; padding: 8px 10px;
+      margin-bottom: 6px; border-left: 3px solid #ccc;
+    }
+    .signal .sig-title { font-size: 11px; color: #666; }
+    .signal .sig-value { font-size: 18px; font-weight: 700; }
+    .signal .sig-change { font-size: 11px; }
+    .signal .sig-change.up { color: #e74c3c; }
+    .signal .sig-change.down { color: #27ae60; }
+    .signal-scenic { border-left-color: #ff6600; }
+    .signal-commercial { border-left-color: #FF1493; }
+    .signal-friction { border-left-color: #e74c3c; }
+
+    /* Collapse toggle */
+    #panel-toggle {
+      position: absolute; top: 12px; left: 12px; z-index: 1001;
+      display: none; background: rgba(255,255,255,0.95); border: none;
+      border-radius: 6px; padding: 8px 12px; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); font-size: 14px;
+    }
+    #panel.collapsed { display: none; }
+    #panel.collapsed + #panel-toggle { display: block; }
+
+    /* Stacking legend */
+    #stacking-legend {
+      padding: 8px 14px; border-top: 1px solid #e0e0e0;
+      font-size: 11px; color: #666; display: none;
+    }
+    #stacking-legend .legend-row { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+    #stacking-legend .dot {
+      border-radius: 50%; background: #2563eb; opacity: 0.7; flex-shrink: 0;
+    }
+
+    /* Hotel legend */
+    #hotel-legend {
+      padding: 8px 14px; border-top: 1px solid #e0e0e0;
+      font-size: 11px; color: #666;
+    }
+    #hotel-legend .legend-row { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+    #hotel-legend .legend-swatch {
+      width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; transform: rotate(45deg);
+    }
+
+    /* Permit legend */
+    #permit-legend {
+      padding: 8px 14px; border-top: 1px solid #e0e0e0;
+      font-size: 11px; color: #666;
+    }
+    #permit-legend .legend-row { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+    #permit-legend .legend-swatch {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    }
+
+    /* Ward Intelligence panel */
+    #ward-intel {
+      padding: 10px 14px;
+    }
+    .intel-row {
+      display: flex; align-items: center; gap: 6px;
+      margin-bottom: 5px; font-size: 11px;
+    }
+    .intel-label { width: 80px; color: #666; flex-shrink: 0; }
+    .intel-bar {
+      flex: 1; height: 14px; background: #eee; border-radius: 3px;
+      overflow: hidden; position: relative;
+    }
+    .intel-fill {
+      height: 100%; border-radius: 3px;
+      transition: width 0.3s ease, background-color 0.3s ease;
+      min-width: 2px;
+    }
+    .intel-value { width: 42px; text-align: right; font-weight: 600; color: #222; font-size: 11px; flex-shrink: 0; }
+    .intel-alert {
+      margin-top: 8px; padding: 6px 10px; border-radius: 4px;
+      font-size: 12px; font-weight: 600; text-align: center;
+    }
+    .intel-alert.high { background: #fde8e8; color: #c0392b; }
+    .intel-alert.moderate { background: #fef6e4; color: #d68910; }
+    .intel-alert.low { background: #e8f8f5; color: #1e8449; }
+
+    /* City overview ranking */
+    #city-overview { font-size: 11px; }
+    #city-overview .rank-row {
+      display: flex; align-items: center; gap: 6px;
+      padding: 4px 0; border-bottom: 1px solid #f0f0f0;
+    }
+    #city-overview .rank-row:last-child { border-bottom: none; }
+    .rank-num { font-weight: 700; color: #888; width: 16px; }
+    .rank-name { flex: 1; font-weight: 600; }
+    .rank-score { width: 36px; text-align: right; }
+    .rank-badge {
+      font-size: 9px; padding: 1px 5px; border-radius: 3px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .rank-badge.high { background: #fde8e8; color: #c0392b; }
+    .rank-badge.moderate { background: #fef6e4; color: #d68910; }
+    .rank-badge.low { background: #e8f8f5; color: #1e8449; }
+
+    /* Scenario panel */
+    #scenario-panel {
+      padding: 10px 14px;
+    }
+    #scenario-result { margin-top: 6px; }
+    .scenario-bar-label { font-size: 10px; color: #888; margin-bottom: 1px; }
+
+    /* Risk legend */
+    #risk-legend {
+      padding: 8px 14px; border-top: 1px solid #e0e0e0;
+      font-size: 11px; color: #666; display: none;
+    }
+    #risk-legend .legend-row { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+    #risk-legend .legend-swatch {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    }
+
+    /* Cross-validation legend */
+    #cv-legend {
+      padding: 8px 14px; border-top: 1px solid #e0e0e0;
+      font-size: 11px; color: #666; display: none;
+    }
+    #cv-legend .legend-row { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+    #cv-legend .legend-swatch {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    }
+
+    /* Ward choropleth legend */
+    #ward-choropleth-legend {
+      padding: 8px 14px; border-top: 1px solid #e0e0e0;
+      font-size: 11px; color: #666;
+    }
+    #ward-choropleth-legend .legend-row { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+    #ward-choropleth-legend .legend-swatch {
+      width: 14px; height: 10px; flex-shrink: 0;
+    }
+    .choropleth-ramp {
+      display: flex; height: 10px; border-radius: 2px; overflow: hidden; margin: 4px 0;
+    }
+    .choropleth-ramp div { flex: 1; }
+    .choropleth-labels { display: flex; justify-content: space-between; font-size: 9px; color: #999; }
+
+    /* Demand model panel */
+    #demand-panel {
+      padding: 10px 14px;
+    }
+    .demand-gauge {
+      display: flex; align-items: center; gap: 6px;
+      margin-bottom: 5px; font-size: 11px;
+    }
+    .demand-gauge .gauge-label { width: 80px; color: #666; flex-shrink: 0; }
+    .demand-gauge .gauge-bar {
+      flex: 1; height: 14px; background: #eee; border-radius: 3px;
+      overflow: hidden; position: relative;
+    }
+    .demand-gauge .gauge-fill {
+      height: 100%; border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+    .demand-gauge .gauge-value {
+      width: 42px; text-align: right; font-weight: 600; color: #222;
+      font-size: 11px; flex-shrink: 0;
+    }
+    .strategy-badge {
+      display: inline-block; font-size: 10px; padding: 2px 8px;
+      border-radius: 3px; font-weight: 600; letter-spacing: 0.3px;
+      margin-top: 6px;
+    }
+    .strategy-badge.saturated_hotspot { background: #fde8e8; color: #c0392b; }
+    .strategy-badge.growth_opportunity { background: #e8f6fd; color: #2471a3; }
+    .strategy-badge.contested_growth { background: #fef6e4; color: #b7791f; }
+    .strategy-badge.oversaturated { background: #fef6e4; color: #d68910; }
+    .strategy-badge.balanced { background: #e8f8f5; color: #1e8449; }
+    .strategy-badge.peripheral { background: #f0f0f0; color: #888; }
+    .demand-probabilities {
+      display: flex; gap: 8px; margin-top: 8px;
+    }
+    .prob-box {
+      flex: 1; text-align: center; padding: 6px 4px;
+      border-radius: 4px; background: #f8f8f8;
+    }
+    .prob-box .prob-value { font-size: 16px; font-weight: 700; }
+    .prob-box .prob-label { font-size: 9px; color: #666; text-transform: uppercase; letter-spacing: 0.3px; }
+    .sparkline-row {
+      margin-top: 8px;
+    }
+    .sparkline-row .spark-label {
+      font-size: 10px; color: #888; margin-bottom: 2px;
+    }
+    .sparkline-svg { width: 100%; height: 120px; cursor: crosshair; }
+    .chart-container { position: relative; }
+    .chart-tooltip {
+      position: absolute; pointer-events: none; z-index: 2000;
+      background: rgba(26,26,46,0.92); color: #fff; font-size: 11px;
+      padding: 6px 10px; border-radius: 4px; white-space: nowrap;
+      display: none; line-height: 1.5;
+    }
+    .chart-tooltip b { color: #7ec8e3; }
+
+    /* Revenue Intelligence panel */
+    #revenue-panel { padding: 10px 14px; }
+    .revenue-stat {
+      display: flex; align-items: center; gap: 6px;
+      margin-bottom: 5px; font-size: 11px;
+    }
+    .revenue-stat .rev-label { width: 80px; color: #666; flex-shrink: 0; }
+    .revenue-stat .rev-bar {
+      flex: 1; height: 14px; background: #eee; border-radius: 3px;
+      overflow: hidden; position: relative;
+    }
+    .revenue-stat .rev-fill {
+      height: 100%; border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+    .revenue-stat .rev-value {
+      width: 58px; text-align: right; font-weight: 600; color: #222;
+      font-size: 11px; flex-shrink: 0;
+    }
+    .attract-badge {
+      display: inline-block; font-size: 10px; padding: 2px 8px;
+      border-radius: 3px; font-weight: 600; letter-spacing: 0.3px;
+      margin-top: 6px;
+    }
+    .attract-badge.high { background: #e8f6fd; color: #2471a3; }
+    .attract-badge.moderate { background: #fef6e4; color: #b7791f; }
+    .attract-badge.challenging { background: #fde8e8; color: #c0392b; }
+    .tax-toggle {
+      display: flex; gap: 0; margin: 8px 0 4px;
+      border: 1px solid #ccc; border-radius: 4px; overflow: hidden;
+    }
+    .tax-toggle button {
+      flex: 1; padding: 4px 6px; font-size: 10px; border: none;
+      background: #f8f8f8; color: #666; cursor: pointer;
+      font-weight: 500; transition: all 0.2s;
+    }
+    .tax-toggle button.active {
+      background: #1a1a2e; color: #fff; font-weight: 600;
+    }
+    .attract-components {
+      margin-top: 6px; font-size: 10px;
+    }
+    .attract-row {
+      display: flex; align-items: center; gap: 4px; margin-bottom: 3px;
+    }
+    .attract-row .ac-label { width: 70px; color: #888; flex-shrink: 0; font-size: 10px; }
+    .attract-row .ac-bar {
+      flex: 1; height: 8px; background: #eee; border-radius: 2px; overflow: hidden;
+    }
+    .attract-row .ac-fill { height: 100%; border-radius: 2px; background: #3498db; }
+    .attract-row .ac-val { width: 28px; text-align: right; color: #666; font-size: 10px; }
+    .rev-source-note {
+      font-size: 9px; color: #aaa; margin-top: 6px; line-height: 1.3;
+    }
+
+    /* Accordion sections */
+    .accordion-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px; border-top: 1px solid #e0e0e0;
+      cursor: pointer; user-select: none; background: #fafafa;
+    }
+    .accordion-header:hover { background: #f0f0f0; }
+    .accordion-header h3 {
+      font-size: 11px; color: #666; text-transform: uppercase;
+      letter-spacing: 0.5px; margin: 0; font-weight: 600;
+    }
+    .accordion-chevron {
+      font-size: 10px; color: #999; transition: transform 0.2s ease;
+    }
+    .accordion-header.collapsed .accordion-chevron { transform: rotate(-90deg); }
+    .accordion-body {
+      overflow: hidden; transition: max-height 0.25s ease;
+    }
+    .accordion-body.collapsed {
+      max-height: 0 !important;
+    }
+
+    /* Info tooltips */
+    .info-tip {
+      display: inline-block; width: 13px; height: 13px; line-height: 13px;
+      text-align: center; font-size: 9px; font-weight: 700; font-style: normal;
+      color: #999; background: #eee; border-radius: 50%; cursor: help;
+      margin-left: 3px; position: relative; vertical-align: middle;
+    }
+    .info-tip:hover { background: #ddd; color: #555; }
+    .info-tip .tip-text {
+      display: none; position: absolute; left: 50%; bottom: 120%;
+      transform: translateX(-50%); width: 200px; padding: 6px 8px;
+      background: rgba(26,26,46,0.95); color: #fff; font-size: 10px;
+      font-weight: 400; font-style: normal; border-radius: 4px;
+      line-height: 1.4; z-index: 3000; pointer-events: none;
+      text-align: left; letter-spacing: 0; text-transform: none;
+    }
+    .info-tip:hover .tip-text { display: block; }
+    .info-tip .tip-text::after {
+      content: ''; position: absolute; top: 100%; left: 50%;
+      transform: translateX(-50%); border: 5px solid transparent;
+      border-top-color: rgba(26,26,46,0.95);
+    }
+
+    /* Ward summary sentence */
+    #ward-summary {
+      padding: 8px 14px; font-size: 12px; color: #333;
+      line-height: 1.5; border-bottom: 1px solid #e0e0e0;
+      background: #fafafa; display: none;
+    }
+    #ward-summary .summary-ward-name { font-weight: 700; color: #1a1a2e; }
+
+    /* Investment summary card */
+    .invest-summary {
+      background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 6px;
+      padding: 8px 10px; margin-bottom: 8px; font-size: 11px; line-height: 1.5;
+    }
+    .invest-summary .invest-headline {
+      font-weight: 700; font-size: 12px; margin-bottom: 3px;
+    }
+    .invest-summary .invest-detail { color: #555; }
+    .invest-summary .invest-signal {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      margin-right: 4px; vertical-align: middle;
+    }
+
+    /* Panel scrollability for smaller screens */
+    #panel { max-height: calc(100vh - 24px); overflow-y: auto; }
+  </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<div id="panel">
+  <div id="panel-header">
+    Kyoto Decoded
+    <small>Tourism accommodation intelligence</small>
+  </div>
+
+  <div id="metrics">
+    <div class="metric"><div class="val" id="m-count">--</div><div class="lbl" id="m-count-label">Minpaku<span class="info-tip">i<span class="tip-text">Short-term rental registrations under the 2018 Housing Accommodation Business Act (民泊)</span></span></div></div>
+    <div class="metric"><div class="val" id="m-buildings">--</div><div class="lbl">Buildings<span class="info-tip">i<span class="tip-text">Unique building locations with minpaku registrations. One building may host multiple units.</span></span></div></div>
+    <div class="metric"><div class="val" id="m-hotels">--</div><div class="lbl">Hotels<span class="info-tip">i<span class="tip-text">Licensed hotels, ryokan, and hostels mapped in OpenStreetMap.</span></span></div></div>
+    <div class="metric"><div class="val" id="m-permits">--</div><div class="lbl">Permits<span class="info-tip">i<span class="tip-text">Hotel/inn operating permits issued by Kyoto City under the Inn Business Act (旅館業法).</span></span></div></div>
+  </div>
+
+  <!-- Ward summary sentence -->
+  <div id="ward-summary"></div>
+
+  <!-- Accordion: Controls -->
+  <div class="accordion-header" data-target="acc-controls">
+    <h3>Controls</h3>
+    <span class="accordion-chevron">&#9660;</span>
+  </div>
+  <div class="accordion-body" id="acc-controls">
+    <div id="controls">
+      <label>View mode</label>
+      <select id="view-mode">
+        <option value="units">Units (registrations)</option>
+        <option value="buildings">Buildings (unique locations)</option>
+      </select>
+
+      <label>Period</label>
+      <select id="period-mode">
+        <option value="all">All periods</option>
+        <option value="2018">2018 (Law enacted)</option>
+        <option value="2019">2019 (Kyoto restrictions)</option>
+        <option value="2020-2022">2020-2022 (COVID)</option>
+        <option value="2023+">2023+ (Recovery)</option>
+      </select>
+
+      <label>Filter</label>
+      <select id="filter-mode">
+        <option value="all">All properties</option>
+        <optgroup label="By location type">
+          <option value="scenic">Heritage/scenic zones</option>
+          <option value="non-scenic">Outside heritage zones</option>
+          <option value="commercial">Commercial zones</option>
+          <option value="residential">Residential zones</option>
+          <option value="friction">Community impact zones</option>
+        </optgroup>
+        <optgroup label="By risk level">
+          <option value="risk-high">High risk properties</option>
+          <option value="risk-moderate">Moderate risk properties</option>
+        </optgroup>
+        <optgroup label="By building type">
+          <option value="stacking3">Multi-unit buildings (3+)</option>
+          <option value="stacking10">Large multi-unit (10+)</option>
+          <option value="pseudo">Possible commercial conversions</option>
+        </optgroup>
+        <optgroup label="Data quality">
+          <option value="cv-unmatched-osm">Hotels without permits</option>
+          <option value="cv-unmatched-permit">Permits without listings</option>
+          <option value="cv-type-mismatch">Category mismatches</option>
+          <option value="cv-minpaku-cluster">Minpaku clusters</option>
+        </optgroup>
+      </select>
+
+      <label>Hotel permit timeline</label>
+      <input type="range" id="permit-year" min="1950" max="2026" value="2026" step="1">
+      <div class="slider-labels">
+        <span>1950</span>
+        <span class="slider-val" id="permit-year-label">Up to 2026</span>
+        <span>2026</span>
+      </div>
+
+      <label>Ward / Area</label>
+      <select id="ward-mode">
+        <option value="city">City overview</option>
+        <option value="下京区">Shimogyo (下京区)</option>
+        <option value="東山区">Higashiyama (東山区)</option>
+        <option value="中京区">Nakagyo (中京区)</option>
+        <option value="南区">Minami (南区)</option>
+        <option value="上京区">Kamigyo (上京区)</option>
+        <option value="左京区">Sakyo (左京区)</option>
+        <option value="北区">Kita (北区)</option>
+        <option value="伏見区">Fushimi (伏見区)</option>
+        <option value="右京区">Ukyo (右京区)</option>
+        <option value="山科区">Yamashina (山科区)</option>
+        <option value="西京区">Nishikyo (西京区)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Accordion: Market Trends -->
+  <div class="accordion-header collapsed" data-target="acc-signals">
+    <h3>Market Trends</h3>
+    <span class="accordion-chevron">&#9660;</span>
+  </div>
+  <div class="accordion-body collapsed" id="acc-signals">
+    <div id="signals">
+      <div class="signal signal-scenic">
+        <div class="sig-title">In scenic/heritage zones<span class="info-tip">i<span class="tip-text">Share of accommodation in designated landscape preservation areas. Higher = more concentration in heritage-sensitive areas.</span></span></div>
+        <div class="sig-value" id="sig-scenic">--</div>
+        <div class="sig-change" id="sig-scenic-delta"></div>
+      </div>
+      <div class="signal signal-commercial">
+        <div class="sig-title">In commercial zones<span class="info-tip">i<span class="tip-text">Share in commercial zoning. Commercial zones allow longer operating hours and higher-intensity use.</span></span></div>
+        <div class="sig-value" id="sig-commercial">--</div>
+        <div class="sig-change" id="sig-commercial-delta"></div>
+      </div>
+      <div class="signal signal-friction">
+        <div class="sig-title">Community impact zones<span class="info-tip">i<span class="tip-text">Accommodation in residential areas inside scenic districts — the highest-friction combination for neighbours and regulators.</span></span></div>
+        <div class="sig-value" id="sig-friction">--</div>
+        <div class="sig-change" id="sig-friction-delta"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accordion: Area Profile -->
+  <div class="accordion-header" data-target="acc-ward-intel">
+    <h3 id="ward-intel-title">Area Profile</h3>
+    <span class="accordion-chevron">&#9660;</span>
+  </div>
+  <div class="accordion-body" id="acc-ward-intel">
+    <div id="ward-intel">
+      <div id="city-overview">
+        <div class="rank-row"><div class="rank-num">1</div><div class="rank-name" id="rank-1-name">--</div><div class="rank-score" id="rank-1-score"></div><div class="rank-badge" id="rank-1-badge"></div></div>
+        <div class="rank-row"><div class="rank-num">2</div><div class="rank-name" id="rank-2-name">--</div><div class="rank-score" id="rank-2-score"></div><div class="rank-badge" id="rank-2-badge"></div></div>
+        <div class="rank-row"><div class="rank-num">3</div><div class="rank-name" id="rank-3-name">--</div><div class="rank-score" id="rank-3-score"></div><div class="rank-badge" id="rank-3-badge"></div></div>
+      </div>
+      <div id="ward-detail" style="display:none;">
+        <div class="intel-row">
+          <div class="intel-label">Saturation<span class="info-tip">i<span class="tip-text">How crowded this area is with accommodation. Higher = more competition for guests and greater regulatory scrutiny.</span></span></div>
+          <div class="intel-bar"><div class="intel-fill" id="intel-saturation"></div></div>
+          <div class="intel-value" id="intel-saturation-val">--</div>
+        </div>
+        <div class="intel-row">
+          <div class="intel-label">Friction<span class="info-tip">i<span class="tip-text">Share of properties in residential heritage zones — areas with the most neighbour complaints and strictest operating limits.</span></span></div>
+          <div class="intel-bar"><div class="intel-fill" id="intel-friction"></div></div>
+          <div class="intel-value" id="intel-friction-val">--</div>
+        </div>
+        <div class="intel-row">
+          <div class="intel-label">Growth<span class="info-tip">i<span class="tip-text">Recent permit activity vs. pre-pandemic levels. Above 1.0x = growing faster than before COVID.</span></span></div>
+          <div class="intel-bar"><div class="intel-fill" id="intel-growth"></div></div>
+          <div class="intel-value" id="intel-growth-val">--</div>
+        </div>
+        <div class="intel-row">
+          <div class="intel-label">Budget inns<span class="info-tip">i<span class="tip-text">Share of permits that are 簡易宿所 (simple lodging) — budget-tier inns. High share indicates a value-segment market, not premium.</span></span></div>
+          <div class="intel-bar"><div class="intel-fill" id="intel-kani"></div></div>
+          <div class="intel-value" id="intel-kani-val">--</div>
+        </div>
+        <div class="intel-row">
+          <div class="intel-label">Stacking<span class="info-tip">i<span class="tip-text">Average minpaku units per building. High stacking means operators run multiple units from single buildings — intensifies neighbourhood impact.</span></span></div>
+          <div class="intel-bar"><div class="intel-fill" id="intel-stacking"></div></div>
+          <div class="intel-value" id="intel-stacking-val">--</div>
+        </div>
+        <div class="intel-alert" id="intel-alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accordion: Market Balance -->
+  <div class="accordion-header collapsed" data-target="acc-demand">
+    <h3>Market Balance</h3>
+    <span class="accordion-chevron">&#9660;</span>
+  </div>
+  <div class="accordion-body collapsed" id="acc-demand">
+    <div id="demand-panel">
+      <div id="demand-content">
+        <div class="demand-gauge">
+          <div class="gauge-label">Demand<span class="info-tip">i<span class="tip-text">Tourist demand strength based on visitor volume, seasonality, and international share. Higher = stronger demand for accommodation.</span></span></div>
+          <div class="gauge-bar"><div class="gauge-fill" id="gauge-demand"></div></div>
+          <div class="gauge-value" id="gauge-demand-val">--</div>
+        </div>
+        <div class="demand-gauge">
+          <div class="gauge-label">Supply<span class="info-tip">i<span class="tip-text">Competitive pressure from existing accommodation. Higher = more facilities already operating, harder to win market share.</span></span></div>
+          <div class="gauge-bar"><div class="gauge-fill" id="gauge-supply"></div></div>
+          <div class="gauge-value" id="gauge-supply-val">--</div>
+        </div>
+        <div class="demand-gauge">
+          <div class="gauge-label">Saturation<span class="info-tip">i<span class="tip-text">How full the market is (0–100). Above 60 = limited room for new entrants. Below 30 = significant headroom.</span></span></div>
+          <div class="gauge-bar"><div class="gauge-fill" id="gauge-saturation"></div></div>
+          <div class="gauge-value" id="gauge-saturation-val">--</div>
+        </div>
+        <div class="demand-probabilities">
+          <div class="prob-box">
+            <div class="prob-value" id="prob-regulatory">--</div>
+            <div class="prob-label">Regulation risk<span class="info-tip">i<span class="tip-text">Likelihood of new rules restricting accommodation in this area (permit caps, operating limits, etc.).</span></span></div>
+          </div>
+          <div class="prob-box">
+            <div class="prob-value" id="prob-development">--</div>
+            <div class="prob-label">Growth potential<span class="info-tip">i<span class="tip-text">Likelihood this area will see significant new accommodation development. High demand + low saturation = high potential.</span></span></div>
+          </div>
+        </div>
+        <div id="demand-strategy"></div>
+        <div class="sparkline-row">
+          <div class="spark-label">Monthly demand trend (2023-2025)</div>
+          <div class="chart-container">
+            <svg class="sparkline-svg" id="sparkline-demand"></svg>
+            <div class="chart-tooltip" id="chart-tooltip"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accordion: Revenue & Investment -->
+  <div class="accordion-header" data-target="acc-revenue">
+    <h3>Revenue & Investment</h3>
+    <span class="accordion-chevron">&#9660;</span>
+  </div>
+  <div class="accordion-body" id="acc-revenue">
+    <div id="revenue-panel">
+      <div id="revenue-content">
+        <div class="invest-summary" id="invest-summary-card" style="display:none;"></div>
+        <div class="revenue-stat">
+          <div class="rev-label">ADR<span class="info-tip">i<span class="tip-text">Average Daily Rate — the average nightly room price. Higher ADR means guests pay more per night in this area.</span></span></div>
+          <div class="rev-bar"><div class="rev-fill" id="rev-adr-fill"></div></div>
+          <div class="rev-value" id="rev-adr-val">--</div>
+        </div>
+        <div class="revenue-stat">
+          <div class="rev-label">RevPAR<span class="info-tip">i<span class="tip-text">Revenue Per Available Room — ADR adjusted for occupancy. The key hotel profitability metric: what each room actually earns.</span></span></div>
+          <div class="rev-bar"><div class="rev-fill" id="rev-revpar-fill"></div></div>
+          <div class="rev-value" id="rev-revpar-val">--</div>
+        </div>
+        <div class="revenue-stat">
+          <div class="rev-label">Tax/night<span class="info-tip">i<span class="tip-text">Accommodation tax per guest per night. Paid by guests but affects pricing. Kyoto is revising this upward in March 2026.</span></span></div>
+          <div class="rev-bar"><div class="rev-fill" id="rev-tax-fill"></div></div>
+          <div class="rev-value" id="rev-tax-val">--</div>
+        </div>
+        <div class="tax-toggle">
+          <button id="tax-btn-current" class="active" onclick="setTaxMode('current')">Current tax</button>
+          <button id="tax-btn-2026" onclick="setTaxMode('2026')">2026 revision</button>
+        </div>
+        <div class="revenue-stat" style="margin-top:6px;">
+          <div class="rev-label">Land ¥/m²<span class="info-tip">i<span class="tip-text">Official assessed land price per square metre (公示地価 2025). Determines site acquisition cost — a major factor in investment returns.</span></span></div>
+          <div class="rev-bar"><div class="rev-fill" id="rev-land-fill"></div></div>
+          <div class="rev-value" id="rev-land-val">--</div>
+        </div>
+        <div id="revenue-attractiveness"></div>
+        <div class="attract-components" id="attract-components"></div>
+        <div class="sparkline-row" style="margin-top:6px;">
+          <div class="spark-label">Monthly RevPAR trend (2023-2025)</div>
+          <div class="chart-container">
+            <svg class="sparkline-svg" id="sparkline-revpar"></svg>
+            <div class="chart-tooltip" id="revpar-tooltip"></div>
+          </div>
+        </div>
+        <div class="rev-source-note" style="font-size:10px;color:#888;margin-top:8px;padding:6px 0;border-top:1px solid #eee;line-height:1.4;">
+          Sources: ADR/RevPAR — Kyoto Tourism Association 2024 report. Land prices — National Land Agency official assessed values 2025. Tax — Kyoto City accommodation tax ordinance (current + 2026 revision).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accordion: 5-Year Outlook -->
+  <div class="accordion-header collapsed" data-target="acc-scenarios">
+    <h3>5-Year Outlook</h3>
+    <span class="accordion-chevron">&#9660;</span>
+  </div>
+  <div class="accordion-body collapsed" id="acc-scenarios">
+    <div id="scenario-panel">
+      <select id="scenario-mode" style="width:100%;padding:6px 8px;border:1px solid #ccc;border-radius:4px;font-size:12px;margin-bottom:6px;">
+        <option value="comparison">Compare all scenarios</option>
+        <option value="baseline">A: Baseline trajectory</option>
+        <option value="scenic_restrict">B: Scenic zone restriction</option>
+        <option value="stacking_cap">C: Stacking cap (3 units)</option>
+        <option value="tourism_corridor">D: Tourism corridor</option>
+      </select>
+      <div id="scenario-result"></div>
+    </div>
+  </div>
+
+  <!-- Legends (conditional, outside accordions) -->
+  <div id="risk-legend">
+    <div style="font-weight:600; margin-bottom:4px;">Risk Assessment</div>
+    <div class="legend-row"><div class="legend-swatch" style="background:#e74c3c;"></div> High risk (65+)</div>
+    <div class="legend-row"><div class="legend-swatch" style="background:#f39c12;"></div> Moderate (40-64)</div>
+    <div class="legend-row"><div class="legend-swatch" style="background:#27ae60;"></div> Low risk (&lt;40)</div>
+  </div>
+
+  <div id="cv-legend">
+    <div style="font-weight:600; margin-bottom:4px;">Cross-Validation</div>
+    <div class="legend-row"><div class="legend-swatch" style="background:#e74c3c;"></div> Unmatched OSM (no permit)</div>
+    <div class="legend-row"><div class="legend-swatch" style="background:#95a5a6;"></div> Unmatched permit</div>
+    <div class="legend-row"><div class="legend-swatch" style="background:#f39c12;"></div> Type mismatch</div>
+    <div class="legend-row"><div class="legend-swatch" style="background:#8e44ad;"></div> Minpaku cluster</div>
+    <div class="legend-row"><div class="legend-swatch" style="background:#27ae60;"></div> Confirmed match</div>
+  </div>
+
+  <div id="stacking-legend">
+    <div class="legend-row"><div class="dot" style="width:8px;height:8px;"></div> 1 unit</div>
+    <div class="legend-row"><div class="dot" style="width:14px;height:14px;"></div> 2-5 units</div>
+    <div class="legend-row"><div class="dot" style="width:22px;height:22px;"></div> 6-20 units</div>
+    <div class="legend-row"><div class="dot" style="width:32px;height:32px;"></div> 20+ units</div>
+  </div>
+
+  <div id="hotel-legend">
+    <div style="font-weight:600; margin-bottom:4px;">Hotels / Ryokan</div>
+    <div class="legend-row"><div class="legend-swatch" style="background:#2ecc71;"></div> Hotel</div>
+    <div class="legend-row"><div class="legend-swatch" style="background:#9b59b6;"></div> Ryokan / Guesthouse</div>
+    <div class="legend-row"><div class="legend-swatch" style="background:#f39c12;"></div> Hostel</div>
+  </div>
+
+  <div id="permit-legend">
+    <div style="font-weight:600; margin-bottom:4px;">Hotel Permits</div>
+    <div class="legend-row"><div class="legend-swatch" style="background:#27ae60;"></div> Hotel / Ryokan</div>
+    <div class="legend-row"><div class="legend-swatch" style="background:#e67e22;"></div> Budget inn (簡易宿所)</div>
+  </div>
+
+  <div id="ward-choropleth-legend">
+    <div style="font-weight:600; margin-bottom:4px;">Ward Pressure</div>
+    <div class="choropleth-ramp">
+      <div style="background:#1e8449;"></div>
+      <div style="background:#7dcea0;"></div>
+      <div style="background:#f9e79f;"></div>
+      <div style="background:#f39c12;"></div>
+      <div style="background:#c0392b;"></div>
+    </div>
+    <div class="choropleth-labels"><span>Low</span><span>Moderate</span><span>High</span></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+<script>
+  var map = L.map('map').setView([35.0116, 135.7681], 13);
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
+    subdomains: 'abcd', maxZoom: 20
+  }).addTo(map);
+
+  // --- Accordion toggle ---
+  function refreshAccordionHeight(bodyId) {
+    var body = document.getElementById(bodyId);
+    if (body && !body.classList.contains('collapsed')) {
+      body.style.maxHeight = body.scrollHeight + 500 + 'px';
+    }
+  }
+
+  document.querySelectorAll('.accordion-header').forEach(function(header) {
+    var targetId = header.getAttribute('data-target');
+    var body = document.getElementById(targetId);
+    // Set initial max-height for open sections
+    if (body && !body.classList.contains('collapsed')) {
+      body.style.maxHeight = body.scrollHeight + 500 + 'px';
+    }
+
+    header.addEventListener('click', function() {
+      var body = document.getElementById(targetId);
+      if (!body) return;
+      var isCollapsed = body.classList.contains('collapsed');
+      if (isCollapsed) {
+        body.classList.remove('collapsed');
+        header.classList.remove('collapsed');
+        body.style.maxHeight = body.scrollHeight + 500 + 'px';
+      } else {
+        body.classList.add('collapsed');
+        header.classList.add('collapsed');
+        body.style.maxHeight = '0px';
+      }
+    });
+  });
+
+  // Zoning setup
+  var zoningColors = {
+    '1':'#006400','2':'#228B22','3':'#32CD32','4':'#7CFC00',
+    '5':'#FFD700','6':'#FFA500','7':'#FF8C00',
+    '8':'#FF69B4','9':'#FF1493',
+    '10':'#9370DB','11':'#4682B4','12':'#2F4F4F'
+  };
+  var zoningNames = {
+    '1':'Low-rise residential I (第一種低層住居専用)',
+    '2':'Low-rise residential II (第二種低層住居専用)',
+    '3':'Mid-rise residential I (第一種中高層住居専用)',
+    '4':'Mid-rise residential II (第二種中高層住居専用)',
+    '5':'Residential I (第一種住居)',
+    '6':'Residential II (第二種住居)',
+    '7':'Semi-residential (準住居)',
+    '8':'Neighbourhood commercial (近隣商業)',
+    '9':'Commercial (商業)',
+    '10':'Semi-industrial (準工業)',
+    '11':'Industrial (工業)',
+    '12':'Exclusive industrial (工業専用)'
+  };
+
+  // Layer control for base layers
+  var overlays = {};
+  var layerControl = L.control.layers(null, overlays).addTo(map);
+
+  // Hotel marker colors
+  var hotelColors = {
+    'hotel': '#2ecc71',
+    'ryokan': '#9b59b6',
+    'ryokan/guesthouse': '#9b59b6',
+    'hostel': '#f39c12'
+  };
+
+  // Permit marker colors
+  var permitColors = {
+    'hotel_ryokan': '#27ae60',
+    'simple_lodging': '#e67e22'
+  };
+
+  // --- Translation helpers for English-first display ---
+  var zoneNameEN = {
+    '第一種低層住居専用': 'Low-rise residential I',
+    '第二種低層住居専用': 'Low-rise residential II',
+    '第一種中高層住居専用': 'Mid-rise residential I',
+    '第二種中高層住居専用': 'Mid-rise residential II',
+    '第一種住居': 'Residential I',
+    '第二種住居': 'Residential II',
+    '準住居': 'Semi-residential',
+    '近隣商業': 'Neighbourhood commercial',
+    '商業': 'Commercial',
+    '準工業': 'Semi-industrial',
+    '工業': 'Industrial',
+    '工業専用': 'Exclusive industrial'
+  };
+  function translateZone(jp) { return zoneNameEN[jp] || jp; }
+
+  var permitTypeEN = {
+    '旅館・ホテル営業': 'Hotel / Ryokan',
+    '簡易宿所営業': 'Budget inn',
+    '旅館・ホテル': 'Hotel / Ryokan',
+    '簡易宿所': 'Budget inn'
+  };
+  function translatePermitType(jp) { return permitTypeEN[jp] || jp; }
+
+  // State
+  var unitData = null, buildingData = null, hotelData = null, permitData = null;
+  var signalsData = null;
+  var riskData = null, poiData = null, scenarioData = null, interactionData = null;
+  var currentMarkerLayer = null;
+  var hotelLayer = null;
+  var permitLayer = null;
+  var riskLayer = null;
+  var poiLayer = null;
+  var wardBoundaryData = null;
+  var wardChoropleth = null;
+  var wardHighlight = null;
+  var crossValData = null;
+  var crossValLayer = null;
+  var demandModel = null;
+  var currentPermitYear = 2026;
+
+  // --- Utility: filter by period ---
+  function filterByPeriod(features, period, viewMode) {
+    if (period === 'all') return features;
+    return features.filter(function(f) {
+      var year = viewMode === 'units' ? f.properties.year : f.properties.first_year;
+      if (period === '2018') return year === 2018;
+      if (period === '2019') return year === 2019;
+      if (period === '2020-2022') return year >= 2020 && year <= 2022;
+      if (period === '2023+') return year >= 2023;
+      return true;
+    });
+  }
+
+  // --- Utility: filter features ---
+  function filterFeatures(features, mode, viewMode) {
+    if (mode === 'all') return features;
+    return features.filter(function(f) {
+      var p = f.properties;
+      if (mode === 'scenic') return p.in_scenic;
+      if (mode === 'non-scenic') return !p.in_scenic;
+      if (mode === 'commercial') return p.zone_class === 'commercial';
+      if (mode === 'residential') return p.zone_class === 'residential';
+      if (mode === 'friction') return p.zone_class === 'residential' && p.in_scenic;
+      // Stacking filters (buildings mode only — in units mode, show all)
+      if (mode === 'stacking3') return viewMode === 'buildings' ? (p.units >= 3) : true;
+      if (mode === 'stacking10') return viewMode === 'buildings' ? (p.units >= 10) : true;
+      if (mode === 'pseudo') return viewMode === 'buildings'
+        ? (p.units >= 5 && p.zone_class === 'commercial' && p.in_scenic) : true;
+      if (mode === 'risk-high' || mode === 'risk-moderate') return true; // handled by risk layer
+      if (mode.startsWith('cv-')) return true; // handled by cross-validation layer
+      return true;
+    });
+  }
+
+  // --- Render units mode (clustered markers) ---
+  function renderUnits(features) {
+    var cluster = L.markerClusterGroup({ disableClusteringAtZoom: 17 });
+    var layer = L.geoJSON({ type: 'FeatureCollection', features: features }, {
+      onEachFeature: function(feature, layer) {
+        var p = feature.properties;
+        layer.bindPopup(
+          '<b>' + p.id + '</b><br>' + p.address + '<br>' + p.date +
+          '<br><span style="color:#888">' + translateZone(p.zone_name) + (p.in_scenic ? ' | Scenic district' : '') + '</span>'
+        );
+      }
+    });
+    cluster.addLayer(layer);
+    return cluster;
+  }
+
+  // --- Render buildings mode (sized circle markers) ---
+  function renderBuildings(features) {
+    var group = L.layerGroup();
+    features.forEach(function(f) {
+      var p = f.properties;
+      var u = p.units;
+      var r = u === 1 ? 4 : (u <= 5 ? 7 : (u <= 20 ? 11 : 16));
+      var color = p.in_scenic ? '#e74c3c' : '#2563eb';
+      var coords = f.geometry.coordinates;
+      var marker = L.circleMarker([coords[1], coords[0]], {
+        radius: r, fillColor: color, color: '#fff',
+        weight: 1.5, fillOpacity: 0.7
+      });
+      marker.bindPopup(
+        '<b>' + u + ' unit' + (u > 1 ? 's' : '') + '</b><br>' +
+        p.address + '<br>' + p.first_date +
+        (p.first_date !== p.last_date ? ' ~ ' + p.last_date : '') +
+        '<br><span style="color:#888">' + translateZone(p.zone_name) + (p.in_scenic ? ' | Scenic district' : '') + '</span>'
+      );
+      group.addLayer(marker);
+    });
+    return group;
+  }
+
+  // --- Update metrics panel ---
+  function updateMetrics(viewMode, filteredFeatures) {
+    var count, buildings;
+
+    if (viewMode === 'units') {
+      count = filteredFeatures.length;
+      var coords = {};
+      filteredFeatures.forEach(function(f) {
+        var key = f.geometry.coordinates.join(',');
+        coords[key] = (coords[key] || 0) + 1;
+      });
+      buildings = Object.keys(coords).length;
+      document.getElementById('m-count-label').textContent = 'Minpaku';
+    } else {
+      buildings = filteredFeatures.length;
+      count = 0;
+      filteredFeatures.forEach(function(f) {
+        count += f.properties.units;
+      });
+      document.getElementById('m-count-label').textContent = 'Total units';
+    }
+
+    document.getElementById('m-count').textContent = count.toLocaleString();
+    document.getElementById('m-buildings').textContent = buildings.toLocaleString();
+    document.getElementById('m-hotels').textContent = hotelData ? hotelData.features.length.toLocaleString() : '--';
+  }
+
+  // --- Update signals panel ---
+  function updateSignals(viewMode, allFeatures) {
+    var base, current;
+    if (viewMode === 'units') {
+      base = allFeatures.filter(function(f) { return f.properties.year === 2018; });
+      current = allFeatures.filter(function(f) { return f.properties.year >= 2023; });
+    } else {
+      base = allFeatures.filter(function(f) { return f.properties.first_year === 2018; });
+      current = allFeatures.filter(function(f) { return f.properties.first_year >= 2023; });
+    }
+
+    function pct(arr, test) {
+      if (arr.length === 0) return 0;
+      return arr.filter(test).length / arr.length * 100;
+    }
+    var isScenic = function(f) { return f.properties.in_scenic; };
+    var isCommercial = function(f) { return f.properties.zone_class === 'commercial'; };
+    var isFriction = function(f) { return f.properties.zone_class === 'residential' && f.properties.in_scenic; };
+
+    function setSignal(id, nowPct, basePct) {
+      document.getElementById(id).textContent = nowPct.toFixed(1) + '%';
+      var delta = nowPct - basePct;
+      var el = document.getElementById(id + '-delta');
+      var sign = delta >= 0 ? '+' : '';
+      el.textContent = sign + delta.toFixed(1) + 'pp vs 2018';
+      el.className = 'sig-change ' + (delta >= 0 ? 'up' : 'down');
+    }
+
+    setSignal('sig-scenic', pct(current, isScenic), pct(base, isScenic));
+    setSignal('sig-commercial', pct(current, isCommercial), pct(base, isCommercial));
+    setSignal('sig-friction', pct(current, isFriction), pct(base, isFriction));
+  }
+
+  // --- Main refresh ---
+  function refresh() {
+    var viewMode = document.getElementById('view-mode').value;
+    var filterMode = document.getElementById('filter-mode').value;
+    var periodMode = document.getElementById('period-mode').value;
+
+    var allFeatures = viewMode === 'units' ? unitData.features : buildingData.features;
+    var periodFiltered = filterByPeriod(allFeatures, periodMode, viewMode);
+    var filtered = filterFeatures(periodFiltered, filterMode, viewMode);
+
+    // Remove old marker layer
+    if (currentMarkerLayer) map.removeLayer(currentMarkerLayer);
+
+    // Render
+    if (viewMode === 'units') {
+      currentMarkerLayer = renderUnits(filtered);
+    } else {
+      currentMarkerLayer = renderBuildings(filtered);
+    }
+    currentMarkerLayer.addTo(map);
+
+    // Handle risk overlay
+    var isRiskMode = (filterMode === 'risk-high' || filterMode === 'risk-moderate');
+    if (riskLayer && map.hasLayer(riskLayer)) map.removeLayer(riskLayer);
+    if (isRiskMode && riskData) {
+      var tier = filterMode === 'risk-high' ? 'high' : 'moderate';
+      riskLayer = renderRiskMarkers(riskData.features, tier);
+      riskLayer.addTo(map);
+    }
+
+    // Handle cross-validation overlay
+    var isCvMode = filterMode.startsWith('cv-');
+    if (crossValLayer && map.hasLayer(crossValLayer)) map.removeLayer(crossValLayer);
+    if (isCvMode && crossValData) {
+      var cvType = filterMode.replace('cv-', '').replace(/-/g, '_');
+      crossValLayer = renderCrossValidation(crossValData.features, cvType);
+      crossValLayer.addTo(map);
+    }
+
+    // Toggle legends
+    document.getElementById('stacking-legend').style.display = viewMode === 'buildings' ? 'block' : 'none';
+    document.getElementById('risk-legend').style.display = isRiskMode ? 'block' : 'none';
+    document.getElementById('cv-legend').style.display = isCvMode ? 'block' : 'none';
+
+    // Update panels
+    updateMetrics(viewMode, filtered);
+    // Signals always use unfiltered data (all periods) for baseline comparison
+    updateSignals(viewMode, allFeatures);
+  }
+
+  // --- Render hotel layer (diamond markers) ---
+  function renderHotels(features) {
+    var group = L.layerGroup();
+    features.forEach(function(f) {
+      var p = f.properties;
+      var coords = f.geometry.coordinates;
+      var color = hotelColors[p.type] || '#2ecc71';
+      var marker = L.circleMarker([coords[1], coords[0]], {
+        radius: 5, fillColor: color, color: '#333',
+        weight: 1, fillOpacity: 0.85
+      });
+      var popup = '<b>' + (p.name || 'Unnamed') + '</b>';
+      if (p.name_en) popup += '<br>' + p.name_en;
+      popup += '<br><span style="color:#666">' + p.type.toUpperCase() + '</span>';
+      if (p.rooms) popup += '<br>Rooms: ' + p.rooms;
+      if (p.stars) popup += ' | Stars: ' + p.stars;
+      popup += '<br><span style="color:#888">' + translateZone(p.zone_name || '') + (p.in_scenic ? ' | Scenic district' : '') + '</span>';
+      marker.bindPopup(popup);
+      group.addLayer(marker);
+    });
+    return group;
+  }
+
+  // --- Render hotel permit layer ---
+  function renderPermits(features, maxYear) {
+    var group = L.layerGroup();
+    features.forEach(function(f) {
+      var p = f.properties;
+      if (p.permit_year > maxYear) return;
+      var coords = f.geometry.coordinates;
+      var color = permitColors[p.type_en] || '#999';
+      var marker = L.circleMarker([coords[1], coords[0]], {
+        radius: 4, fillColor: color, color: '#333',
+        weight: 0.5, fillOpacity: 0.7
+      });
+      var popup = '<b>' + (p.name || 'Unnamed') + '</b>';
+      popup += '<br><span style="color:#666">' + translatePermitType(p.type || '') + '</span>';
+      popup += '<br>' + (p.ward || '') + ' | ' + (p.permit_date || '');
+      popup += '<br><span style="color:#888">' + translateZone(p.zone_name || '') + (p.in_scenic ? ' | Scenic district' : '') + '</span>';
+      marker.bindPopup(popup);
+      group.addLayer(marker);
+    });
+    return group;
+  }
+
+  // --- Refresh permit layer (called on slider change) ---
+  var permitSliderTimeout = null;
+  function refreshPermits() {
+    if (!permitData) return;
+    currentPermitYear = parseInt(document.getElementById('permit-year').value);
+    document.getElementById('permit-year-label').textContent = 'Up to ' + currentPermitYear;
+
+    // Update permit count
+    var count = permitData.features.filter(function(f) {
+      return f.properties.permit_year <= currentPermitYear;
+    }).length;
+    document.getElementById('m-permits').textContent = count.toLocaleString();
+
+    // Re-render if layer is on the map
+    if (permitLayer && map.hasLayer(permitLayer)) {
+      map.removeLayer(permitLayer);
+      permitLayer = renderPermits(permitData.features, currentPermitYear);
+      permitLayer.addTo(map);
+    }
+  }
+
+  // --- Render risk score layer ---
+  function riskColor(score) {
+    if (score >= 65) return '#e74c3c';
+    if (score >= 40) return '#f39c12';
+    return '#27ae60';
+  }
+
+  function renderRiskMarkers(features, filterTier) {
+    var group = L.layerGroup();
+    features.forEach(function(f) {
+      var p = f.properties;
+      if (filterTier && p.risk_tier !== filterTier) return;
+      var coords = f.geometry.coordinates;
+      var color = riskColor(p.risk_score);
+      var marker = L.circleMarker([coords[1], coords[0]], {
+        radius: 4, fillColor: color, color: '#333',
+        weight: 0.5, fillOpacity: 0.75
+      });
+      var popup = '<b>' + (p.name || 'Facility') + '</b>';
+      popup += '<br><span style="color:#666">' + translatePermitType(p.facility_type) + ' (' + p.source + ')</span>';
+      popup += '<br>Risk: <b style="color:' + color + '">' + p.risk_score + '/100</b> (' + p.risk_tier + ')';
+      popup += '<br><small>Friction: ' + Math.round(p.risk_friction * 100) + '%';
+      popup += ' | Competition: ' + Math.round(p.risk_competition * 100) + '%';
+      popup += ' | Recency: ' + Math.round(p.risk_recency * 100) + '%</small>';
+      if (p.strategic_position) {
+        popup += '<br><small>Position: ' + p.strategic_position;
+        popup += ' | Pull: ' + (p.pull_score || 0).toFixed(2);
+        popup += ' | Push: ' + (p.push_score || 0).toFixed(2) + '</small>';
+      }
+      marker.bindPopup(popup);
+      group.addLayer(marker);
+    });
+    return group;
+  }
+
+  // --- Render POI layer ---
+  function renderPOIs(features) {
+    var group = L.layerGroup();
+    var poiColors = { temple: '#b45309', shrine: '#dc2626', station: '#2563eb', attraction: '#7c3aed', museum: '#059669', historic: '#9ca3af' };
+    features.forEach(function(f) {
+      var p = f.properties;
+      var coords = f.geometry.coordinates;
+      var color = poiColors[p.poi_type] || '#9ca3af';
+      var marker = L.circleMarker([coords[1], coords[0]], {
+        radius: 3, fillColor: color, color: '#666',
+        weight: 0.3, fillOpacity: 0.5
+      });
+      marker.bindPopup('<b>' + (p.name || '') + '</b>' + (p.name_en ? '<br>' + p.name_en : '') + '<br><span style="color:#888">' + p.poi_type + '</span>');
+      group.addLayer(marker);
+    });
+    return group;
+  }
+
+  // --- Ward choropleth color ramp ---
+  function choroplethColor(score) {
+    // score 0-1: green → yellow → orange → red
+    if (score >= 0.8) return '#c0392b';
+    if (score >= 0.6) return '#e67e22';
+    if (score >= 0.4) return '#f39c12';
+    if (score >= 0.2) return '#7dcea0';
+    return '#1e8449';
+  }
+
+  // --- Render ward boundary choropleth ---
+  function renderWardChoropleth(geojson) {
+    return L.geoJSON(geojson, {
+      style: function(feature) {
+        var score = feature.properties.composite_score || 0;
+        return {
+          fillColor: choroplethColor(score),
+          fillOpacity: 0.25,
+          color: '#444',
+          weight: 2,
+          opacity: 0.7
+        };
+      },
+      onEachFeature: function(feature, layer) {
+        var p = feature.properties;
+        var popup = '<b>' + p.ward_en + ' (' + p.ward + ')</b>';
+        popup += '<br>Pressure score: <b>' + p.composite_score.toFixed(3) + '</b>';
+        popup += '<br>Total facilities: ' + p.total_facilities;
+        popup += '<br>Avg. risk score: ' + p.mean_risk;
+        popup += ' | High risk: ' + p.high_risk_pct + '%';
+        popup += '<br>Community friction: ' + p.friction_pct + '%';
+        popup += '<br>Tourism pull: ' + p.mean_pull.toFixed(3) + ' | Regulatory push: ' + p.mean_push.toFixed(3);
+        popup += '<br>Contested sites: ' + p.contested + ' | Sweet spots: ' + p.sweet_spot;
+        layer.bindPopup(popup);
+      }
+    });
+  }
+
+  // --- Highlight selected ward ---
+  function highlightWard(wardName) {
+    if (wardHighlight) {
+      map.removeLayer(wardHighlight);
+      wardHighlight = null;
+    }
+    if (!wardBoundaryData || wardName === 'city') return;
+
+    var wardFeature = wardBoundaryData.features.find(function(f) {
+      return f.properties.ward === wardName;
+    });
+    if (!wardFeature) return;
+
+    wardHighlight = L.geoJSON(wardFeature, {
+      style: { color: '#1a1a2e', weight: 4, fillOpacity: 0, dashArray: null, opacity: 1 }
+    }).addTo(map);
+  }
+
+  // --- Render cross-validation layer ---
+  var cvColors = {
+    'unmatched_osm': '#e74c3c', 'unmatched_permit': '#95a5a6',
+    'type_mismatch': '#f39c12', 'minpaku_cluster': '#8e44ad',
+    'regulatory_lag': '#3498db', 'none': '#27ae60'
+  };
+
+  function renderCrossValidation(features, filterType) {
+    var group = L.layerGroup();
+    features.forEach(function(f) {
+      var p = f.properties;
+      if (filterType && p.disc_type !== filterType) return;
+      var coords = f.geometry.coordinates;
+      var color = cvColors[p.disc_type] || '#999';
+      var radius = p.disc_severity === 'high' ? 6 : 4;
+      var marker = L.circleMarker([coords[1], coords[0]], {
+        radius: radius, fillColor: color, color: '#333',
+        weight: 0.5, fillOpacity: 0.8
+      });
+      var popup = '<b>' + (p.name || 'Facility') + '</b>';
+      popup += '<br><span style="color:#666">' + p.source + ' | ' + translatePermitType(p.facility_type) + '</span>';
+      popup += '<br>Match: <b>' + p.match_status + '</b>';
+      if (p.match_confidence > 0) popup += ' (' + Math.round(p.match_confidence * 100) + '%)';
+      if (p.matched_source) {
+        popup += '<br>Matched to: ' + p.matched_source;
+        if (p.matched_name) popup += ' (' + p.matched_name + ')';
+        popup += '<br>Distance: ' + p.match_distance_m + 'm';
+      }
+      if (p.disc_type !== 'none') {
+        popup += '<br><span style="color:' + color + '"><b>' + p.disc_type.replace(/_/g, ' ') + '</b></span>';
+        popup += '<br>' + p.disc_details;
+      }
+      marker.bindPopup(popup);
+      group.addLayer(marker);
+    });
+    return group;
+  }
+
+  // --- Update scenario panel ---
+  function updateScenarioPanel() {
+    if (!scenarioData) return;
+    var mode = document.getElementById('scenario-mode').value;
+    var ward = document.getElementById('ward-mode').value;
+    var el = document.getElementById('scenario-result');
+
+    var scColors = { baseline: '#888', scenic_restrict: '#27ae60', stacking_cap: '#f39c12', tourism_corridor: '#3498db' };
+    var scLabels = { baseline: 'Baseline', scenic_restrict: 'Scenic restrict', stacking_cap: 'Stacking cap', tourism_corridor: 'Tourism corridor' };
+
+    if (mode === 'comparison') {
+      // Show all 4 scenarios as comparison bars
+      var totals = {};
+      var maxVal = 0;
+      for (var sc in scenarioData.scenarios) {
+        var scData = scenarioData.scenarios[sc];
+        var val;
+        if (ward !== 'city' && scData.wards[ward]) {
+          val = scData.wards[ward].projected_2031;
+        } else {
+          val = scData.city_2031_total;
+        }
+        totals[sc] = val;
+        if (val > maxVal) maxVal = val;
+      }
+
+      var html = '';
+      for (var sc in totals) {
+        var pct = maxVal > 0 ? (totals[sc] / maxVal * 100) : 0;
+        html += '<div class="scenario-bar-label">' + scLabels[sc] + '</div>';
+        html += '<div class="intel-row"><div class="intel-bar"><div class="intel-fill" style="width:' + pct.toFixed(0) + '%;background:' + scColors[sc] + '"></div></div>';
+        html += '<div class="intel-value">' + totals[sc].toLocaleString() + '</div></div>';
+      }
+      el.innerHTML = html;
+    } else {
+      // Single scenario detail
+      var sc = scenarioData.scenarios[mode];
+      if (!sc) { el.innerHTML = ''; return; }
+      var wData;
+      if (ward !== 'city' && sc.wards[ward]) {
+        wData = sc.wards[ward];
+      } else {
+        wData = { baseline_total: sc.city_baseline, projected_2031: sc.city_2031_total, change_pct: sc.city_change_pct };
+      }
+
+      var html = '<div style="font-size:11px;color:#666;margin-bottom:4px;">' + sc.description + '</div>';
+      html += '<div class="intel-row"><div class="intel-label">2026 base</div><div class="intel-value" style="width:auto;flex:1">' + wData.baseline_total.toLocaleString() + '</div></div>';
+      html += '<div class="intel-row"><div class="intel-label">2031 proj</div><div class="intel-value" style="width:auto;flex:1;font-size:14px">' + wData.projected_2031.toLocaleString() + '</div></div>';
+      var changeColor = wData.change_pct > 30 ? '#e74c3c' : wData.change_pct > 15 ? '#f39c12' : '#27ae60';
+      html += '<div class="intel-row"><div class="intel-label">Change</div><div class="intel-value" style="width:auto;flex:1;color:' + changeColor + '">+' + wData.change_pct + '%</div></div>';
+
+      // Friction impact
+      if (scenarioData.comparison && scenarioData.comparison.friction_pct) {
+        html += '<div class="intel-row"><div class="intel-label">Friction</div><div class="intel-value" style="width:auto;flex:1">' + scenarioData.comparison.friction_pct[mode] + '%</div></div>';
+      }
+      el.innerHTML = html;
+    }
+    refreshAccordionHeight('acc-scenarios');
+  }
+
+  // --- Update Ward Intelligence panel ---
+  function updateWardIntel() {
+    if (!signalsData) return;
+    var ward = document.getElementById('ward-mode').value;
+
+    if (ward === 'city') {
+      // City overview: show top 3 ranked wards
+      document.getElementById('city-overview').style.display = 'block';
+      document.getElementById('ward-detail').style.display = 'none';
+      document.getElementById('ward-intel-title').textContent = 'Area Profile — City Overview';
+
+      var ranking = signalsData.ranking;
+      for (var i = 0; i < 3; i++) {
+        var r = ranking[i];
+        document.getElementById('rank-' + (i+1) + '-name').textContent = r.name_en + ' (' + r.ward + ')';
+        document.getElementById('rank-' + (i+1) + '-score').textContent = r.score.toFixed(2);
+        var badge = document.getElementById('rank-' + (i+1) + '-badge');
+        badge.textContent = r.alert;
+        badge.className = 'rank-badge ' + r.alert;
+      }
+    } else {
+      // Ward detail view
+      document.getElementById('city-overview').style.display = 'none';
+      document.getElementById('ward-detail').style.display = 'block';
+      var w = signalsData.wards[ward];
+      if (!w) return;
+      document.getElementById('ward-intel-title').textContent = w.name_en + ' (' + ward + ')';
+
+      // Find max values across all wards for scaling bars
+      var allWards = Object.values(signalsData.wards);
+      var maxSat = Math.max.apply(null, allWards.map(function(x) { return x.saturation.total; }));
+      var maxFri = Math.max.apply(null, allWards.map(function(x) { return x.friction.all_pct; }));
+      var maxStk = Math.max.apply(null, allWards.map(function(x) { return x.stacking.avg_units; }));
+
+      function barColor(pct) {
+        if (pct >= 75) return '#e74c3c';
+        if (pct >= 50) return '#f39c12';
+        return '#27ae60';
+      }
+
+      function setBar(id, widthPct, label) {
+        var fill = document.getElementById(id);
+        var clamped = Math.min(widthPct, 100);
+        fill.style.width = clamped + '%';
+        fill.style.backgroundColor = barColor(clamped);
+        document.getElementById(id + '-val').textContent = label;
+      }
+
+      // Saturation: scale relative to max ward
+      var satPct = maxSat > 0 ? (w.saturation.total / maxSat * 100) : 0;
+      setBar('intel-saturation', satPct, w.saturation.total + ' (' + w.saturation.city_share_pct + '%)');
+
+      // Friction: already a percentage, scale to max ward
+      var friPct = maxFri > 0 ? (w.friction.all_pct / maxFri * 100) : 0;
+      setBar('intel-friction', friPct, w.friction.all_pct + '%');
+
+      // Growth: ratio where 1.0 = neutral, cap display at 2.0
+      var growPct = Math.min(w.growth.ratio / 2.0, 1.0) * 100;
+      setBar('intel-growth', growPct, w.growth.ratio + 'x');
+
+      // Kani dominance: already a percentage
+      setBar('intel-kani', w.kani_dominance_pct, w.kani_dominance_pct + '%');
+
+      // Stacking: scale relative to max ward
+      var stkPct = maxStk > 0 ? (w.stacking.avg_units / maxStk * 100) : 0;
+      setBar('intel-stacking', stkPct, w.stacking.avg_units + ' avg');
+
+      // Alert level
+      var alertEl = document.getElementById('intel-alert');
+      var alertText = { high: 'HIGH PRESSURE', moderate: 'MODERATE', low: 'LOW' };
+      alertEl.textContent = alertText[w.alert_level] || w.alert_level;
+      alertEl.className = 'intel-alert ' + w.alert_level;
+    }
+    refreshAccordionHeight('acc-ward-intel');
+  }
+
+  // --- Update demand model panel ---
+  function updateDemandPanel() {
+    if (!demandModel) return;
+    var ward = document.getElementById('ward-mode').value;
+
+    var demand, supply, saturation, regProb, devProb, strategy, strategyLabel;
+    var chartData = [];
+
+    if (ward === 'city') {
+      demand = demandModel.city_summary.mean_demand_index;
+      supply = demandModel.city_summary.mean_supply_pressure;
+      saturation = demandModel.city_summary.mean_saturation_score;
+      regProb = demandModel.city_summary.mean_regulatory_prob;
+      devProb = demandModel.city_summary.mean_development_prob;
+      var dist = demandModel.city_summary.strategy_distribution;
+      var topStrategy = Object.keys(dist).sort(function(a,b){ return dist[b]-dist[a]; })[0];
+      strategy = topStrategy;
+      strategyLabel = topStrategy.replace(/_/g, ' ') + ' (' + dist[topStrategy] + '/11 wards)';
+      chartData = demandModel.monthly_trend.map(function(t){
+        return { period: t.period, month: t.month_name, year: t.year,
+                 demand: t.demand_index, visitors: t.visitors_m, occupancy: t.occupancy, intl: t.intl_share };
+      });
+    } else {
+      var w = demandModel.by_ward[ward];
+      if (!w) return;
+      demand = w.demand_index;
+      supply = w.supply_pressure_index;
+      saturation = w.saturation_score;
+      regProb = w.regulatory_tightening_prob;
+      devProb = w.development_hotspot_prob;
+      strategy = w.strategy;
+      strategyLabel = w.strategy_label;
+      var monthly = w.demand_monthly;
+      var keys = Object.keys(monthly).sort();
+      var monthNames = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      chartData = keys.map(function(k){
+        var m = monthly[k];
+        var parts = k.split('-');
+        return { period: k, month: monthNames[parseInt(parts[1])], year: parseInt(parts[0]),
+                 demand: m.demand_index, visitors: m.visitors_m, occupancy: m.occupancy, intl: m.intl_share };
+      });
+    }
+
+    // Set gauge bars
+    function setGauge(id, value, maxVal, label) {
+      var fill = document.getElementById(id);
+      var pct = Math.min(value / maxVal * 100, 100);
+      fill.style.width = pct + '%';
+      if (pct >= 70) fill.style.backgroundColor = '#e74c3c';
+      else if (pct >= 45) fill.style.backgroundColor = '#f39c12';
+      else fill.style.backgroundColor = '#27ae60';
+      document.getElementById(id + '-val').textContent = label;
+    }
+
+    // Plain-language qualifiers
+    function demandLabel(v) { return v >= 0.6 ? 'Strong' : v >= 0.35 ? 'Moderate' : 'Weak'; }
+    function supplyLabel(v) { return v >= 0.5 ? 'High' : v >= 0.3 ? 'Moderate' : 'Low'; }
+    function satLabel(v) { return v >= 60 ? 'Crowded' : v >= 30 ? 'Balanced' : 'Room to grow'; }
+
+    setGauge('gauge-demand', demand, 1.0, demandLabel(demand) + ' (' + demand.toFixed(2) + ')');
+    setGauge('gauge-supply', supply, 1.0, supplyLabel(supply) + ' (' + supply.toFixed(2) + ')');
+    setGauge('gauge-saturation', saturation, 100, satLabel(saturation) + ' (' + saturation.toFixed(0) + ')');
+
+    // Probabilities
+    function probColor(p) {
+      if (p >= 0.7) return '#c0392b';
+      if (p >= 0.4) return '#d68910';
+      return '#1e8449';
+    }
+    var regEl = document.getElementById('prob-regulatory');
+    regEl.textContent = Math.round(regProb * 100) + '%';
+    regEl.style.color = probColor(regProb);
+    var devEl = document.getElementById('prob-development');
+    devEl.textContent = Math.round(devProb * 100) + '%';
+    devEl.style.color = probColor(devProb);
+
+    // Strategy badge
+    document.getElementById('demand-strategy').innerHTML =
+      '<span class="strategy-badge ' + strategy + '">' + strategyLabel + '</span>';
+
+    // Demand chart
+    renderDemandChart('sparkline-demand', chartData);
+
+    refreshAccordionHeight('acc-demand');
+  }
+
+  function renderDemandChart(svgId, data) {
+    var svg = document.getElementById(svgId);
+    if (!svg || data.length === 0) return;
+    var w = svg.clientWidth || 280;
+    var h = 120;
+    var ml = 30, mr = 6, mt = 14, mb = 18; // margins: left, right, top, bottom
+    var pw = w - ml - mr, ph = h - mt - mb; // plot area
+
+    var values = data.map(function(d){ return d.demand; });
+    var minV = Math.min.apply(null, values);
+    var maxV = Math.max.apply(null, values);
+    // Add 5% padding to range
+    var range = maxV - minV || 0.1;
+    minV -= range * 0.05;
+    maxV += range * 0.05;
+    range = maxV - minV;
+
+    // Compute point positions
+    var pts = data.map(function(d, i) {
+      var x = ml + (i / (data.length - 1)) * pw;
+      var y = mt + ph - ((d.demand - minV) / range) * ph;
+      return { x: x, y: y, d: d, i: i };
+    });
+
+    // Find peaks and troughs
+    var peakIdx = 0, troughIdx = 0;
+    values.forEach(function(v, i) {
+      if (v > values[peakIdx]) peakIdx = i;
+      if (v < values[troughIdx]) troughIdx = i;
+    });
+
+    // Build SVG content
+    var svgContent = '';
+
+    // Defs
+    svgContent += '<defs><linearGradient id="demand-grad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#3498db" stop-opacity="0.25"/>' +
+      '<stop offset="100%" stop-color="#3498db" stop-opacity="0.03"/>' +
+      '</linearGradient></defs>';
+
+    // Horizontal grid lines (3 lines)
+    for (var g = 0; g <= 2; g++) {
+      var gy = mt + (g / 2) * ph;
+      var gVal = maxV - (g / 2) * range;
+      svgContent += '<line x1="' + ml + '" y1="' + gy.toFixed(1) + '" x2="' + (w - mr) + '" y2="' + gy.toFixed(1) + '" stroke="#e8e8e8" stroke-width="0.5"/>';
+      svgContent += '<text x="' + (ml - 3) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" style="font-size:8px;fill:#aaa;">' + gVal.toFixed(2) + '</text>';
+    }
+
+    // Year divider lines
+    var seenYears = {};
+    data.forEach(function(d, i) {
+      if (d.month === 'Jan' && !seenYears[d.year]) {
+        seenYears[d.year] = true;
+        var x = pts[i].x;
+        svgContent += '<line x1="' + x.toFixed(1) + '" y1="' + mt + '" x2="' + x.toFixed(1) + '" y2="' + (h - mb) + '" stroke="#ccc" stroke-width="1" stroke-dasharray="3,2"/>';
+      }
+    });
+    // Year labels at center of each year span
+    var yearGroups = {};
+    data.forEach(function(d, i) {
+      if (!yearGroups[d.year]) yearGroups[d.year] = { min: i, max: i };
+      yearGroups[d.year].max = i;
+    });
+    for (var yr in yearGroups) {
+      var midIdx = (yearGroups[yr].min + yearGroups[yr].max) / 2;
+      var cx = ml + (midIdx / (data.length - 1)) * pw;
+      svgContent += '<text x="' + cx.toFixed(1) + '" y="' + (h - 3) + '" text-anchor="middle" style="font-size:9px;fill:#888;">' + yr + '</text>';
+    }
+
+    // Gradient area fill
+    var areaPath = 'M' + pts[0].x.toFixed(1) + ',' + pts[0].y.toFixed(1);
+    for (var i = 1; i < pts.length; i++) {
+      areaPath += ' L' + pts[i].x.toFixed(1) + ',' + pts[i].y.toFixed(1);
+    }
+    areaPath += ' L' + pts[pts.length-1].x.toFixed(1) + ',' + (h - mb) + ' L' + pts[0].x.toFixed(1) + ',' + (h - mb) + ' Z';
+    svgContent += '<path d="' + areaPath + '" fill="url(#demand-grad)"/>';
+
+    // Main line
+    var linePath = 'M' + pts[0].x.toFixed(1) + ',' + pts[0].y.toFixed(1);
+    for (var i = 1; i < pts.length; i++) {
+      linePath += ' L' + pts[i].x.toFixed(1) + ',' + pts[i].y.toFixed(1);
+    }
+    svgContent += '<path d="' + linePath + '" fill="none" stroke="#3498db" stroke-width="1.5" stroke-linejoin="round"/>';
+
+    // Peak annotation
+    var pk = pts[peakIdx];
+    svgContent += '<circle cx="' + pk.x.toFixed(1) + '" cy="' + pk.y.toFixed(1) + '" r="3" fill="#c0392b" stroke="#fff" stroke-width="0.5"/>';
+    svgContent += '<text x="' + pk.x.toFixed(1) + '" y="' + (pk.y - 5).toFixed(1) + '" text-anchor="middle" style="font-size:8px;fill:#c0392b;font-weight:600;">' + pk.d.month + '</text>';
+
+    // Trough annotation
+    var tr = pts[troughIdx];
+    svgContent += '<circle cx="' + tr.x.toFixed(1) + '" cy="' + tr.y.toFixed(1) + '" r="3" fill="#2471a3" stroke="#fff" stroke-width="0.5"/>';
+    svgContent += '<text x="' + tr.x.toFixed(1) + '" y="' + (tr.y + 11).toFixed(1) + '" text-anchor="middle" style="font-size:8px;fill:#2471a3;font-weight:600;">' + tr.d.month + '</text>';
+
+    // Latest point
+    var last = pts[pts.length - 1];
+    svgContent += '<circle cx="' + last.x.toFixed(1) + '" cy="' + last.y.toFixed(1) + '" r="2.5" fill="#3498db"/>';
+
+    // Invisible hover rects for tooltip interaction
+    var rectW = pw / data.length;
+    for (var i = 0; i < data.length; i++) {
+      svgContent += '<rect x="' + (pts[i].x - rectW/2).toFixed(1) + '" y="' + mt + '" width="' + rectW.toFixed(1) + '" height="' + ph + '" fill="transparent" data-idx="' + i + '" class="chart-hover-rect"/>';
+    }
+
+    svg.innerHTML = svgContent;
+
+    // Tooltip interaction
+    var tooltip = document.getElementById('chart-tooltip');
+    var hoverLine = null;
+    svg.querySelectorAll('.chart-hover-rect').forEach(function(rect) {
+      rect.addEventListener('mouseenter', function() {
+        var idx = parseInt(this.getAttribute('data-idx'));
+        var d = data[idx];
+        var pt = pts[idx];
+        tooltip.innerHTML = '<b>' + d.month + ' ' + d.year + '</b><br>' +
+          'Demand: <b>' + d.demand.toFixed(3) + '</b><br>' +
+          'Visitors: <b>' + d.visitors.toFixed(2) + 'M</b><br>' +
+          'Occupancy: <b>' + d.occupancy.toFixed(1) + '%</b><br>' +
+          'Intl share: <b>' + d.intl.toFixed(0) + '%</b>';
+        tooltip.style.display = 'block';
+        // Position tooltip above the point
+        var svgRect = svg.getBoundingClientRect();
+        var containerRect = svg.parentElement.getBoundingClientRect();
+        var tx = pt.x - (containerRect.left - svgRect.left);
+        var ty = pt.y - 8;
+        // Clamp horizontally
+        var tw = tooltip.offsetWidth || 120;
+        if (tx - tw/2 < 0) tx = tw/2 + 4;
+        if (tx + tw/2 > containerRect.width) tx = containerRect.width - tw/2 - 4;
+        tooltip.style.left = tx + 'px';
+        tooltip.style.top = ty + 'px';
+        tooltip.style.transform = 'translate(-50%, -100%)';
+
+        // Vertical crosshair
+        if (hoverLine) hoverLine.remove();
+        var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', pt.x.toFixed(1)); line.setAttribute('y1', mt);
+        line.setAttribute('x2', pt.x.toFixed(1)); line.setAttribute('y2', h - mb);
+        line.setAttribute('stroke', '#3498db'); line.setAttribute('stroke-width', '0.5');
+        line.setAttribute('stroke-dasharray', '2,2'); line.setAttribute('opacity', '0.5');
+        line.setAttribute('class', 'chart-hover-line');
+        svg.appendChild(line);
+        hoverLine = line;
+      });
+    });
+    svg.addEventListener('mouseleave', function() {
+      tooltip.style.display = 'none';
+      if (hoverLine) { hoverLine.remove(); hoverLine = null; }
+    });
+  }
+
+  // --- Ward summary sentence ---
+  function updateWardSummary() {
+    var ward = document.getElementById('ward-mode').value;
+    var el = document.getElementById('ward-summary');
+    if (ward === 'city' || !signalsData || !demandModel || !revparModel) {
+      el.style.display = 'none';
+      return;
+    }
+    var sig = signalsData.wards[ward];
+    var dm = demandModel.by_ward[ward];
+    var rv = revparModel.by_ward[ward];
+    if (!sig || !dm || !rv) { el.style.display = 'none'; return; }
+
+    var name = sig.name_en;
+    // Build summary from data
+    var parts = [];
+
+    // Revenue characterization
+    if (rv.adr_estimate >= 22000) parts.push('commands premium room rates');
+    else if (rv.adr_estimate >= 18000) parts.push('has moderate room rates');
+    else parts.push('has lower room rates');
+
+    // Market state
+    if (dm.strategy === 'saturated_hotspot') parts.push('but the market is saturated with high competition');
+    else if (dm.strategy === 'contested_growth') parts.push('with strong demand, though regulation may tighten');
+    else if (dm.strategy === 'growth_opportunity') parts.push('with strong demand and room for new entrants');
+    else if (dm.strategy === 'oversaturated') parts.push('but faces oversupply relative to demand');
+    else if (dm.strategy === 'peripheral') parts.push('as a quieter market with low competition');
+    else parts.push('with a balanced supply-demand position');
+
+    // Attractiveness verdict
+    if (rv.attractiveness_score >= 70) parts.push('Overall: strong investment potential.');
+    else if (rv.attractiveness_score >= 50) parts.push('Overall: moderate investment potential.');
+    else if (rv.attractiveness_score >= 40) parts.push('Overall: challenging — weigh revenue against risks.');
+    else parts.push('Overall: difficult market for new investment.');
+
+    el.innerHTML = '<span class="summary-ward-name">' + name + '</span> ' + parts.join(', ').replace(/, Overall:/, '. ');
+    el.style.display = 'block';
+  }
+
+  // --- Investment summary card ---
+  function updateInvestSummaryCard() {
+    var ward = document.getElementById('ward-mode').value;
+    var card = document.getElementById('invest-summary-card');
+    if (!revparModel || !demandModel) { card.style.display = 'none'; return; }
+
+    var adr, attractScore, attractLabel, regProb, taxChange, revLand;
+
+    if (ward === 'city') {
+      adr = revparModel.city_summary.weighted_adr;
+      attractScore = revparModel.city_summary.mean_attractiveness;
+      attractLabel = attractScore >= 70 ? 'High' : attractScore >= 40 ? 'Moderate' : 'Challenging';
+      regProb = demandModel.city_summary.mean_regulatory_prob;
+      taxChange = 'doubles';
+      revLand = null;
+    } else {
+      var rv = revparModel.by_ward[ward];
+      var dm = demandModel.by_ward[ward];
+      if (!rv || !dm) { card.style.display = 'none'; return; }
+      adr = rv.adr_estimate;
+      attractScore = rv.attractiveness_score;
+      attractLabel = rv.attractiveness_label;
+      regProb = dm.regulatory_tightening_prob;
+      var taxDelta = rv.tax_increase_pct;
+      taxChange = '+' + Math.round(taxDelta) + '%';
+      revLand = rv.attractiveness_components ? rv.attractiveness_components.revenue_to_land : null;
+    }
+
+    var signalColor = attractScore >= 70 ? '#27ae60' : attractScore >= 40 ? '#f39c12' : '#e74c3c';
+    var regDesc = regProb >= 0.6 ? 'high regulatory risk' : regProb >= 0.35 ? 'moderate regulatory risk' : 'stable regulatory environment';
+
+    var html = '<div class="invest-headline"><span class="invest-signal" style="background:' + signalColor + '"></span>' + attractLabel + ' investment attractiveness (' + attractScore.toFixed(0) + '/100)</div>';
+    html += '<div class="invest-detail">';
+    html += 'Avg. nightly rate: ¥' + Math.round(adr).toLocaleString() + '. ';
+    html += 'Tax under 2026 rules: ' + taxChange + '. ';
+    html += 'Regulation: ' + regDesc + '.';
+    if (revLand !== null && ward !== 'city') {
+      var revLandDesc = revLand >= 60 ? 'Efficient revenue relative to land cost.' : revLand >= 30 ? 'Moderate revenue-to-land efficiency.' : 'High land cost relative to revenue.';
+      html += ' ' + revLandDesc;
+    }
+    html += '</div>';
+    card.innerHTML = html;
+    card.style.display = '';
+  }
+
+  // --- Revenue Intelligence ---
+  var revparModel = null;
+  var taxMode = 'current';
+
+  function setTaxMode(mode) {
+    taxMode = mode;
+    document.getElementById('tax-btn-current').className = mode === 'current' ? 'active' : '';
+    document.getElementById('tax-btn-2026').className = mode === '2026' ? 'active' : '';
+    updateRevenuePanel();
+  }
+
+  function updateRevenuePanel() {
+    if (!revparModel) return;
+    var ward = document.getElementById('ward-mode').value;
+
+    var adr, revpar, taxAmount, taxPct, landPrice, landChange;
+    var attractScore, attractLabel, attractComponents;
+    var chartData = [];
+
+    if (ward === 'city') {
+      var cs = revparModel.city_summary;
+      adr = cs.weighted_adr;
+      revpar = revparModel.monthly_trend.length > 0
+        ? revparModel.monthly_trend[revparModel.monthly_trend.length - 1].revpar : 0;
+      taxAmount = taxMode === 'current' ? cs.tax_current : cs.tax_2026;
+      taxPct = adr > 0 ? (taxAmount / adr * 100) : 0;
+      landPrice = 0;
+      landChange = 0;
+      attractScore = cs.mean_attractiveness;
+      attractLabel = attractScore >= 70 ? 'High' : attractScore >= 40 ? 'Moderate' : 'Challenging';
+      attractComponents = null;
+      chartData = revparModel.monthly_trend.map(function(t) {
+        var tx = taxMode === 'current' ? t.tax_current : t.tax_2026;
+        return { period: t.period, month: t.month_name, year: t.year,
+                 revpar: t.revpar, adr: t.adr, occupancy: t.occupancy, tax: tx };
+      });
+    } else {
+      var w = revparModel.by_ward[ward];
+      if (!w) return;
+      adr = w.adr_estimate;
+      revpar = w.revpar_latest;
+      taxAmount = taxMode === 'current' ? w.tax_current : w.tax_2026;
+      taxPct = taxMode === 'current' ? w.tax_pct_current : w.tax_pct_2026;
+      landPrice = w.land_price_m2;
+      landChange = w.land_price_change_pct;
+      attractScore = w.attractiveness_score;
+      attractLabel = w.attractiveness_label;
+      attractComponents = w.attractiveness_components;
+      var monthly = w.revpar_monthly;
+      var keys = Object.keys(monthly).sort();
+      var monthNames = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      chartData = keys.map(function(k) {
+        var m = monthly[k];
+        var parts = k.split('-');
+        var tx = taxMode === 'current' ? m.tax_current : m.tax_2026;
+        return { period: k, month: monthNames[parseInt(parts[1])], year: parseInt(parts[0]),
+                 revpar: m.revpar, adr: m.adr, occupancy: m.occupancy, tax: tx };
+      });
+    }
+
+    // Set gauge bars
+    function setRevGauge(fillId, valId, value, maxVal, label, color) {
+      var fill = document.getElementById(fillId);
+      var pct = Math.min(value / maxVal * 100, 100);
+      fill.style.width = pct + '%';
+      fill.style.backgroundColor = color || '#3498db';
+      document.getElementById(valId).textContent = label;
+    }
+
+    setRevGauge('rev-adr-fill', 'rev-adr-val', adr, 32000,
+      '\u00a5' + adr.toLocaleString(), '#2471a3');
+    setRevGauge('rev-revpar-fill', 'rev-revpar-val', revpar, 26000,
+      '\u00a5' + revpar.toLocaleString(), '#27ae60');
+
+    // Tax burden
+    var taxColor = taxPct >= 4 ? '#c0392b' : taxPct >= 2 ? '#f39c12' : '#27ae60';
+    setRevGauge('rev-tax-fill', 'rev-tax-val', taxPct, 6,
+      '\u00a5' + taxAmount.toLocaleString() + ' (' + taxPct.toFixed(1) + '%)', taxColor);
+
+    // Land price
+    if (landPrice > 0) {
+      var landLabel = '\u00a5' + Math.round(landPrice / 1000).toLocaleString() + 'k';
+      if (landChange) landLabel += ' (+' + landChange.toFixed(1) + '%)';
+      setRevGauge('rev-land-fill', 'rev-land-val', landPrice, 2600000,
+        landLabel, '#8e44ad');
+      document.getElementById('rev-land-fill').parentElement.parentElement.style.display = '';
+    } else {
+      document.getElementById('rev-land-fill').parentElement.parentElement.style.display = 'none';
+    }
+
+    // Attractiveness badge
+    var badgeClass = attractLabel.toLowerCase();
+    document.getElementById('revenue-attractiveness').innerHTML =
+      'Attractiveness<span class="info-tip">i<span class="tip-text">Composite score (0–100) combining revenue performance, land cost efficiency, market headroom, regulatory stability, and growth momentum.</span></span>: ' +
+      '<span class="attract-badge ' + badgeClass + '">' +
+      attractScore.toFixed(1) + ' — ' + attractLabel + '</span>';
+
+    // Attractiveness components
+    var compEl = document.getElementById('attract-components');
+    if (attractComponents) {
+      var compNames = {
+        'revpar_performance': 'Revenue',
+        'revenue_to_land': 'Value/cost',
+        'supply_headroom': 'Headroom',
+        'regulatory_stability': 'Reg. stability',
+        'growth_momentum': 'Growth'
+      };
+      var compHtml = '';
+      for (var key in compNames) {
+        var val = attractComponents[key] || 0;
+        var barColor = val >= 70 ? '#27ae60' : val >= 40 ? '#f39c12' : '#c0392b';
+        compHtml += '<div class="attract-row">' +
+          '<div class="ac-label">' + compNames[key] + '</div>' +
+          '<div class="ac-bar"><div class="ac-fill" style="width:' + val + '%;background:' + barColor + ';"></div></div>' +
+          '<div class="ac-val">' + Math.round(val) + '</div></div>';
+      }
+      compEl.innerHTML = compHtml;
+      compEl.style.display = '';
+    } else {
+      compEl.style.display = 'none';
+    }
+
+    // Investment summary card
+    updateInvestSummaryCard();
+
+    // RevPAR chart
+    renderRevparChart('sparkline-revpar', chartData);
+
+    refreshAccordionHeight('acc-revenue');
+  }
+
+  function renderRevparChart(svgId, data) {
+    var svg = document.getElementById(svgId);
+    if (!svg || data.length === 0) return;
+    var w = svg.clientWidth || 280;
+    var h = 120;
+    var ml = 38, mr = 6, mt = 14, mb = 18;
+    var pw = w - ml - mr, ph = h - mt - mb;
+
+    var values = data.map(function(d) { return d.revpar; });
+    var minV = Math.min.apply(null, values);
+    var maxV = Math.max.apply(null, values);
+    var range = maxV - minV || 1000;
+    minV -= range * 0.05;
+    maxV += range * 0.05;
+    range = maxV - minV;
+
+    var pts = data.map(function(d, i) {
+      var x = ml + (i / (data.length - 1)) * pw;
+      var y = mt + ph - ((d.revpar - minV) / range) * ph;
+      return { x: x, y: y, d: d, i: i };
+    });
+
+    var peakIdx = 0, troughIdx = 0;
+    values.forEach(function(v, i) {
+      if (v > values[peakIdx]) peakIdx = i;
+      if (v < values[troughIdx]) troughIdx = i;
+    });
+
+    var svgContent = '';
+    svgContent += '<defs><linearGradient id="revpar-grad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#27ae60" stop-opacity="0.25"/>' +
+      '<stop offset="100%" stop-color="#27ae60" stop-opacity="0.03"/>' +
+      '</linearGradient></defs>';
+
+    // Grid lines with yen labels
+    for (var g = 0; g <= 2; g++) {
+      var gy = mt + (g / 2) * ph;
+      var gVal = maxV - (g / 2) * range;
+      svgContent += '<line x1="' + ml + '" y1="' + gy.toFixed(1) + '" x2="' + (w - mr) + '" y2="' + gy.toFixed(1) + '" stroke="#e8e8e8" stroke-width="0.5"/>';
+      svgContent += '<text x="' + (ml - 3) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" style="font-size:8px;fill:#aaa;">\u00a5' + Math.round(gVal / 1000) + 'k</text>';
+    }
+
+    // Year dividers
+    var seenYears = {};
+    data.forEach(function(d, i) {
+      if (d.month === 'Jan' && !seenYears[d.year]) {
+        seenYears[d.year] = true;
+        svgContent += '<line x1="' + pts[i].x.toFixed(1) + '" y1="' + mt + '" x2="' + pts[i].x.toFixed(1) + '" y2="' + (h - mb) + '" stroke="#ccc" stroke-width="1" stroke-dasharray="3,2"/>';
+      }
+    });
+    var yearGroups = {};
+    data.forEach(function(d, i) {
+      if (!yearGroups[d.year]) yearGroups[d.year] = { min: i, max: i };
+      yearGroups[d.year].max = i;
+    });
+    for (var yr in yearGroups) {
+      var midIdx = (yearGroups[yr].min + yearGroups[yr].max) / 2;
+      var cx = ml + (midIdx / (data.length - 1)) * pw;
+      svgContent += '<text x="' + cx.toFixed(1) + '" y="' + (h - 3) + '" text-anchor="middle" style="font-size:9px;fill:#888;">' + yr + '</text>';
+    }
+
+    // Area fill
+    var areaPath = 'M' + pts[0].x.toFixed(1) + ',' + pts[0].y.toFixed(1);
+    for (var i = 1; i < pts.length; i++) {
+      areaPath += ' L' + pts[i].x.toFixed(1) + ',' + pts[i].y.toFixed(1);
+    }
+    areaPath += ' L' + pts[pts.length-1].x.toFixed(1) + ',' + (h - mb) + ' L' + pts[0].x.toFixed(1) + ',' + (h - mb) + ' Z';
+    svgContent += '<path d="' + areaPath + '" fill="url(#revpar-grad)"/>';
+
+    // Line
+    var linePath = 'M' + pts[0].x.toFixed(1) + ',' + pts[0].y.toFixed(1);
+    for (var i = 1; i < pts.length; i++) {
+      linePath += ' L' + pts[i].x.toFixed(1) + ',' + pts[i].y.toFixed(1);
+    }
+    svgContent += '<path d="' + linePath + '" fill="none" stroke="#27ae60" stroke-width="1.5" stroke-linejoin="round"/>';
+
+    // Peak
+    var pk = pts[peakIdx];
+    svgContent += '<circle cx="' + pk.x.toFixed(1) + '" cy="' + pk.y.toFixed(1) + '" r="3" fill="#c0392b" stroke="#fff" stroke-width="0.5"/>';
+    svgContent += '<text x="' + pk.x.toFixed(1) + '" y="' + (pk.y - 5).toFixed(1) + '" text-anchor="middle" style="font-size:8px;fill:#c0392b;font-weight:600;">' + pk.d.month + '</text>';
+
+    // Trough
+    var tr = pts[troughIdx];
+    svgContent += '<circle cx="' + tr.x.toFixed(1) + '" cy="' + tr.y.toFixed(1) + '" r="3" fill="#2471a3" stroke="#fff" stroke-width="0.5"/>';
+    svgContent += '<text x="' + tr.x.toFixed(1) + '" y="' + (tr.y + 11).toFixed(1) + '" text-anchor="middle" style="font-size:8px;fill:#2471a3;font-weight:600;">' + tr.d.month + '</text>';
+
+    // Latest point
+    var last = pts[pts.length - 1];
+    svgContent += '<circle cx="' + last.x.toFixed(1) + '" cy="' + last.y.toFixed(1) + '" r="2.5" fill="#27ae60"/>';
+
+    // Hover rects
+    var rectW = pw / data.length;
+    for (var i = 0; i < data.length; i++) {
+      svgContent += '<rect x="' + (pts[i].x - rectW/2).toFixed(1) + '" y="' + mt + '" width="' + rectW.toFixed(1) + '" height="' + ph + '" fill="transparent" data-idx="' + i + '" class="revpar-hover-rect"/>';
+    }
+
+    svg.innerHTML = svgContent;
+
+    // Tooltip interaction
+    var tooltip = document.getElementById('revpar-tooltip');
+    var hoverLine = null;
+    svg.querySelectorAll('.revpar-hover-rect').forEach(function(rect) {
+      rect.addEventListener('mouseenter', function() {
+        var idx = parseInt(this.getAttribute('data-idx'));
+        var d = data[idx];
+        var pt = pts[idx];
+        tooltip.innerHTML = '<b>' + d.month + ' ' + d.year + '</b><br>' +
+          'RevPAR: <b>\u00a5' + d.revpar.toLocaleString() + '</b><br>' +
+          'ADR: <b>\u00a5' + d.adr.toLocaleString() + '</b><br>' +
+          'Occupancy: <b>' + d.occupancy.toFixed(1) + '%</b><br>' +
+          'Tax/night: <b>\u00a5' + d.tax.toLocaleString() + '</b>';
+        tooltip.style.display = 'block';
+        var svgRect = svg.getBoundingClientRect();
+        var containerRect = svg.parentElement.getBoundingClientRect();
+        var tx = pt.x - (containerRect.left - svgRect.left);
+        var ty = pt.y - 8;
+        var tw = tooltip.offsetWidth || 120;
+        if (tx - tw/2 < 0) tx = tw/2 + 4;
+        if (tx + tw/2 > containerRect.width) tx = containerRect.width - tw/2 - 4;
+        tooltip.style.left = tx + 'px';
+        tooltip.style.top = ty + 'px';
+        tooltip.style.transform = 'translate(-50%, -100%)';
+        if (hoverLine) hoverLine.remove();
+        var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', pt.x.toFixed(1)); line.setAttribute('y1', mt);
+        line.setAttribute('x2', pt.x.toFixed(1)); line.setAttribute('y2', h - mb);
+        line.setAttribute('stroke', '#27ae60'); line.setAttribute('stroke-width', '0.5');
+        line.setAttribute('stroke-dasharray', '2,2'); line.setAttribute('opacity', '0.5');
+        line.setAttribute('class', 'revpar-hover-line');
+        svg.appendChild(line);
+        hoverLine = line;
+      });
+    });
+    svg.addEventListener('mouseleave', function() {
+      tooltip.style.display = 'none';
+      if (hoverLine) { hoverLine.remove(); hoverLine = null; }
+    });
+  }
+
+  // --- Load data ---
+  Promise.all([
+    fetch('data/minpaku_enriched.geojson').then(function(r) { return r.json(); }),
+    fetch('data/minpaku_buildings.geojson').then(function(r) { return r.json(); }),
+    fetch('data/youto_chiiki.geojson').then(function(r) { return r.json(); }),
+    fetch('data/keikan.geojson').then(function(r) { return r.json(); }),
+    fetch('data/hotels_enriched.geojson').then(function(r) { return r.json(); }),
+    fetch('data/hotel_permits_enriched.geojson').then(function(r) { return r.json(); }),
+    fetch('data/strategic_signals.json').then(function(r) { return r.json(); }),
+    fetch('data/risk_scores.geojson').then(function(r) { return r.json(); }),
+    fetch('data/tourism_pois.geojson').then(function(r) { return r.json(); }),
+    fetch('data/scenario_projections.json').then(function(r) { return r.json(); }),
+    fetch('data/spatial_interaction.json').then(function(r) { return r.json(); }),
+    fetch('data/ward_boundaries.geojson').then(function(r) { return r.json(); }),
+    fetch('data/cross_validation.geojson').then(function(r) { return r.json(); }),
+    fetch('data/demand_model.json').then(function(r) { return r.json(); }),
+    fetch('data/revpar_model.json').then(function(r) { return r.json(); })
+  ]).then(function(results) {
+    unitData = results[0];
+    buildingData = results[1];
+    var zoningData = results[2];
+    var scenicData = results[3];
+    hotelData = results[4];
+    permitData = results[5];
+    signalsData = results[6];
+    riskData = results[7];
+    poiData = results[8];
+    scenarioData = results[9];
+    interactionData = results[10];
+    wardBoundaryData = results[11];
+    crossValData = results[12];
+    demandModel = results[13];
+    revparModel = results[14];
+
+    // Ward boundary choropleth (render below zoning so it's visible as a base layer)
+    if (wardBoundaryData && wardBoundaryData.features.length > 0) {
+      wardChoropleth = renderWardChoropleth(wardBoundaryData);
+      wardChoropleth.addTo(map);
+      layerControl.addOverlay(wardChoropleth, 'Ward pressure (choropleth)');
+    }
+
+    // Zoning layer
+    var zoningLayer = L.geoJSON(zoningData, {
+      style: function(feature) {
+        var code = String(feature.properties.A29_004);
+        return { color: zoningColors[code] || '#888', weight: 1, fillOpacity: 0.15, fillColor: zoningColors[code] || '#888' };
+      },
+      onEachFeature: function(feature, layer) {
+        var p = feature.properties;
+        var code = String(p.A29_004);
+        layer.bindPopup('<b>' + (zoningNames[code] || code) + '</b><br>Building coverage: ' + (p.A29_006 || '') + '%<br>Floor area ratio: ' + (p.A29_007 || '') + '%');
+      }
+    });
+    zoningLayer.addTo(map);
+    layerControl.addOverlay(zoningLayer, 'Zoning (用途地域)');
+
+    // Scenic layer
+    var scenicLayer = L.geoJSON(scenicData, {
+      style: function() { return { color: '#ff6600', weight: 2, fillOpacity: 0.1, fillColor: '#ff6600', dashArray: '5, 5' }; },
+      onEachFeature: function(feature, layer) {
+        var p = feature.properties;
+        var name = p.A35d_005 || p.A35e_005 || p.A35f_005 || '';
+        var detail = p.A35d_006 || p.A35e_006 || p.A35f_006 || '';
+        layer.bindPopup('<b>Scenic Heritage District</b><br>' + name + '<br>' + detail);
+      }
+    });
+    scenicLayer.addTo(map);
+    layerControl.addOverlay(scenicLayer, 'Scenic districts (景観地区)');
+
+    // Hotel layer (OSM)
+    hotelLayer = renderHotels(hotelData.features);
+    hotelLayer.addTo(map);
+    layerControl.addOverlay(hotelLayer, 'Hotels / Ryokan (OSM)');
+
+    // Permit layer (旅館業法)
+    permitLayer = renderPermits(permitData.features, currentPermitYear);
+    layerControl.addOverlay(permitLayer, 'Hotel permits (旅館業法)');
+
+    // POI layer (Tourism attractions)
+    if (poiData) {
+      poiLayer = renderPOIs(poiData.features);
+      layerControl.addOverlay(poiLayer, 'Tourism POIs (temples/stations)');
+    }
+
+    // Risk layer (toggleable overlay — shows all facilities color-coded by risk)
+    if (riskData) {
+      var riskOverlay = renderRiskMarkers(riskData.features);
+      layerControl.addOverlay(riskOverlay, 'Risk scores (all facilities)');
+    }
+
+    // Cross-validation overlay
+    if (crossValData) {
+      var cvOverlay = renderCrossValidation(crossValData.features);
+      layerControl.addOverlay(cvOverlay, 'Cross-validation (all)');
+    }
+
+    // Initial permit count
+    document.getElementById('m-permits').textContent = permitData.features.filter(function(f) {
+      return f.properties.permit_year <= currentPermitYear;
+    }).length.toLocaleString();
+
+    // Initial render
+    refresh();
+
+    // Bind controls
+    document.getElementById('view-mode').addEventListener('change', refresh);
+    document.getElementById('filter-mode').addEventListener('change', refresh);
+    document.getElementById('period-mode').addEventListener('change', refresh);
+
+    // Permit year slider (debounced)
+    document.getElementById('permit-year').addEventListener('input', function() {
+      clearTimeout(permitSliderTimeout);
+      permitSliderTimeout = setTimeout(refreshPermits, 50);
+    });
+
+    // Ward intelligence
+    document.getElementById('ward-mode').addEventListener('change', function() {
+      updateWardIntel();
+      updateScenarioPanel();
+      updateDemandPanel();
+      updateRevenuePanel();
+      updateWardSummary();
+      highlightWard(document.getElementById('ward-mode').value);
+    });
+    updateWardIntel();
+
+    // Scenario panel
+    document.getElementById('scenario-mode').addEventListener('change', updateScenarioPanel);
+    updateScenarioPanel();
+
+    // Demand model
+    updateDemandPanel();
+
+    // Revenue & Investment
+    updateRevenuePanel();
+
+    // Ward summary
+    updateWardSummary();
+  });
+</script>
+
+</body>
+</html>
